@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- Contact cart page "My selection", created when MadaCommerce installs its data (also on sites already using it), marked in the list of pages; the diagnostic reports it when it is missing and the setup screen creates it again.
+- Public components as blocks and shortcodes: "My selection" (`madacommerce/selection-count`, `[madacommerce_selection_count]`), a link to the contact cart with the number of articles, and "Contact cart" (`madacommerce/contact-cart`, `[madacommerce_contact_cart]`), which lists the selection for now. They use the theme's fonts and colours and accept block styles.
+- Selection kept in the browser (`localStorage`, key `madacommerce_cart`, version 1): one line per product or variation, quantities added up, lines checked when read, tabs kept in step, an unreadable selection reported then emptied, and a fallback within the page when the browser refuses to store. The public script is 5.5 KB and uses no framework.
+- Store API products tell their displayed price mode (`extensions.madacommerce.price_type`).
 - Catalogue screen in WordPress Admin (`madacommerce_manage_catalog`): product list with search, status, type, category and price filters, pages kept in the URL, thumbnails, prices as on the public site, and deletion to the trash.
 - Simple product form: name, descriptions, fixed price or price on request, reference, categories, visibility, main image and ordered gallery. Only changed fields are sent; unsaved changes are protected; server errors are shown next to their fields; a conflict offers to reload; products changed outside MadaCommerce are read-only with their reasons and can still be deleted.
 - Image picker limited to the images MadaCommerce can use, with upload and an optional description for accessibility.
@@ -58,3 +62,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - WooCommerce setup wizard no longer forced on the administrator (activation redirect and WooCommerce › Home redirect), without changing its stored profile; it stays reachable from its own URL.
 - Customer registration through WooCommerce rejected; shop members keep access to WordPress Admin and the admin bar.
 - Product compatibility check (`unsupported_type`, `invalid_price`, `price_on_request_has_price`, `sale_price_not_supported`, `parent_price_not_supported`, `invalid_variation_attributes`, `no_valid_variation`) and a "MadaCommerce" column in the WooCommerce product list reporting incompatible products without correcting them.
+
+### Changed
+
+- The WooCommerce "Coming soon" mode is turned off, and its "Site visibility" settings tab is hidden: WooCommerce enables it on new installs, and visitors then saw a holding page instead of the catalogue, which shop members could neither get past nor turn off. The stored WooCommerce setting is kept.
+- The prices WooCommerce gives to themes, blocks, the Store API and the structured data follow the MadaCommerce display: the regular price of a valid fixed price, nothing otherwise, never a sale; variations on request are left out of the price lists; amounts are formatted "35 000 Ar". Stored values are not changed.
+- MadaCommerce data migrations run on `init` instead of `plugins_loaded`, so that they can create pages.

@@ -32,7 +32,9 @@ use MadaCommerce\Catalog\Catalog_Engine;
 use MadaCommerce\Catalog\Category_Service;
 use MadaCommerce\Catalog\Media_Service;
 use MadaCommerce\Catalog\Product_Service;
+use MadaCommerce\Contact_Cart\Contact_Cart_Page;
 use MadaCommerce\Core\Upgrader;
+use MadaCommerce\Front\Public_Components;
 use MadaCommerce\Permissions\Permission_Service;
 use MadaCommerce\Settings\Settings_Service;
 use MadaCommerce\System\System_Status;
@@ -46,9 +48,11 @@ use MadaCommerce\Users\Ownership_Service;
 use MadaCommerce\WooCommerce\Customer_Accounts;
 use MadaCommerce\WooCommerce\Price_Display;
 use MadaCommerce\WooCommerce\Product_Mapper;
+use MadaCommerce\WooCommerce\Public_Price_Data;
 use MadaCommerce\WooCommerce\Purchase_Blocker;
 use MadaCommerce\WooCommerce\Setup_Wizard;
 use MadaCommerce\WooCommerce\Stock_Neutralizer;
+use MadaCommerce\WooCommerce\Store_Visibility;
 use MadaCommerce\WooCommerce\WooCommerce_Adapter;
 use MadaCommerce\WooCommerce\WooCommerce_Attribute_Store;
 use MadaCommerce\WooCommerce\WooCommerce_Category_Store;
@@ -244,7 +248,8 @@ final class Plugin {
 
 		add_action( 'before_woocommerce_init', array( $this, 'declare_woocommerce_compatibility' ) );
 		add_action( 'init', array( $this, 'load_textdomain' ) );
-		add_action( 'plugins_loaded', array( Upgrader::class, 'maybe_upgrade' ) );
+		// After the post types (init 0) and before anything reads the options: migrations may create pages.
+		add_action( 'init', array( Upgrader::class, 'maybe_upgrade' ), 1 );
 
 		// Business permissions do not depend on WooCommerce: they stay enforced even when the catalogue is unavailable.
 		$this->permissions->register();
@@ -252,13 +257,17 @@ final class Plugin {
 		// WooCommerce adaptations are always active, whatever the diagnostic says: the purchase funnel must never open.
 		( new Purchase_Blocker() )->register();
 		( new Stock_Neutralizer() )->register();
+		( new Store_Visibility() )->register();
 		( new Customer_Accounts() )->register();
 		( new Price_Display( $this->product_mapper ) )->register();
+		( new Public_Price_Data( $this->product_mapper ) )->register();
 
 		$this->invitation_repository->register();
 		$this->bearer->register();
 		( new Session_Lifecycle( $this->session_service ) )->register();
 		( new Invitation_Page( $this->invitation_service, $this->members ) )->register();
+		( new Contact_Cart_Page() )->register();
+		( new Public_Components() )->register();
 
 		( new Rest_Api(
 			new Products_Controller( $this->product_service, $this->members, $this->system_status ),

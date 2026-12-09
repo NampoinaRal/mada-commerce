@@ -1,0 +1,20 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "madacommerce/selection-count",
+	"title": "My selection",
+	"category": "widgets",
+	"icon": "cart",
+	"description": "Link to the contact cart page, with the number of articles the buyer selected. For the header of the site.",
+	"keywords": [ "cart", "selection", "basket" ],
+	"textdomain": "mada-commerce",
+	"supports": {
+		"html": false,
+		"color": { "text": true, "background": true, "link": true },
+		"typography": { "fontSize": true },
+		"spacing": { "padding": true, "margin": true }
+	},
+	"editorScript": "file:./index.js",
+	"style": "madacommerce-selection",
+	"render": "file:./render.php"
+}

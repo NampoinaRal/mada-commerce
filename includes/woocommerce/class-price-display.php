@@ -117,24 +117,7 @@ final class Price_Display {
 	 * @return string
 	 */
 	private function variable_html( \WC_Product_Variable $product ): string {
-		$children = $product->get_visible_children();
-		if ( array() !== $children ) {
-			_prime_post_caches( $children );
-		}
-
-		$amounts = array();
-
-		foreach ( $children as $child_id ) {
-			$variation = wc_get_product( $child_id );
-			if ( ! $variation instanceof \WC_Product_Variation ) {
-				continue;
-			}
-
-			$amount = $this->mapper->displayable_amount( $variation );
-			if ( null !== $amount ) {
-				$amounts[] = $amount;
-			}
-		}
+		$amounts = $this->mapper->displayable_variation_amounts( $product );
 
 		// Variations on request are left out of the range; with no fixed price, nothing is shown.
 		if ( array() === $amounts ) {

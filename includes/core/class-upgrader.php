@@ -7,6 +7,8 @@
 
 namespace MadaCommerce\Core;
 
+use MadaCommerce\Contact_Cart\Contact_Cart_Page;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -21,7 +23,7 @@ final class Upgrader {
 	/**
 	 * Current data schema version.
 	 */
-	public const SCHEMA_VERSION = 1;
+	public const SCHEMA_VERSION = 2;
 
 	/**
 	 * Runs pending migrations, if any.
@@ -59,5 +61,14 @@ final class Upgrader {
 	 */
 	private static function migrate_to_1(): void {
 		Options::install_defaults();
+	}
+
+	/**
+	 * Version 2: the contact cart page, unless the site already has one.
+	 *
+	 * @return void
+	 */
+	private static function migrate_to_2(): void {
+		Contact_Cart_Page::ensure();
 	}
 }

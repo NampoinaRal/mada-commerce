@@ -7,7 +7,7 @@
 
 namespace MadaCommerce\WooCommerce;
 
-use MadaCommerce\Core\Options;
+use MadaCommerce\Contact_Cart\Contact_Cart_Page;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -109,9 +109,9 @@ final class Purchase_Blocker {
 	 * @return string
 	 */
 	public function redirect_url(): string {
-		$page_id = (int) get_option( Options::CONTACT_CART_PAGE_ID, 0 );
+		$page_id = Contact_Cart_Page::id();
 
-		if ( $page_id > 0 && 'publish' === get_post_status( $page_id ) && ! $this->is_purchase_page( $page_id ) ) {
+		if ( 0 !== $page_id && ! $this->is_purchase_page( $page_id ) ) {
 			return (string) get_permalink( $page_id );
 		}
 

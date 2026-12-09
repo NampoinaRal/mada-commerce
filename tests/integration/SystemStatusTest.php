@@ -7,12 +7,18 @@
 
 namespace MadaCommerce\Tests\Integration;
 
+use MadaCommerce\Contact_Cart\Contact_Cart_Page;
 use MadaCommerce\Core\Options;
 use MadaCommerce\Plugin;
 use MadaCommerce\System\System_Status;
 use WP_UnitTestCase;
 
 final class SystemStatusTest extends WP_UnitTestCase {
+
+	public function set_up(): void {
+		parent::set_up();
+		Contact_Cart_Page::ensure();
+	}
 
 	public function test_every_check_passes_once_configured(): void {
 		Plugin::instance()->ownership()->designate_first_owner( self::factory()->user->create() );

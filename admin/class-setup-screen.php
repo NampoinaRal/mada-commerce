@@ -7,6 +7,7 @@
 
 namespace MadaCommerce\Admin;
 
+use MadaCommerce\Contact_Cart\Contact_Cart_Page;
 use MadaCommerce\Core\Options;
 use MadaCommerce\Permissions\Roles;
 use MadaCommerce\System\System_Status;
@@ -28,6 +29,7 @@ final class Setup_Screen {
 	public const PAGE_SLUG        = 'madacommerce-setup';
 	public const ACTION_OWNER     = 'madacommerce_designate_owner';
 	public const ACTION_UNINSTALL = 'madacommerce_uninstall_option';
+	public const ACTION_CART_PAGE = 'madacommerce_create_contact_cart_page';
 
 	/**
 	 * Capability required: technical administration of the site.
@@ -77,6 +79,7 @@ final class Setup_Screen {
 		add_action( 'admin_menu', array( $this, 'add_page' ) );
 		add_action( 'admin_post_' . self::ACTION_OWNER, array( $this, 'handle_owner_designation' ) );
 		add_action( 'admin_post_' . self::ACTION_UNINSTALL, array( $this, 'handle_uninstall_option' ) );
+		add_action( 'admin_post_' . self::ACTION_CART_PAGE, array( $this, 'handle_contact_cart_page' ) );
 	}
 
 	/**
@@ -148,6 +151,21 @@ final class Setup_Screen {
 	}
 
 	/**
+	 * Creates the contact cart page again, after it was deleted.
+	 *
+	 * @return void
+	 */
+	public function handle_contact_cart_page(): void {
+		if ( ! current_user_can( self::CAPABILITY ) ) {
+			wp_die( esc_html__( 'You are not allowed to create pages here.', 'mada-commerce' ), 403 );
+		}
+
+		check_admin_referer( self::ACTION_CART_PAGE );
+
+		$this->redirect_with( is_wp_error( Contact_Cart_Page::ensure() ) ? 'cart_page_failed' : 'cart_page_created' );
+	}
+
+	/**
 	 * Renders the screen.
 	 *
 	 * @return void
@@ -162,6 +180,7 @@ final class Setup_Screen {
 
 		$this->render_message();
 		$this->render_status();
+		$this->render_contact_cart_page();
 		$this->render_owners();
 		$this->render_uninstall_option();
 
@@ -180,6 +199,8 @@ final class Setup_Screen {
 		$messages = array(
 			'owner_designated'          => array( 'success', __( 'The Owner has been designated.', 'mada-commerce' ) ),
 			'option_saved'              => array( 'success', __( 'The option has been saved.', 'mada-commerce' ) ),
+			'cart_page_created'         => array( 'success', __( 'The contact cart page is published.', 'mada-commerce' ) ),
+			'cart_page_failed'          => array( 'error', __( 'The contact cart page could not be created. Try again, or create a page with the "My selection" block.', 'mada-commerce' ) ),
 			'confirmation_required'     => array( 'error', __( 'Select a user and confirm the operation.', 'mada-commerce' ) ),
 			'owner_already_initialized' => array( 'error', __( 'The first Owner has already been designated.', 'mada-commerce' ) ),
 			'already_owner'             => array( 'error', __( 'This user is already an active Owner.', 'mada-commerce' ) ),
@@ -207,6 +228,35 @@ final class Setup_Screen {
 		echo '<p>' . esc_html__( 'MadaCommerce never changes these settings automatically. Fix any failed check in WooCommerce or below.', 'mada-commerce' ) . '</p>';
 
 		Status_Table::render( $this->status->checks() );
+	}
+
+	/**
+	 * Renders the contact cart page: a link to it, or a button to create it again.
+	 *
+	 * @return void
+	 */
+	private function render_contact_cart_page(): void {
+		echo '<h2>' . esc_html__( 'Contact cart page', 'mada-commerce' ) . '</h2>';
+
+		$id = Contact_Cart_Page::id();
+		if ( 0 !== $id ) {
+			printf(
+				'<p>%1$s <a href="%2$s">%3$s</a> · <a href="%4$s">%5$s</a></p>',
+				esc_html__( 'Buyers review and send their selection on this page.', 'mada-commerce' ),
+				esc_url( (string) get_permalink( $id ) ),
+				esc_html__( 'View', 'mada-commerce' ),
+				esc_url( (string) get_edit_post_link( $id ) ),
+				esc_html__( 'Edit', 'mada-commerce' )
+			);
+			return;
+		}
+
+		echo '<p>' . esc_html__( 'The contact cart page is missing: buyers cannot review or send their selection, and the WooCommerce cart pages lead to the shop instead. Create it again: the new page holds the "My selection" block, which you can move or style like any block.', 'mada-commerce' ) . '</p>';
+		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
+		echo '<input type="hidden" name="action" value="' . esc_attr( self::ACTION_CART_PAGE ) . '" />';
+		wp_nonce_field( self::ACTION_CART_PAGE );
+		submit_button( __( 'Create the contact cart page', 'mada-commerce' ), 'secondary' );
+		echo '</form>';
 	}
 
 	/**

@@ -128,8 +128,9 @@ final class AuthApiTest extends WP_UnitTestCase {
 		$this->assertMatchesRegularExpression( '/^[a-f0-9]{32}\.[a-f0-9]{64}$/', $data['refresh_token'] );
 		$this->assertSame( $this->session_id( $data['access_token'] ), $this->session_id( $data['refresh_token'] ) );
 		$this->assertSame( 'Bearer', $data['token_type'] );
-		$this->assertSame( 900, $data['expires_in'] );
-		$this->assertSame( 2592000, $data['refresh_expires_in'] );
+		// Computed from the clock: a second may pass between issuing and answering.
+		$this->assertEqualsWithDelta( 900, $data['expires_in'], 1 );
+		$this->assertEqualsWithDelta( 2592000, $data['refresh_expires_in'], 1 );
 		$this->assertSame( $this->member, $data['user']['id'] );
 		$this->assertSame( 'owner', $data['user']['role'] );
 		$this->assertSame( 'vendeur@example.mg', $data['user']['email'] );
