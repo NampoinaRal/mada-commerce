@@ -7,7 +7,9 @@
 
 namespace MadaCommerce\Api;
 
+use MadaCommerce\Auth\Rate_Limiter;
 use MadaCommerce\Catalog\Media_Service;
+use MadaCommerce\Core\Business_Error;
 use MadaCommerce\System\System_Status;
 use MadaCommerce\Users\Member_Repository;
 use WP_Error;
@@ -16,6 +18,8 @@ use WP_REST_Response;
 use WP_REST_Server;
 
 defined( 'ABSPATH' ) || exit;
+
+// phpcs:disable WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Business_Error messages are returned as JSON by the REST API, never printed as HTML.
 
 /**
  * `/media` and `/media/{id}`.
@@ -34,15 +38,24 @@ final class Media_Controller extends Controller {
 	private Media_Service $media;
 
 	/**
+	 * Rate limiter of uploads.
+	 *
+	 * @var Rate_Limiter
+	 */
+	private Rate_Limiter $limiter;
+
+	/**
 	 * Constructor.
 	 *
 	 * @param Media_Service     $media         Media service.
+	 * @param Rate_Limiter      $limiter       Rate limiter.
 	 * @param Member_Repository $members       Member repository.
 	 * @param System_Status     $system_status Configuration diagnostic.
 	 */
-	public function __construct( Media_Service $media, Member_Repository $members, System_Status $system_status ) {
+	public function __construct( Media_Service $media, Rate_Limiter $limiter, Member_Repository $members, System_Status $system_status ) {
 		parent::__construct( $members, $system_status );
-		$this->media = $media;
+		$this->media   = $media;
+		$this->limiter = $limiter;
 	}
 
 	/**
@@ -108,7 +121,8 @@ final class Media_Controller extends Controller {
 	}
 
 	/**
-	 * POST /media: `multipart/form-data` with the image in `file` and an optional `alt_text`.
+	 * POST /media: `multipart/form-data` with the image in `file` and an optional `alt_text`. Uploads are limited per
+	 * member.
 	 *
 	 * @param WP_REST_Request $request Request.
 	 * @return WP_REST_Response|WP_Error
@@ -118,6 +132,13 @@ final class Media_Controller extends Controller {
 
 		return self::handle(
 			function () use ( $request, $files ) {
+				$user = (string) get_current_user_id();
+				$wait = $this->limiter->retry_after( Rate_Limiter::MEDIA_USER, $user );
+				if ( $wait > 0 ) {
+					throw Business_Error::rate_limited( $wait );
+				}
+				$this->limiter->hit( Rate_Limiter::MEDIA_USER, $user );
+
 				$media = $this->media->upload( $files['file'] ?? null, $request->get_body_params() );
 
 				return self::created( $media, '/media/' . $media['id'] );

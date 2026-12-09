@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-09T13:47:48+00:00\n"
+"POT-Creation-Date: 2026-12-09T14:50:18+00:00\n"
 "Project-Id-Version: MadaCommerce 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/mada-commerce\n"
 "X-Domain: mada-commerce\n"
@@ -214,6 +214,10 @@ msgstr ""
 msgid "To fix"
 msgstr ""
 
+#: includes/api/class-auth-controller.php:93
+msgid "Send the access token of the session."
+msgstr ""
+
 #: includes/api/class-categories-controller.php:110
 msgid "The parent must be a category ID, or 0 for the top level."
 msgstr ""
@@ -223,6 +227,7 @@ msgid "Authentication is required."
 msgstr ""
 
 #: includes/api/class-controller.php:135
+#: includes/core/class-business-error.php:176
 msgid "Your access to the shop is disabled."
 msgstr ""
 
@@ -237,35 +242,36 @@ msgstr ""
 #. translators: %s: allowed values, separated by commas.
 #: includes/api/class-controller.php:279
 #: includes/api/class-products-controller.php:233
+#: includes/auth/class-session-service.php:595
 #: includes/catalog/class-attribute-service.php:313
 #: includes/catalog/class-attribute-service.php:322
 #, php-format
 msgid "Allowed values: %s."
 msgstr ""
 
-#: includes/api/class-controller.php:307
+#: includes/api/class-controller.php:349
 msgid "The request is invalid."
 msgstr ""
 
-#: includes/api/class-controller.php:332
+#: includes/api/class-controller.php:374
 msgid "The body must be a JSON object."
 msgstr ""
 
-#: includes/api/class-controller.php:347
+#: includes/api/class-controller.php:389
 msgid "The page must be a whole number from 1."
 msgstr ""
 
 #. translators: %d: maximum page size.
-#: includes/api/class-controller.php:352
+#: includes/api/class-controller.php:394
 #, php-format
 msgid "The page size must be a whole number from 1 to %d."
 msgstr ""
 
-#: includes/api/class-controller.php:371
+#: includes/api/class-controller.php:413
 msgid "Send the ETag of the resource in the If-Match header."
 msgstr ""
 
-#: includes/api/class-controller.php:379
+#: includes/api/class-controller.php:421
 msgid "The resource was changed in the meantime. Reload it and try again."
 msgstr ""
 
@@ -275,6 +281,29 @@ msgstr ""
 
 #: includes/api/class-products-controller.php:242
 msgid "The category must be a category ID."
+msgstr ""
+
+#: includes/auth/class-session-service.php:123
+msgid "This field is required."
+msgstr ""
+
+#: includes/auth/class-session-service.php:154
+msgid "Incorrect email or password."
+msgstr ""
+
+#: includes/auth/class-session-service.php:161
+msgid "This account has no access to the shop."
+msgstr ""
+
+#: includes/auth/class-session-service.php:601
+#: includes/catalog/class-attribute-service.php:301
+#: includes/catalog/class-input.php:73
+#: includes/catalog/class-media-service.php:109
+#: includes/catalog/class-product-service.php:472
+#: includes/catalog/class-product-service.php:515
+#: includes/users/class-member-service.php:265
+#: includes/users/class-member-service.php:282
+msgid "This field must be text."
 msgstr ""
 
 #: includes/catalog/class-attribute-service.php:95
@@ -297,16 +326,6 @@ msgstr ""
 
 #: includes/catalog/class-attribute-service.php:271
 msgid "Products or variations still use this value. Remove it from them before deleting it."
-msgstr ""
-
-#: includes/catalog/class-attribute-service.php:301
-#: includes/catalog/class-input.php:73
-#: includes/catalog/class-media-service.php:109
-#: includes/catalog/class-product-service.php:472
-#: includes/catalog/class-product-service.php:515
-#: includes/users/class-member-service.php:265
-#: includes/users/class-member-service.php:282
-msgid "This field must be text."
 msgstr ""
 
 #: includes/catalog/class-attribute-service.php:330
@@ -495,6 +514,26 @@ msgstr ""
 
 #: includes/core/class-business-error.php:102
 msgid "A variable product needs at least one valid variation before it can be published."
+msgstr ""
+
+#: includes/core/class-business-error.php:136
+msgid "The token is invalid or expired."
+msgstr ""
+
+#: includes/core/class-business-error.php:145
+msgid "Your session has ended. Log in again."
+msgstr ""
+
+#: includes/core/class-business-error.php:156
+msgid "This login was used from another place and has been closed for safety. Log in again."
+msgstr ""
+
+#: includes/core/class-business-error.php:167
+msgid "This account no longer has access to the shop."
+msgstr ""
+
+#: includes/core/class-business-error.php:198
+msgid "Too many attempts. Wait a moment before trying again."
 msgstr ""
 
 #. translators: %s: minimum PHP version.

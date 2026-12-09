@@ -31,6 +31,12 @@ WooCommerce must be configured with the **MGA** currency and **0** price decimal
 3. Activate WooCommerce, then MadaCommerce.
 4. Go to **Settings > MadaCommerce** and designate the first shop Owner.
 
+The mobile app authenticates with an `Authorization: Bearer` header. Some Apache setups drop this header before PHP sees it; if the app cannot log in, add this line to the site's `.htaccess`, before the WordPress rules:
+
+```apache
+SetEnvIf Authorization "(.*)" HTTP_AUTHORIZATION=$1
+```
+
 ## Development
 
 Requirements: PHP 8.5, Composer, Node.js 22+, Docker.
