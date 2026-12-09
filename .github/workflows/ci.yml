@@ -114,6 +114,9 @@ jobs:
       # The public site with Twenty Twenty-Five and Storefront, at desktop and phone sizes.
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
+        env:
+          # Chromium is installed above: the test script would otherwise download every Playwright browser.
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
       - uses: actions/upload-artifact@v4
         if: failure()
         with:

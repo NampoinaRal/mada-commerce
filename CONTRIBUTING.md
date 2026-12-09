@@ -57,7 +57,7 @@ npm run test:js           # admin screens and public script tests (Vitest)
 npm run test:e2e          # public site in a browser (Playwright), see below
 ```
 
-The end-to-end tests run against the wp-env tests site (port 8889) with Twenty Twenty-Five and Storefront, at desktop and phone sizes. They create their products before each run. Install the browser once with `npx playwright install chromium`. Failures leave screenshots and traces in `artifacts/test-results`.
+The end-to-end tests run against the wp-env tests site (port 8889) with Twenty Twenty-Five and Storefront, at desktop and phone sizes. They create their products before each run. Install the browser once with `npx playwright install chromium`, and set `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1` to keep the test script from downloading the other Playwright browsers on each run. Failures leave screenshots and traces in `artifacts/test-results`.
 
 A failing critical test (permissions, authentication, sessions, prices, catalogue, deletions) blocks the merge.
 

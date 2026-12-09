@@ -25,7 +25,9 @@ module.exports = async function globalSetup( config ) {
 	wp( 'option update woocommerce_currency MGA' );
 	wp( 'option update woocommerce_price_num_decimals 0' );
 	wp( "rewrite structure '/%postname%/' --hard" );
-	wp( 'wc tool run install_pages --user=admin' );
+	// Directly: the "wc tool" command goes through the REST API, whose loading exceeds the WP-CLI memory limit with
+	// WordPress 7.2.
+	wp( `eval 'WC_Install::create_pages();'` );
 	wp( `eval '\\MadaCommerce\\Contact_Cart\\Contact_Cart_Page::ensure();'` );
 
 	const { storageState, baseURL } = config.projects[ 0 ].use;
