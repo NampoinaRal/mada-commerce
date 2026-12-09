@@ -28,6 +28,7 @@ import Screen from '../../components/screen';
 import { takeFlash } from '../../flash';
 import { formatDate } from '../../format';
 import { navigate } from '../../router';
+import CatalogTabs from '../catalog-tabs';
 
 export const PER_PAGE = 20;
 
@@ -138,6 +139,7 @@ export default function ProductList( { route } ) {
 				</Link>
 			}
 		>
+			<CatalogTabs current="products" />
 			{ notice && (
 				<Notice status="success" onRemove={ () => setNotice( null ) }>
 					{ notice }

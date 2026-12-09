@@ -32,7 +32,12 @@ import Screen from '../../components/screen';
 import { setFlash, takeFlash } from '../../flash';
 import { formatPrice, normalizePrice } from '../../format';
 import { navigate, setNavigationGuard } from '../../router';
+import AttributesEditor, {
+	attributesPayload,
+	toAttributeRows,
+} from './attributes-editor';
 import CategoryPicker from './category-picker';
+import VariationsPanel from './variations-panel';
 
 /**
  * Fields of the form, as sent to the API.
@@ -48,6 +53,7 @@ const FIELDS = [
 	'category_ids',
 	'image_id',
 	'gallery_ids',
+	'attributes',
 ];
 
 export const NEW_PRODUCT = {
@@ -62,6 +68,7 @@ export const NEW_PRODUCT = {
 	category_ids: [],
 	image_id: null,
 	gallery_ids: [],
+	attributes: [],
 	compatibility: { is_compatible: true, reasons: [] },
 };
 
@@ -83,6 +90,7 @@ function toForm( product ) {
 		category_ids: product.category_ids,
 		image_id: product.image_id,
 		gallery_ids: product.gallery_ids,
+		attributes: toAttributeRows( product.attributes ),
 	};
 }
 
@@ -99,6 +107,11 @@ export function productPayload( form, initial, type ) {
 	const values = {
 		...form,
 		regular_price: normalizePrice( form.regular_price ),
+		attributes: attributesPayload( form.attributes ),
+	};
+	const before = initial && {
+		...initial,
+		attributes: attributesPayload( initial.attributes ),
 	};
 	const fields = FIELDS.filter( ( field ) => {
 		if (
@@ -111,9 +124,9 @@ export function productPayload( form, initial, type ) {
 			return false;
 		}
 		return (
-			initial === null ||
+			before === null ||
 			JSON.stringify( values[ field ] ) !==
-				JSON.stringify( initial[ field ] )
+				JSON.stringify( before[ field ] )
 		);
 	} );
 
@@ -179,6 +192,7 @@ export default function ProductEditor( { id } ) {
 	const categories = useCategories();
 
 	const [ product, setProduct ] = useState( isNew ? NEW_PRODUCT : null );
+	const [ newType, setNewType ] = useState( 'simple' );
 	const [ etag, setEtag ] = useState( null );
 	const [ initial, setInitial ] = useState( isNew ? null : undefined );
 	const [ form, setForm ] = useState( toForm( NEW_PRODUCT ) );
@@ -204,9 +218,13 @@ export default function ProductEditor( { id } ) {
 	const payload = useMemo(
 		() =>
 			product
-				? productPayload( form, initial ?? null, product.type )
+				? productPayload(
+						form,
+						initial ?? null,
+						isNew ? newType : product.type
+					)
 				: {},
-		[ form, initial, product ]
+		[ form, initial, product, isNew, newType ]
 	);
 	const isDirty = isNew
 		? JSON.stringify( form ) !== JSON.stringify( toForm( NEW_PRODUCT ) )
@@ -230,7 +248,9 @@ export default function ProductEditor( { id } ) {
 		);
 	}
 
-	const isVariable = product.type === 'variable';
+	const productType = isNew ? newType : product.type;
+	const isVariable = productType === 'variable';
+	const attributesChanged = 'attributes' in payload;
 	const isReadOnly = ! product.compatibility.is_compatible;
 	const fieldErrors =
 		error?.code === 'validation_error' ? error.fieldErrors : {};
@@ -242,6 +262,11 @@ export default function ProductEditor( { id } ) {
 
 	const save = async ( event ) => {
 		event.preventDefault();
+		// Dialogs inside the form (variations) are rendered elsewhere in the page, but React still passes their
+		// submit events up to this form.
+		if ( event.target !== event.currentTarget ) {
+			return;
+		}
 		setIsSaving( true );
 		setError( null );
 		setNotice( null );
@@ -412,10 +437,15 @@ export default function ProductEditor( { id } ) {
 						<CardBody>
 							{ isVariable ? (
 								<p>
-									{ __(
-										'Each variation of this product has its own price.',
-										'mada-commerce'
-									) }
+									{ isNew
+										? __(
+												'Each variation of this product has its own price. Choose the attributes below, create the product, then add its variations.',
+												'mada-commerce'
+											)
+										: __(
+												'Each variation of this product has its own price: see the variations below.',
+												'mada-commerce'
+											) }
 								</p>
 							) : (
 								<>
@@ -527,6 +557,28 @@ export default function ProductEditor( { id } ) {
 							/>
 						</CardBody>
 					</Card>
+
+					<AttributesEditor
+						value={ form.attributes }
+						onChange={ change( 'attributes' ) }
+						type={ productType }
+						disabled={ isReadOnly }
+						errors={ fieldErrors.attributes }
+					/>
+
+					{ ! isNew && isVariable && (
+						<VariationsPanel
+							product={ product }
+							attributesChanged={ attributesChanged }
+							disabled={ isReadOnly }
+							onChanged={ () => {
+								// The product's compatibility depends on its variations. Unsaved changes are kept.
+								if ( ! isDirty ) {
+									loaded.reload();
+								}
+							} }
+						/>
+					) }
 				</div>
 
 				<div className="madacommerce-editor__side">
@@ -535,7 +587,35 @@ export default function ProductEditor( { id } ) {
 							<h2>{ __( 'Publication', 'mada-commerce' ) }</h2>
 						</CardHeader>
 						<CardBody>
-							{ ! isNew && <p>{ typeLabel( product.type ) }</p> }
+							{ isNew ? (
+								<RadioControl
+									label={ __(
+										'Type of product',
+										'mada-commerce'
+									) }
+									selected={ newType }
+									options={ [
+										{
+											label: typeLabel( 'simple' ),
+											value: 'simple',
+										},
+										{
+											label: __(
+												'Variable product: several versions, such as sizes or colours, each with its own price',
+												'mada-commerce'
+											),
+											value: 'variable',
+										},
+									] }
+									onChange={ setNewType }
+									help={ __(
+										'The type cannot change after creation.',
+										'mada-commerce'
+									) }
+								/>
+							) : (
+								<p>{ typeLabel( product.type ) }</p>
+							) }
 							<ToggleControl
 								__nextHasNoMarginBottom
 								label={ __(

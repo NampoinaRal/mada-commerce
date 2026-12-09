@@ -82,6 +82,7 @@ describe( 'Product editor', () => {
 				category_ids: [ 4 ],
 				image_id: null,
 				gallery_ids: [],
+				attributes: [],
 			},
 		} );
 		await waitFor( () =>

@@ -1,63 +1,17 @@
 /**
- * WordPress dependencies
- */
-import { useCallback, useEffect, useState } from '@wordpress/element';
-
-/**
  * Internal dependencies
  */
-import { request } from '../api/client';
+import { useAllPages } from '../api/use-all-pages';
 
 /**
- * Every category, read page by page.
+ * Every category.
  *
  * @return {{categories: Object[], error: import('../api/client').ApiError|null, isLoading: boolean, reload: () => void}} State.
  */
 export function useCategories() {
-	const [ version, setVersion ] = useState( 0 );
-	const [ state, setState ] = useState( {
-		categories: [],
-		error: null,
-		isLoading: true,
-	} );
+	const { items, ...state } = useAllPages( '/categories' );
 
-	useEffect( () => {
-		let current = true;
-
-		( async () => {
-			const categories = [];
-			let page = 1;
-			let pages = 1;
-			do {
-				const response = await request( '/categories', {
-					query: { page, per_page: 100 },
-				} );
-				categories.push( ...response.data );
-				pages = response.meta?.total_pages ?? 1;
-				page++;
-			} while ( page <= pages );
-			return categories;
-		} )().then(
-			( categories ) =>
-				current &&
-				setState( { categories, error: null, isLoading: false } ),
-			( error ) =>
-				current &&
-				setState( ( previous ) => ( {
-					...previous,
-					error,
-					isLoading: false,
-				} ) )
-		);
-
-		return () => {
-			current = false;
-		};
-	}, [ version ] );
-
-	const reload = useCallback( () => setVersion( ( v ) => v + 1 ), [] );
-
-	return { ...state, reload };
+	return { categories: items, ...state };
 }
 
 /**
@@ -90,4 +44,27 @@ export function categoryTree( categories ) {
 	visit( 0, 0 );
 
 	return ordered;
+}
+
+/**
+ * IDs of a category and of all its sub-categories: a category cannot move under any of them.
+ *
+ * @param {Object[]} categories Every category.
+ * @param {number}   id         Category ID.
+ * @return {Set<number>} IDs.
+ */
+export function descendantIds( categories, id ) {
+	const found = new Set( [ id ] );
+	let added = true;
+	while ( added ) {
+		added = false;
+		categories.forEach( ( category ) => {
+			if ( found.has( category.parent ) && ! found.has( category.id ) ) {
+				found.add( category.id );
+				added = true;
+			}
+		} );
+	}
+
+	return found;
 }
