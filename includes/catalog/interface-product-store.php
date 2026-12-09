@@ -7,6 +7,8 @@
 
 namespace MadaCommerce\Catalog;
 
+use MadaCommerce\Core\Business_Error;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -54,7 +56,7 @@ interface Product_Store {
 	 * @param string               $type Product type.
 	 * @param array<string, mixed> $data Validated fields.
 	 * @return int Product ID.
-	 * @throws Catalog_Error When the engine refuses a value (for example a duplicate SKU).
+	 * @throws Business_Error When the engine refuses a value (for example a duplicate SKU).
 	 */
 	public function create_product( string $type, array $data ): int;
 
@@ -64,7 +66,7 @@ interface Product_Store {
 	 * @param int                  $id      Product ID.
 	 * @param array<string, mixed> $changes Validated fields to change.
 	 * @return void
-	 * @throws Catalog_Error When the engine refuses a value.
+	 * @throws Business_Error When the engine refuses a value.
 	 */
 	public function update_product( int $id, array $changes ): void;
 
@@ -90,7 +92,7 @@ interface Product_Store {
 	 * @param int                  $parent_id Variable product ID.
 	 * @param array<string, mixed> $data      Validated fields.
 	 * @return int Variation ID.
-	 * @throws Catalog_Error When the engine refuses a value.
+	 * @throws Business_Error When the engine refuses a value.
 	 */
 	public function create_variation( int $parent_id, array $data ): int;
 
@@ -100,7 +102,7 @@ interface Product_Store {
 	 * @param int                  $id      Variation ID.
 	 * @param array<string, mixed> $changes Validated fields to change.
 	 * @return void
-	 * @throws Catalog_Error When the engine refuses a value.
+	 * @throws Business_Error When the engine refuses a value.
 	 */
 	public function update_variation( int $id, array $changes ): void;
 

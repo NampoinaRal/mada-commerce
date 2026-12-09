@@ -35,6 +35,9 @@ tests_add_filter(
 	}
 );
 
+// The test site runs on localhost, whose default sender address (wordpress@localhost) PHPMailer refuses.
+tests_add_filter( 'wp_mail_from', static fn() => 'wordpress@example.org' );
+
 require $madacommerce_tests_dir . '/includes/bootstrap.php';
 
 require __DIR__ . '/ProductFactory.php';

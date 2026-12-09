@@ -7,14 +7,14 @@
 
 namespace MadaCommerce\WooCommerce;
 
-use MadaCommerce\Catalog\Catalog_Error;
+use MadaCommerce\Core\Business_Error;
 use MadaCommerce\Catalog\Category_Store;
 use WP_Error;
 use WP_Term;
 
 defined( 'ABSPATH' ) || exit;
 
-// phpcs:disable WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Catalog_Error messages are returned as JSON by the REST API, never printed as HTML.
+// phpcs:disable WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Business_Error messages are returned as JSON by the REST API, never printed as HTML.
 
 /**
  * Stores categories as terms of the WooCommerce `product_cat` taxonomy. The image is the `thumbnail_id` term meta
@@ -81,7 +81,7 @@ final class WooCommerce_Category_Store implements Category_Store {
 	 *
 	 * @param array<string, mixed> $data Validated fields.
 	 * @return int
-	 * @throws Catalog_Error When WordPress refuses the category.
+	 * @throws Business_Error When WordPress refuses the category.
 	 */
 	public function create_category( array $data ): int {
 		$result = wp_insert_term(
@@ -105,7 +105,7 @@ final class WooCommerce_Category_Store implements Category_Store {
 	 * @param int                  $id      Category ID.
 	 * @param array<string, mixed> $changes Validated fields.
 	 * @return void
-	 * @throws Catalog_Error When WordPress refuses the change.
+	 * @throws Business_Error When WordPress refuses the change.
 	 */
 	public function update_category( int $id, array $changes ): void {
 		$args = array();
@@ -264,11 +264,11 @@ final class WooCommerce_Category_Store implements Category_Store {
 	 *
 	 * @param array<string, mixed>|WP_Error $result Result.
 	 * @return array<string, mixed>
-	 * @throws Catalog_Error When WordPress returned an error.
+	 * @throws Business_Error When WordPress returned an error.
 	 */
 	private static function checked( $result ): array {
 		if ( $result instanceof WP_Error ) {
-			throw Catalog_Error::validation( array( 'name' => array( $result->get_error_message() ) ) );
+			throw Business_Error::validation( array( 'name' => array( $result->get_error_message() ) ) );
 		}
 
 		return $result;

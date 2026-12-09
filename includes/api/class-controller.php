@@ -7,7 +7,7 @@
 
 namespace MadaCommerce\Api;
 
-use MadaCommerce\Catalog\Catalog_Error;
+use MadaCommerce\Core\Business_Error;
 use MadaCommerce\Permissions\Capabilities;
 use MadaCommerce\System\System_Status;
 use MadaCommerce\Users\Member_Repository;
@@ -86,6 +86,24 @@ abstract class Controller {
 	 */
 	public function can_manage_media() {
 		return $this->authorize( Capabilities::MANAGE_MEDIA, true );
+	}
+
+	/**
+	 * Permission callback of the member and invitation routes. They do not need the catalogue.
+	 *
+	 * @return true|WP_Error
+	 */
+	public function can_manage_members() {
+		return $this->authorize( Capabilities::MANAGE_MEMBERS, false );
+	}
+
+	/**
+	 * Permission callback of the settings routes. They stay available while the catalogue is blocked.
+	 *
+	 * @return true|WP_Error
+	 */
+	public function can_manage_settings() {
+		return $this->authorize( Capabilities::MANAGE_SETTINGS, false );
 	}
 
 	/**
@@ -184,10 +202,10 @@ abstract class Controller {
 	/**
 	 * Error response of a business error.
 	 *
-	 * @param Catalog_Error $error Business error.
+	 * @param Business_Error $error Business error.
 	 * @return WP_Error
 	 */
-	protected static function error( Catalog_Error $error ): WP_Error {
+	protected static function error( Business_Error $error ): WP_Error {
 		return new WP_Error( $error->error_code(), $error->getMessage(), array( 'status' => $error->status() ) + $error->data() );
 	}
 
@@ -200,7 +218,7 @@ abstract class Controller {
 	protected static function handle( callable $call ) {
 		try {
 			return $call();
-		} catch ( Catalog_Error $error ) {
+		} catch ( Business_Error $error ) {
 			return self::error( $error );
 		}
 	}
@@ -235,6 +253,34 @@ abstract class Controller {
 				return $precondition ?? $change();
 			}
 		);
+	}
+
+	/**
+	 * Reads optional list filters with fixed allowed values.
+	 *
+	 * @param WP_REST_Request         $request Request.
+	 * @param array<string, string[]> $allowed Filter name => allowed values.
+	 * @param array<string, string[]> $errors  Errors, completed by reference.
+	 * @return array<string, string>
+	 */
+	protected static function enum_filters( WP_REST_Request $request, array $allowed, array &$errors ): array {
+		$filters = array();
+
+		foreach ( $allowed as $name => $values ) {
+			$value = $request->get_param( $name );
+			if ( null === $value || '' === $value ) {
+				continue;
+			}
+
+			if ( in_array( $value, $values, true ) ) {
+				$filters[ $name ] = $value;
+			} else {
+				/* translators: %s: allowed values, separated by commas. */
+				$errors[ $name ][] = sprintf( __( 'Allowed values: %s.', 'mada-commerce' ), implode( ', ', $values ) );
+			}
+		}
+
+		return $filters;
 	}
 
 	/**

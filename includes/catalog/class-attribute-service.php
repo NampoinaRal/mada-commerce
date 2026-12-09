@@ -7,9 +7,11 @@
 
 namespace MadaCommerce\Catalog;
 
+use MadaCommerce\Core\Business_Error;
+
 defined( 'ABSPATH' ) || exit;
 
-// phpcs:disable WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Catalog_Error messages are returned as JSON by the REST API, never printed as HTML.
+// phpcs:disable WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Business_Error messages are returned as JSON by the REST API, never printed as HTML.
 
 /**
  * Creates, reads, updates and deletes global attributes and their terms.
@@ -68,12 +70,12 @@ final class Attribute_Service {
 	 *
 	 * @param int $id Attribute ID.
 	 * @return array<string, mixed>
-	 * @throws Catalog_Error When the attribute does not exist.
+	 * @throws Business_Error When the attribute does not exist.
 	 */
 	public function get_attribute( int $id ): array {
 		$attribute = $this->store->get_attribute( $id );
 		if ( null === $attribute ) {
-			throw Catalog_Error::not_found( 'attribute' );
+			throw Business_Error::not_found( 'attribute' );
 		}
 
 		return $attribute;
@@ -84,7 +86,7 @@ final class Attribute_Service {
 	 *
 	 * @param array<string, mixed> $input Request fields.
 	 * @return array<string, mixed> Created attribute.
-	 * @throws Catalog_Error When the data is invalid.
+	 * @throws Business_Error When the data is invalid.
 	 */
 	public function create_attribute( array $input ): array {
 		$errors = array();
@@ -96,7 +98,7 @@ final class Attribute_Service {
 		$data = $this->validate_attribute( $input, $errors );
 
 		if ( array() !== $errors ) {
-			throw Catalog_Error::validation( $errors );
+			throw Business_Error::validation( $errors );
 		}
 
 		$id = $this->store->create_attribute(
@@ -117,7 +119,7 @@ final class Attribute_Service {
 	 * @param int                  $id    Attribute ID.
 	 * @param array<string, mixed> $input Request fields.
 	 * @return array<string, mixed> Updated attribute.
-	 * @throws Catalog_Error When the attribute does not exist or the data is invalid.
+	 * @throws Business_Error When the attribute does not exist or the data is invalid.
 	 */
 	public function update_attribute( int $id, array $input ): array {
 		$this->get_attribute( $id );
@@ -130,7 +132,7 @@ final class Attribute_Service {
 		}
 
 		if ( array() !== $errors ) {
-			throw Catalog_Error::validation( $errors );
+			throw Business_Error::validation( $errors );
 		}
 
 		if ( array() !== $changes ) {
@@ -145,13 +147,13 @@ final class Attribute_Service {
 	 *
 	 * @param int $id Attribute ID.
 	 * @return void
-	 * @throws Catalog_Error When the attribute does not exist or is used.
+	 * @throws Business_Error When the attribute does not exist or is used.
 	 */
 	public function delete_attribute( int $id ): void {
 		$this->get_attribute( $id );
 
 		if ( $this->store->attribute_in_use( $id ) ) {
-			throw Catalog_Error::conflict(
+			throw Business_Error::conflict(
 				'attribute_in_use',
 				__( 'Products or variations still use this attribute. Remove it from them before deleting it.', 'mada-commerce' )
 			);
@@ -174,7 +176,7 @@ final class Attribute_Service {
 	 * @param int                    $page         Page number.
 	 * @param int                    $per_page     Page size.
 	 * @return array{items: array<int, array<string, mixed>>, total: int}
-	 * @throws Catalog_Error When the attribute does not exist.
+	 * @throws Business_Error When the attribute does not exist.
 	 */
 	public function list_terms( int $attribute_id, array $filters, int $page, int $per_page ): array {
 		$this->get_attribute( $attribute_id );
@@ -188,14 +190,14 @@ final class Attribute_Service {
 	 * @param int $attribute_id Attribute ID.
 	 * @param int $term_id      Term ID.
 	 * @return array<string, mixed>
-	 * @throws Catalog_Error When the attribute or the term does not exist.
+	 * @throws Business_Error When the attribute or the term does not exist.
 	 */
 	public function get_term( int $attribute_id, int $term_id ): array {
 		$this->get_attribute( $attribute_id );
 
 		$term = $this->store->get_term( $attribute_id, $term_id );
 		if ( null === $term ) {
-			throw Catalog_Error::not_found( 'term' );
+			throw Business_Error::not_found( 'term' );
 		}
 
 		return $term;
@@ -207,7 +209,7 @@ final class Attribute_Service {
 	 * @param int                  $attribute_id Attribute ID.
 	 * @param array<string, mixed> $input        Request fields.
 	 * @return array<string, mixed> Created term.
-	 * @throws Catalog_Error When the attribute does not exist or the data is invalid.
+	 * @throws Business_Error When the attribute does not exist or the data is invalid.
 	 */
 	public function create_term( int $attribute_id, array $input ): array {
 		$this->get_attribute( $attribute_id );
@@ -220,7 +222,7 @@ final class Attribute_Service {
 		$data = $this->validate_term( $attribute_id, $input, 0, $errors );
 
 		if ( array() !== $errors ) {
-			throw Catalog_Error::validation( $errors );
+			throw Business_Error::validation( $errors );
 		}
 
 		return $this->get_term( $attribute_id, $this->store->create_term( $attribute_id, $data ) );
@@ -233,7 +235,7 @@ final class Attribute_Service {
 	 * @param int                  $term_id      Term ID.
 	 * @param array<string, mixed> $input        Request fields.
 	 * @return array<string, mixed> Updated term.
-	 * @throws Catalog_Error When the term does not exist or the data is invalid.
+	 * @throws Business_Error When the term does not exist or the data is invalid.
 	 */
 	public function update_term( int $attribute_id, int $term_id, array $input ): array {
 		$this->get_term( $attribute_id, $term_id );
@@ -242,7 +244,7 @@ final class Attribute_Service {
 		$changes = $this->validate_term( $attribute_id, $input, $term_id, $errors );
 
 		if ( array() !== $errors ) {
-			throw Catalog_Error::validation( $errors );
+			throw Business_Error::validation( $errors );
 		}
 
 		if ( array() !== $changes ) {
@@ -258,13 +260,13 @@ final class Attribute_Service {
 	 * @param int $attribute_id Attribute ID.
 	 * @param int $term_id      Term ID.
 	 * @return void
-	 * @throws Catalog_Error When the term does not exist or is used.
+	 * @throws Business_Error When the term does not exist or is used.
 	 */
 	public function delete_term( int $attribute_id, int $term_id ): void {
 		$this->get_term( $attribute_id, $term_id );
 
 		if ( $this->store->term_in_use( $attribute_id, $term_id ) ) {
-			throw Catalog_Error::conflict(
+			throw Business_Error::conflict(
 				'term_in_use',
 				__( 'Products or variations still use this value. Remove it from them before deleting it.', 'mada-commerce' )
 			);

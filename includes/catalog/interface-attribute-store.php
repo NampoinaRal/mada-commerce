@@ -7,6 +7,8 @@
 
 namespace MadaCommerce\Catalog;
 
+use MadaCommerce\Core\Business_Error;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -47,7 +49,7 @@ interface Attribute_Store {
 	 * @param array<string, mixed> $data Validated `name`, `slug` (empty to derive it from the name), `type`, `order_by`
 	 *                                   and `has_archives`.
 	 * @return int Attribute ID.
-	 * @throws Catalog_Error When the slug is refused.
+	 * @throws Business_Error When the slug is refused.
 	 */
 	public function create_attribute( array $data ): int;
 
@@ -57,7 +59,7 @@ interface Attribute_Store {
 	 * @param int                  $id      Attribute ID.
 	 * @param array<string, mixed> $changes Validated fields.
 	 * @return void
-	 * @throws Catalog_Error When the slug is refused.
+	 * @throws Business_Error When the slug is refused.
 	 */
 	public function update_attribute( int $id, array $changes ): void;
 

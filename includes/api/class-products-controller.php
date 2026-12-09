@@ -7,7 +7,7 @@
 
 namespace MadaCommerce\Api;
 
-use MadaCommerce\Catalog\Catalog_Error;
+use MadaCommerce\Core\Business_Error;
 use MadaCommerce\Catalog\Price_Type;
 use MadaCommerce\Catalog\Product_Compatibility;
 use MadaCommerce\Catalog\Product_Service;
@@ -139,7 +139,7 @@ final class Products_Controller extends Controller {
 
 		try {
 			$product = $this->products->create_product( $body );
-		} catch ( Catalog_Error $error ) {
+		} catch ( Business_Error $error ) {
 			return self::error( $error );
 		}
 
@@ -158,7 +158,7 @@ final class Products_Controller extends Controller {
 	public function get_item( WP_REST_Request $request ) {
 		try {
 			return self::resource( $this->products->get_product( (int) $request['id'] ) );
-		} catch ( Catalog_Error $error ) {
+		} catch ( Business_Error $error ) {
 			return self::error( $error );
 		}
 	}
@@ -183,7 +183,7 @@ final class Products_Controller extends Controller {
 			}
 
 			return self::resource( $this->products->update_product( $id, $body ) );
-		} catch ( Catalog_Error $error ) {
+		} catch ( Business_Error $error ) {
 			return self::error( $error );
 		}
 	}
@@ -203,7 +203,7 @@ final class Products_Controller extends Controller {
 			}
 
 			$this->products->delete_product( $id );
-		} catch ( Catalog_Error $error ) {
+		} catch ( Business_Error $error ) {
 			return self::error( $error );
 		}
 

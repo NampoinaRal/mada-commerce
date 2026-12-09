@@ -7,9 +7,11 @@
 
 namespace MadaCommerce\Catalog;
 
+use MadaCommerce\Core\Business_Error;
+
 defined( 'ABSPATH' ) || exit;
 
-// phpcs:disable WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Catalog_Error messages are returned as JSON by the REST API, never printed as HTML.
+// phpcs:disable WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Business_Error messages are returned as JSON by the REST API, never printed as HTML.
 
 /**
  * Lists, uploads and deletes the images of the catalogue.
@@ -60,12 +62,12 @@ final class Media_Service {
 	 *
 	 * @param int $id Attachment ID.
 	 * @return array<string, mixed>
-	 * @throws Catalog_Error When the media does not exist or is not visible.
+	 * @throws Business_Error When the media does not exist or is not visible.
 	 */
 	public function get_media( int $id ): array {
 		$media = $this->store->get_media( $id );
 		if ( null === $media ) {
-			throw Catalog_Error::not_found( 'media' );
+			throw Business_Error::not_found( 'media' );
 		}
 
 		return $media;
@@ -96,7 +98,7 @@ final class Media_Service {
 	 * @param mixed                $file  Uploaded file, as PHP describes it in `$_FILES`.
 	 * @param array<string, mixed> $input Other request fields (`alt_text`).
 	 * @return array<string, mixed> Created media.
-	 * @throws Catalog_Error When the file or the fields are refused.
+	 * @throws Business_Error When the file or the fields are refused.
 	 */
 	public function upload( $file, array $input ): array {
 		$errors = array();
@@ -121,7 +123,7 @@ final class Media_Service {
 		}
 
 		if ( array() !== $errors ) {
-			throw Catalog_Error::validation( $errors );
+			throw Business_Error::validation( $errors );
 		}
 
 		$size = is_int( $file['size'] ?? null ) ? $file['size'] : (int) @filesize( $file['tmp_name'] ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- A missing file is handled as an empty one.
@@ -131,7 +133,7 @@ final class Media_Service {
 
 		$type = $this->store->detect_image_type( $file['tmp_name'], $file['name'] );
 		if ( null === $type || ! in_array( $type, self::ALLOWED_TYPES, true ) ) {
-			throw Catalog_Error::media_refused(
+			throw Business_Error::media_refused(
 				'media_type_not_allowed',
 				__( 'Only JPEG, PNG and WebP images are accepted.', 'mada-commerce' )
 			);
@@ -145,13 +147,13 @@ final class Media_Service {
 	 *
 	 * @param int $id Attachment ID.
 	 * @return void
-	 * @throws Catalog_Error When the media does not exist, is not visible or is still used.
+	 * @throws Business_Error When the media does not exist, is not visible or is still used.
 	 */
 	public function delete_media( int $id ): void {
 		$this->get_media( $id );
 
 		if ( $this->store->is_used( $id ) ) {
-			throw Catalog_Error::conflict(
+			throw Business_Error::conflict(
 				'media_in_use',
 				__( 'This image is still used on the site. Remove it from the products, categories and pages that use it first.', 'mada-commerce' )
 			);
@@ -163,10 +165,10 @@ final class Media_Service {
 	/**
 	 * Error for a file over the size limit.
 	 *
-	 * @return Catalog_Error
+	 * @return Business_Error
 	 */
-	private function too_large(): Catalog_Error {
-		return Catalog_Error::media_refused(
+	private function too_large(): Business_Error {
+		return Business_Error::media_refused(
 			'media_too_large',
 			sprintf(
 				/* translators: %s: size limit, for example "10 MB". */

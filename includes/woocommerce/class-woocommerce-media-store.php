@@ -7,14 +7,14 @@
 
 namespace MadaCommerce\WooCommerce;
 
-use MadaCommerce\Catalog\Catalog_Error;
+use MadaCommerce\Core\Business_Error;
 use MadaCommerce\Catalog\Media_Store;
 use WP_Post;
 use WP_Query;
 
 defined( 'ABSPATH' ) || exit;
 
-// phpcs:disable WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Catalog_Error messages are returned as JSON by the REST API, never printed as HTML.
+// phpcs:disable WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Business_Error messages are returned as JSON by the REST API, never printed as HTML.
 // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Visibility and usage must be exact at the time of the request.
 
 /**
@@ -129,7 +129,7 @@ final class WooCommerce_Media_Store implements Media_Store {
 	 * @param array<string, mixed> $file     Checked upload.
 	 * @param string               $alt_text Alternative text.
 	 * @return int
-	 * @throws Catalog_Error When WordPress cannot store the file.
+	 * @throws Business_Error When WordPress cannot store the file.
 	 */
 	public function create_media( array $file, string $alt_text ): int {
 		require_once ABSPATH . 'wp-admin/includes/file.php';
@@ -145,7 +145,7 @@ final class WooCommerce_Media_Store implements Media_Store {
 		$upload = wp_handle_upload( $file, $overrides );
 
 		if ( isset( $upload['error'] ) || ! isset( $upload['file'], $upload['url'], $upload['type'] ) ) {
-			throw Catalog_Error::validation( array( 'file' => array( (string) ( $upload['error'] ?? __( 'The upload failed. Try again.', 'mada-commerce' ) ) ) ) );
+			throw Business_Error::validation( array( 'file' => array( (string) ( $upload['error'] ?? __( 'The upload failed. Try again.', 'mada-commerce' ) ) ) ) );
 		}
 
 		$id = wp_insert_attachment(
@@ -163,7 +163,7 @@ final class WooCommerce_Media_Store implements Media_Store {
 
 		if ( is_wp_error( $id ) ) {
 			wp_delete_file( $upload['file'] );
-			throw Catalog_Error::validation( array( 'file' => array( $id->get_error_message() ) ) );
+			throw Business_Error::validation( array( 'file' => array( $id->get_error_message() ) ) );
 		}
 
 		wp_update_attachment_metadata( $id, wp_generate_attachment_metadata( $id, $upload['file'] ) );
