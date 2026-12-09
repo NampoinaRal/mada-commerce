@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-09T15:19:50+00:00\n"
+"POT-Creation-Date: 2026-12-09T15:53:41+00:00\n"
 "Project-Id-Version: MadaCommerce 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/mada-commerce\n"
 "X-Domain: mada-commerce\n"
@@ -16,12 +16,12 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: mada-commerce.php:3
-#: admin/class-admin-app.php:91
-#: admin/class-admin-app.php:92
-#: admin/class-admin-app.php:157
+#: admin/class-admin-app.php:96
+#: admin/class-admin-app.php:97
+#: admin/class-admin-app.php:162
 #: admin/class-product-compatibility-column.php:64
 #: admin/class-setup-screen.php:100
-#: admin/js/build/index.js:1
+#: admin/js/build/index.js:11
 msgid "MadaCommerce"
 msgstr ""
 
@@ -39,11 +39,15 @@ msgstr ""
 msgid "Overview"
 msgstr ""
 
-#: admin/class-admin-app.php:155
+#: admin/class-admin-app.php:82
+msgid "Catalogue"
+msgstr ""
+
+#: admin/class-admin-app.php:160
 msgid "The MadaCommerce screens need JavaScript."
 msgstr ""
 
-#: admin/class-admin-app.php:158
+#: admin/class-admin-app.php:163
 msgid "The MadaCommerce screens are missing from this copy of the plugin. Install the plugin from its release archive, or run \"npm run build\" in a development copy."
 msgstr ""
 
@@ -204,16 +208,17 @@ msgid "Products, variations, categories, attributes and media are never deleted:
 msgstr ""
 
 #: admin/class-setup-screen.php:289
+#: admin/js/build/index.js:5
 msgid "Save"
 msgstr ""
 
 #: admin/class-status-table.php:35
-#: admin/js/build/index.js:1
+#: admin/js/build/index.js:11
 msgid "OK"
 msgstr ""
 
 #: admin/class-status-table.php:35
-#: admin/js/build/index.js:1
+#: admin/js/build/index.js:11
 msgid "To fix"
 msgstr ""
 
@@ -282,6 +287,14 @@ msgstr ""
 msgid "Log in with the invited account first."
 msgstr ""
 
+#: includes/api/class-media-controller.php:143
+msgid "Give media IDs separated by commas."
+msgstr ""
+
+#: includes/api/class-media-controller.php:151
+msgid "Give at most 100 media IDs."
+msgstr ""
+
 #: includes/api/class-products-controller.php:242
 msgid "The category must be a category ID."
 msgstr ""
@@ -301,7 +314,7 @@ msgstr ""
 #: includes/auth/class-session-service.php:601
 #: includes/catalog/class-attribute-service.php:301
 #: includes/catalog/class-input.php:73
-#: includes/catalog/class-media-service.php:109
+#: includes/catalog/class-media-service.php:110
 #: includes/catalog/class-product-service.php:472
 #: includes/catalog/class-product-service.php:515
 #: includes/users/class-member-service.php:265
@@ -369,25 +382,25 @@ msgstr ""
 msgid "Another category with this name already exists at this level."
 msgstr ""
 
-#: includes/catalog/class-media-service.php:118
+#: includes/catalog/class-media-service.php:119
 msgid "Send one image in the \"file\" field."
 msgstr ""
 
-#: includes/catalog/class-media-service.php:122
-#: includes/woocommerce/class-woocommerce-media-store.php:148
+#: includes/catalog/class-media-service.php:123
+#: includes/woocommerce/class-woocommerce-media-store.php:152
 msgid "The upload failed. Try again."
 msgstr ""
 
-#: includes/catalog/class-media-service.php:138
+#: includes/catalog/class-media-service.php:139
 msgid "Only JPEG, PNG and WebP images are accepted."
 msgstr ""
 
-#: includes/catalog/class-media-service.php:158
+#: includes/catalog/class-media-service.php:159
 msgid "This image is still used on the site. Remove it from the products, categories and pages that use it first."
 msgstr ""
 
 #. translators: %s: size limit, for example "10 MB".
-#: includes/catalog/class-media-service.php:175
+#: includes/catalog/class-media-service.php:176
 #, php-format
 msgid "The image is too large. The limit is %s."
 msgstr ""
@@ -566,12 +579,12 @@ msgid "MadaCommerce requires WooCommerce %s or later."
 msgstr ""
 
 #: includes/permissions/class-roles.php:57
-#: admin/js/build/index.js:1
+#: admin/js/build/index.js:11
 msgid "Owner"
 msgstr ""
 
 #: includes/permissions/class-roles.php:59
-#: admin/js/build/index.js:1
+#: admin/js/build/index.js:11
 msgid "Collaborator"
 msgstr ""
 
@@ -909,20 +922,426 @@ msgstr ""
 msgid "Loading…"
 msgstr ""
 
-#. translators: 1: member name, 2: role, such as Owner.
+#: admin/js/build/index.js:1
+msgid "Description of the next image (optional)"
+msgstr ""
+
+#: admin/js/build/index.js:1
+msgid "Read aloud to visitors who cannot see the image."
+msgstr ""
+
+#: admin/js/build/index.js:1
+msgid "Uploading…"
+msgstr ""
+
+#: admin/js/build/index.js:1
+msgid "Upload an image"
+msgstr ""
+
+#: admin/js/build/index.js:1
+msgid "JPEG, PNG or WebP."
+msgstr ""
+
+#: admin/js/build/index.js:1
+msgid "No images yet. Upload the first one."
+msgstr ""
+
+#. translators: %d: image ID.
 #: admin/js/build/index.js:2
+#: admin/js/build/index.js:4
+#, js-format
+msgid "Image %d"
+msgstr ""
+
+#: admin/js/build/index.js:2
+msgid "Show more images"
+msgstr ""
+
+#: admin/js/build/index.js:2
+#: admin/js/build/index.js:4
+msgid "Cancel"
+msgstr ""
+
+#. translators: %d: number of images.
+#: admin/js/build/index.js:3
+#, js-format
+msgid "Use %d image"
+msgid_plural "Use %d images"
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/js/build/index.js:3
+msgid "Use this image"
+msgstr ""
+
+#: admin/js/build/index.js:4
+msgid "No image."
+msgstr ""
+
+#: admin/js/build/index.js:4
+msgid "Replace"
+msgstr ""
+
+#: admin/js/build/index.js:4
+msgid "Choose an image"
+msgstr ""
+
+#: admin/js/build/index.js:4
+msgid "Remove"
+msgstr ""
+
+#: admin/js/build/index.js:4
+#: admin/js/build/index.js:5
+msgid "Product image"
+msgstr ""
+
+#: admin/js/build/index.js:4
+msgid "No additional images."
+msgstr ""
+
+#: admin/js/build/index.js:4
+msgid "Move earlier"
+msgstr ""
+
+#: admin/js/build/index.js:4
+msgid "Move later"
+msgstr ""
+
+#: admin/js/build/index.js:4
+msgid "Remove from the gallery"
+msgstr ""
+
+#: admin/js/build/index.js:4
+msgid "Add images"
+msgstr ""
+
+#: admin/js/build/index.js:4
+msgid "Gallery images"
+msgstr ""
+
+#: admin/js/build/index.js:4
+msgid "Published"
+msgstr ""
+
+#: admin/js/build/index.js:4
+msgid "Draft"
+msgstr ""
+
+#: admin/js/build/index.js:4
+msgid "Variable product"
+msgstr ""
+
+#: admin/js/build/index.js:4
+msgid "Simple product"
+msgstr ""
+
+#: admin/js/build/index.js:4
+msgid "Price per variation"
+msgstr ""
+
+#: admin/js/build/index.js:4
+#: admin/js/build/index.js:9
+msgid "Price on request"
+msgstr ""
+
+#: admin/js/build/index.js:4
+msgid "This type of product is not managed by MadaCommerce."
+msgstr ""
+
+#: admin/js/build/index.js:4
+msgid "The price is not a whole number of ariary."
+msgstr ""
+
+#: admin/js/build/index.js:4
+msgid "The product is on request but still has a price."
+msgstr ""
+
+#: admin/js/build/index.js:4
+msgid "The product has a sale price, which MadaCommerce does not use."
+msgstr ""
+
+#: admin/js/build/index.js:4
+msgid "The variable product has its own price; prices belong to its variations."
+msgstr ""
+
+#: admin/js/build/index.js:4
+msgid "A variation does not match the attributes of the product."
+msgstr ""
+
+#: admin/js/build/index.js:4
+msgid "The product is published without any valid variation."
+msgstr ""
+
+#: admin/js/build/index.js:4
+msgid "No categories yet."
+msgstr ""
+
+#: admin/js/build/index.js:4
+#: admin/js/build/index.js:5
+#: admin/js/build/index.js:9
+msgid "Categories"
+msgstr ""
+
+#: admin/js/build/index.js:4
+msgid "The changes to this product are not saved. Leave anyway?"
+msgstr ""
+
+#: admin/js/build/index.js:4
+msgid "Edit product"
+msgstr ""
+
+#: admin/js/build/index.js:4
+msgid "Back to the products"
+msgstr ""
+
+#: admin/js/build/index.js:4
+#: admin/js/build/index.js:9
+msgid "Add a product"
+msgstr ""
+
+#: admin/js/build/index.js:4
+msgid "← All products"
+msgstr ""
+
+#: admin/js/build/index.js:4
+msgid "This product was changed in WooCommerce in a way MadaCommerce does not support, so it cannot be edited here. Fix it in WooCommerce, or delete it."
+msgstr ""
+
+#: admin/js/build/index.js:4
+msgid "Product created."
+msgstr ""
+
+#: admin/js/build/index.js:4
+msgid "Product saved."
+msgstr ""
+
+#: admin/js/build/index.js:4
+#: admin/js/build/index.js:9
+msgid "Name"
+msgstr ""
+
+#: admin/js/build/index.js:4
+msgid "Short description"
+msgstr ""
+
+#: admin/js/build/index.js:4
+msgid "Shown next to the price on the product page."
+msgstr ""
+
+#: admin/js/build/index.js:4
+msgid "Description"
+msgstr ""
+
+#: admin/js/build/index.js:4
+#: admin/js/build/index.js:9
+msgid "Price"
+msgstr ""
+
+#: admin/js/build/index.js:4
+msgid "Each variation of this product has its own price."
+msgstr ""
+
+#: admin/js/build/index.js:4
+msgid "Price mode"
+msgstr ""
+
+#: admin/js/build/index.js:4
+#: admin/js/build/index.js:9
+msgid "Fixed price"
+msgstr ""
+
+#: admin/js/build/index.js:4
+msgid "Price on request: no price is shown, buyers ask for it"
+msgstr ""
+
+#: admin/js/build/index.js:4
+msgid "Price in ariary"
+msgstr ""
+
+#. translators: %s: formatted price, such as 35 000 Ar.
+#: admin/js/build/index.js:5
+#, js-format
+msgid "Shown as %s."
+msgstr ""
+
+#: admin/js/build/index.js:5
+msgid "A whole number, without decimals."
+msgstr ""
+
+#: admin/js/build/index.js:5
+msgid "Reference"
+msgstr ""
+
+#: admin/js/build/index.js:5
+msgid "Reference (SKU)"
+msgstr ""
+
+#: admin/js/build/index.js:5
+msgid "Optional. Must be unique in the shop."
+msgstr ""
+
+#: admin/js/build/index.js:5
+msgid "Publication"
+msgstr ""
+
+#: admin/js/build/index.js:5
+msgid "Visible in the shop"
+msgstr ""
+
+#: admin/js/build/index.js:5
+msgid "Visitors can see this product."
+msgstr ""
+
+#: admin/js/build/index.js:5
+msgid "Draft: only shop members can see it."
+msgstr ""
+
+#: admin/js/build/index.js:5
+msgid "View in the shop"
+msgstr ""
+
+#: admin/js/build/index.js:5
+msgid "Create the product"
+msgstr ""
+
+#: admin/js/build/index.js:5
+#: admin/js/build/index.js:6
+#: admin/js/build/index.js:9
+#: admin/js/build/index.js:10
+msgid "Delete"
+msgstr ""
+
+#: admin/js/build/index.js:5
+msgid "Without a category, WooCommerce puts the product in the default category of the shop."
+msgstr ""
+
+#: admin/js/build/index.js:5
+msgid "Gallery"
+msgstr ""
+
+#. translators: %s: product name.
+#: admin/js/build/index.js:6
+#: admin/js/build/index.js:10
+#, js-format
+msgid "Delete “%s”?"
+msgstr ""
+
+#: admin/js/build/index.js:6
+#: admin/js/build/index.js:10
+msgid "The product is moved to the trash and disappears from the shop. A site administrator can restore it from WooCommerce."
+msgstr ""
+
+#. translators: %s: product name.
+#: admin/js/build/index.js:7
+#: admin/js/build/index.js:11
+#, js-format
+msgid "“%s” was moved to the trash."
+msgstr ""
+
+#. translators: %d: number of items.
+#: admin/js/build/index.js:8
+#, js-format
+msgid "%d item"
+msgid_plural "%d items"
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/js/build/index.js:8
+msgid "Previous page"
+msgstr ""
+
+#. translators: 1: current page, 2: number of pages.
+#: admin/js/build/index.js:9
+#, js-format
+msgid "Page %1$d of %2$d"
+msgstr ""
+
+#: admin/js/build/index.js:9
+msgid "Next page"
+msgstr ""
+
+#: admin/js/build/index.js:9
+msgid "Products"
+msgstr ""
+
+#: admin/js/build/index.js:9
+msgid "Search products"
+msgstr ""
+
+#: admin/js/build/index.js:9
+msgid "Name, description or reference"
+msgstr ""
+
+#: admin/js/build/index.js:9
+msgid "Status"
+msgstr ""
+
+#: admin/js/build/index.js:9
+msgid "All"
+msgstr ""
+
+#: admin/js/build/index.js:9
+msgid "Type"
+msgstr ""
+
+#: admin/js/build/index.js:9
+msgid "Category"
+msgstr ""
+
+#: admin/js/build/index.js:9
+msgid "No products match these filters."
+msgstr ""
+
+#: admin/js/build/index.js:9
+msgid "Clear the filters"
+msgstr ""
+
+#: admin/js/build/index.js:9
+msgid "No products yet."
+msgstr ""
+
+#: admin/js/build/index.js:9
+msgid "Add your first product"
+msgstr ""
+
+#: admin/js/build/index.js:9
+msgid "Image"
+msgstr ""
+
+#: admin/js/build/index.js:9
+msgid "Last modified"
+msgstr ""
+
+#: admin/js/build/index.js:9
+msgid "(no name)"
+msgstr ""
+
+#: admin/js/build/index.js:9
+msgid "To fix in WooCommerce"
+msgstr ""
+
+#: admin/js/build/index.js:9
+msgid "Edit"
+msgstr ""
+
+#: admin/js/build/index.js:9
+msgid "View"
+msgstr ""
+
+#. translators: 1: member name, 2: role, such as Owner.
+#: admin/js/build/index.js:12
 #, js-format
 msgid "Hello %1$s. You are connected as %2$s."
 msgstr ""
 
-#: admin/js/build/index.js:2
+#: admin/js/build/index.js:12
 msgid "Configuration status"
 msgstr ""
 
-#: admin/js/build/index.js:2
+#: admin/js/build/index.js:12
 msgid "The catalogue is unavailable until the site administrator fixes the configuration below."
 msgstr ""
 
-#: admin/js/build/index.js:2
+#: admin/js/build/index.js:12
 msgid "This screen is not available. Reload the page."
 msgstr ""

@@ -43,14 +43,28 @@ final class AdminAppTest extends WP_UnitTestCase {
 		return array_column( $GLOBALS['submenu'][ Admin_App::PAGE_SLUG ] ?? array(), 2 );
 	}
 
-	public function test_every_active_member_gets_the_overview(): void {
+	public function test_every_active_member_gets_the_overview_and_the_catalogue(): void {
 		foreach ( array( Roles::OWNER, Roles::COLLABORATOR ) as $role ) {
 			$GLOBALS['submenu'] = array();
 			$this->act_as_member( $role );
 			$this->app->add_menu();
 
-			$this->assertContains( Admin_App::PAGE_SLUG, $this->submenu_slugs(), $role );
+			$this->assertSame( array( Admin_App::PAGE_SLUG, 'madacommerce-catalog' ), $this->submenu_slugs(), $role );
 		}
+	}
+
+	public function test_the_catalogue_page_loads_the_catalogue_screen(): void {
+		if ( ! file_exists( MADACOMMERCE_PATH . 'admin/js/build/index.asset.php' ) ) {
+			$this->markTestSkipped( 'Run "npm run build" first.' );
+		}
+
+		$this->act_as_member( Roles::COLLABORATOR );
+		$this->app->add_menu();
+		$this->app->enqueue( get_plugin_page_hookname( 'madacommerce-catalog', Admin_App::PAGE_SLUG ) );
+
+		$inline = implode( '', wp_scripts()->get_data( Admin_App::SCRIPT_HANDLE, 'before' ) );
+		$this->assertStringContainsString( '"screen":"catalog"', $inline );
+		$this->assertStringContainsString( '"page":"madacommerce-catalog"', $inline );
 	}
 
 	public function test_pages_are_hidden_without_their_capability(): void {

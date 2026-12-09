@@ -102,7 +102,8 @@ final class Media_Controller extends Controller {
 	}
 
 	/**
-	 * GET /media: images uploaded through MadaCommerce or used by the catalogue, newest first.
+	 * GET /media: images uploaded through MadaCommerce or used by the catalogue, newest first. `include` (IDs
+	 * separated by commas, at most 100) returns only these media, for example the images of a page of products.
 	 *
 	 * @param WP_REST_Request $request Request.
 	 * @return WP_REST_Response|WP_Error
@@ -110,14 +111,48 @@ final class Media_Controller extends Controller {
 	public function list_items( WP_REST_Request $request ) {
 		$errors                  = array();
 		list( $page, $per_page ) = self::pagination( $request, $errors );
+		$only_ids                = self::include_ids( $request, $errors );
 
 		if ( array() !== $errors ) {
 			return self::invalid_request( $errors );
 		}
 
-		$result = $this->media->list_media( $page, $per_page );
+		$result = $this->media->list_media( $page, $per_page, $only_ids );
 
 		return self::collection( $result['items'], $result['total'], $page, $per_page );
+	}
+
+	/**
+	 * Reads the `include` parameter.
+	 *
+	 * @param WP_REST_Request         $request Request.
+	 * @param array<string, string[]> $errors  Errors, completed by reference.
+	 * @return int[]|null IDs, or null when the parameter is absent.
+	 */
+	private static function include_ids( WP_REST_Request $request, array &$errors ): ?array {
+		$value = $request->get_param( 'include' );
+		if ( null === $value || '' === $value ) {
+			return null;
+		}
+
+		$parts = is_array( $value ) ? $value : explode( ',', (string) $value );
+		$ids   = array();
+		foreach ( $parts as $part ) {
+			$id = filter_var( is_string( $part ) ? trim( $part ) : $part, FILTER_VALIDATE_INT, array( 'options' => array( 'min_range' => 1 ) ) );
+			if ( false === $id ) {
+				$errors['include'][] = __( 'Give media IDs separated by commas.', 'mada-commerce' );
+				return null;
+			}
+			$ids[] = $id;
+		}
+
+		$ids = array_values( array_unique( $ids ) );
+		if ( count( $ids ) > 100 ) {
+			$errors['include'][] = __( 'Give at most 100 media IDs.', 'mada-commerce' );
+			return null;
+		}
+
+		return $ids;
 	}
 
 	/**

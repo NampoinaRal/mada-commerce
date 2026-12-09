@@ -35,11 +35,12 @@ interface Media_Store {
 	/**
 	 * Returns one page of visible media, newest first.
 	 *
-	 * @param int $page     Page number.
-	 * @param int $per_page Page size.
+	 * @param int        $page     Page number.
+	 * @param int        $per_page Page size.
+	 * @param int[]|null $only_ids  Only these media, when given. Media that are not visible are left out.
 	 * @return array{items: array<int, array<string, mixed>>, total: int}
 	 */
-	public function query_media( int $page, int $per_page ): array;
+	public function query_media( int $page, int $per_page, ?array $only_ids = null ): array;
 
 	/**
 	 * Returns whether an attachment is a visible image, which products and categories may use.

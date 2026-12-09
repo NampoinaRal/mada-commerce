@@ -143,6 +143,24 @@ final class MediaApiTest extends WP_UnitTestCase {
 		$this->assertSame( $product_image, $this->data( $this->api( 'GET', '/media/' . $product_image ) )['id'] );
 	}
 
+	public function test_list_can_be_limited_to_given_ids(): void {
+		$site_image = self::factory()->attachment->create_upload_object( DIR_TESTDATA . '/images/canola.jpg' );
+		$first      = $this->create_shop_image();
+		$second     = $this->create_shop_image();
+		$this->create_shop_image();
+
+		$response = $this->api( 'GET', '/media', array( 'include' => "{$first}, {$second},{$site_image},{$first}" ) );
+
+		$this->assertEqualsCanonicalizing( array( $first, $second ), array_column( $this->data( $response ), 'id' ), 'Media outside MadaCommerce stay hidden.' );
+		$this->assertSame( 2, $response->get_data()['meta']['total'] );
+	}
+
+	public function test_invalid_include_is_refused(): void {
+		$this->assertApiError( 400, 'invalid_request', $this->api( 'GET', '/media', array( 'include' => '3,abc' ) ) );
+		$this->assertApiError( 400, 'invalid_request', $this->api( 'GET', '/media', array( 'include' => '0' ) ) );
+		$this->assertApiError( 400, 'invalid_request', $this->api( 'GET', '/media', array( 'include' => implode( ',', range( 1, 101 ) ) ) ) );
+	}
+
 	public function test_used_media_cannot_be_deleted(): void {
 		$in_product = $this->uploaded( 'canola.jpg' )['id'];
 		$product    = $this->create_simple( '15000' );
