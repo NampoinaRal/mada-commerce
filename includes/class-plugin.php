@@ -11,11 +11,17 @@ use MadaCommerce\Admin\Admin_Notices;
 use MadaCommerce\Admin\Product_Compatibility_Column;
 use MadaCommerce\Admin\Setup_Screen;
 use MadaCommerce\Admin\Shop_Menu;
+use MadaCommerce\Api\Attributes_Controller;
+use MadaCommerce\Api\Categories_Controller;
+use MadaCommerce\Api\Media_Controller;
 use MadaCommerce\Api\Products_Controller;
 use MadaCommerce\Api\Rest_Api;
 use MadaCommerce\Api\System_Controller;
 use MadaCommerce\Api\Variations_Controller;
+use MadaCommerce\Catalog\Attribute_Service;
 use MadaCommerce\Catalog\Catalog_Engine;
+use MadaCommerce\Catalog\Category_Service;
+use MadaCommerce\Catalog\Media_Service;
 use MadaCommerce\Catalog\Product_Service;
 use MadaCommerce\Core\Upgrader;
 use MadaCommerce\Permissions\Permission_Service;
@@ -29,6 +35,9 @@ use MadaCommerce\WooCommerce\Purchase_Blocker;
 use MadaCommerce\WooCommerce\Setup_Wizard;
 use MadaCommerce\WooCommerce\Stock_Neutralizer;
 use MadaCommerce\WooCommerce\WooCommerce_Adapter;
+use MadaCommerce\WooCommerce\WooCommerce_Attribute_Store;
+use MadaCommerce\WooCommerce\WooCommerce_Category_Store;
+use MadaCommerce\WooCommerce\WooCommerce_Media_Store;
 use MadaCommerce\WooCommerce\WooCommerce_Product_Store;
 
 defined( 'ABSPATH' ) || exit;
@@ -76,6 +85,27 @@ final class Plugin {
 	 * @var Product_Service
 	 */
 	private Product_Service $product_service;
+
+	/**
+	 * Category service.
+	 *
+	 * @var Category_Service
+	 */
+	private Category_Service $category_service;
+
+	/**
+	 * Attribute service.
+	 *
+	 * @var Attribute_Service
+	 */
+	private Attribute_Service $attribute_service;
+
+	/**
+	 * Media service.
+	 *
+	 * @var Media_Service
+	 */
+	private Media_Service $media_service;
 
 	/**
 	 * Member repository.
@@ -129,7 +159,11 @@ final class Plugin {
 		$this->ownership      = new Ownership_Service( $this->members );
 		$this->system_status  = new System_Status( $this->catalog_engine, $this->members );
 
-		$this->product_service = new Product_Service( new WooCommerce_Product_Store( $this->product_mapper ), $this->catalog_engine );
+		$media_store             = new WooCommerce_Media_Store();
+		$this->product_service   = new Product_Service( new WooCommerce_Product_Store( $this->product_mapper, $media_store ), $this->catalog_engine );
+		$this->category_service  = new Category_Service( new WooCommerce_Category_Store(), $media_store );
+		$this->attribute_service = new Attribute_Service( new WooCommerce_Attribute_Store() );
+		$this->media_service     = new Media_Service( $media_store );
 	}
 
 	/**
@@ -159,6 +193,9 @@ final class Plugin {
 		( new Rest_Api(
 			new Products_Controller( $this->product_service, $this->members, $this->system_status ),
 			new Variations_Controller( $this->product_service, $this->members, $this->system_status ),
+			new Categories_Controller( $this->category_service, $this->members, $this->system_status ),
+			new Attributes_Controller( $this->attribute_service, $this->members, $this->system_status ),
+			new Media_Controller( $this->media_service, $this->members, $this->system_status ),
 			new System_Controller( $this->members, $this->system_status )
 		) )->register();
 

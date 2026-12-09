@@ -80,6 +80,15 @@ abstract class Controller {
 	}
 
 	/**
+	 * Permission callback of the media routes.
+	 *
+	 * @return true|WP_Error
+	 */
+	public function can_manage_media() {
+		return $this->authorize( Capabilities::MANAGE_MEDIA, true );
+	}
+
+	/**
 	 * Permission callback of the routes open to every active member.
 	 *
 	 * @return true|WP_Error
@@ -180,6 +189,64 @@ abstract class Controller {
 	 */
 	protected static function error( Catalog_Error $error ): WP_Error {
 		return new WP_Error( $error->error_code(), $error->getMessage(), array( 'status' => $error->status() ) + $error->data() );
+	}
+
+	/**
+	 * Runs a service call and converts its business error.
+	 *
+	 * @param callable $call Service call, returning the response.
+	 * @return WP_REST_Response|WP_Error
+	 */
+	protected static function handle( callable $call ) {
+		try {
+			return $call();
+		} catch ( Catalog_Error $error ) {
+			return self::error( $error );
+		}
+	}
+
+	/**
+	 * Response of a created resource, with its `Location`.
+	 *
+	 * @param array<string, mixed> $data  Created resource.
+	 * @param string               $route Route of the resource, without the namespace.
+	 * @return WP_REST_Response
+	 */
+	protected static function created( array $data, string $route ): WP_REST_Response {
+		$response = self::resource( $data, 201 );
+		$response->header( 'Location', rest_url( self::NAMESPACE . $route ) );
+
+		return $response;
+	}
+
+	/**
+	 * Runs a PATCH or DELETE after checking the `If-Match` precondition against the current representation.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 * @param callable        $current Returns the current representation.
+	 * @param callable        $change  Applies the change and returns the response.
+	 * @return WP_REST_Response|WP_Error
+	 */
+	protected static function guarded( WP_REST_Request $request, callable $current, callable $change ) {
+		return self::handle(
+			static function () use ( $request, $current, $change ) {
+				$precondition = self::precondition( $request, $current() );
+
+				return $precondition ?? $change();
+			}
+		);
+	}
+
+	/**
+	 * Reads the `search` list parameter.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 * @return array{search?: string}
+	 */
+	protected static function search( WP_REST_Request $request ): array {
+		$search = $request->get_param( 'search' );
+
+		return is_string( $search ) && '' !== trim( $search ) ? array( 'search' => sanitize_text_field( $search ) ) : array();
 	}
 
 	/**

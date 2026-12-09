@@ -9,6 +9,7 @@ namespace MadaCommerce\Tests\Integration;
 
 use MadaCommerce\Permissions\Roles;
 use MadaCommerce\Plugin;
+use MadaCommerce\WooCommerce\WooCommerce_Media_Store;
 use WP_REST_Request;
 use WP_REST_Response;
 
@@ -77,6 +78,16 @@ trait ApiRequests {
 	private function assertApiError( int $status, string $code, WP_REST_Response $response ): void {
 		$this->assertSame( $status, $response->get_status(), wp_json_encode( $response->get_data() ) );
 		$this->assertSame( $code, $response->get_data()['code'] ?? null, wp_json_encode( $response->get_data() ) );
+	}
+
+	/**
+	 * Creates an image as if it had been uploaded through MadaCommerce.
+	 */
+	private function create_shop_image(): int {
+		$id = self::factory()->attachment->create_upload_object( DIR_TESTDATA . '/images/canola.jpg' );
+		update_post_meta( $id, WooCommerce_Media_Store::ORIGIN_META, WooCommerce_Media_Store::ORIGIN_VALUE );
+
+		return $id;
 	}
 
 	/**

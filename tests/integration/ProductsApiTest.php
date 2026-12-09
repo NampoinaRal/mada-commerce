@@ -230,7 +230,7 @@ final class ProductsApiTest extends WP_UnitTestCase {
 
 	public function test_categories_images_and_attributes(): void {
 		$category                  = self::factory()->term->create( array( 'taxonomy' => 'product_cat' ) );
-		$image                     = self::factory()->attachment->create_upload_object( DIR_TESTDATA . '/images/canola.jpg' );
+		$image                     = $this->create_shop_image();
 		list( $color_id, $colors ) = $this->create_global_attribute( 'Couleur', array( 'Bleu', 'Rouge' ) );
 
 		$product = $this->create(
@@ -307,6 +307,23 @@ final class ProductsApiTest extends WP_UnitTestCase {
 			array( 'image_id', 'category_ids.0', 'attributes.0.term_ids.0', 'attributes.1.variation' ),
 			array_keys( $response->get_data()['data']['errors'] )
 		);
+	}
+
+	public function test_images_of_the_site_outside_the_catalogue_cannot_be_used(): void {
+		$site_image = self::factory()->attachment->create_upload_object( DIR_TESTDATA . '/images/canola.jpg' );
+
+		$response = $this->api(
+			'POST',
+			'/products',
+			array(
+				'type'     => 'simple',
+				'name'     => 'Chemise',
+				'image_id' => $site_image,
+			)
+		);
+
+		$this->assertApiError( 422, 'validation_error', $response );
+		$this->assertArrayHasKey( 'image_id', $response->get_data()['data']['errors'] );
 	}
 
 	/*
@@ -467,7 +484,7 @@ final class ProductsApiTest extends WP_UnitTestCase {
 	 */
 
 	public function test_delete_moves_the_product_to_the_trash(): void {
-		$image   = self::factory()->attachment->create_upload_object( DIR_TESTDATA . '/images/canola.jpg' );
+		$image   = $this->create_shop_image();
 		$product = $this->create(
 			array(
 				'type'     => 'simple',

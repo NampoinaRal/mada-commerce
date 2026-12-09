@@ -105,6 +105,28 @@ final class Catalog_Error extends \Exception {
 	}
 
 	/**
+	 * Request refused because of the current state of the resource.
+	 *
+	 * @param string $error_code Stable error code, for example `category_not_empty`.
+	 * @param string $message    Translated message.
+	 * @return self
+	 */
+	public static function conflict( string $error_code, string $message ): self {
+		return new self( $error_code, $message, 409 );
+	}
+
+	/**
+	 * Uploaded file refused.
+	 *
+	 * @param string $error_code `media_type_not_allowed` or `media_too_large`.
+	 * @param string $message    Translated message.
+	 * @return self
+	 */
+	public static function media_refused( string $error_code, string $message ): self {
+		return new self( $error_code, $message, 422 );
+	}
+
+	/**
 	 * Stable error code.
 	 *
 	 * @return string

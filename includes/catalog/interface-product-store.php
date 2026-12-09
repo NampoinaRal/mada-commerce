@@ -138,7 +138,7 @@ interface Product_Store {
 	public function category_exists( int $category_id ): bool;
 
 	/**
-	 * Whether an attachment exists and is an image.
+	 * Whether an attachment is an image products may use: uploaded through MadaCommerce or already in the catalogue.
 	 *
 	 * @param int $attachment_id Attachment ID.
 	 * @return bool

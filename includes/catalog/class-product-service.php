@@ -517,7 +517,7 @@ final class Product_Service {
 		}
 
 		if ( array_key_exists( 'image_id', $input ) ) {
-			$image_id = null === $input['image_id'] ? null : self::to_id( $input['image_id'] );
+			$image_id = null === $input['image_id'] ? null : Input::id( $input['image_id'] );
 
 			if ( null !== $input['image_id'] && ( null === $image_id || ! $this->store->is_image( $image_id ) ) ) {
 				$errors['image_id'][] = __( 'This image does not exist.', 'mada-commerce' );
@@ -547,7 +547,7 @@ final class Product_Service {
 
 		$ids = array();
 		foreach ( $value as $index => $raw ) {
-			$id = self::to_id( $raw );
+			$id = Input::id( $raw );
 
 			if ( null === $id || ! $exists( $id ) ) {
 				$errors[ $field . '.' . $index ][] = $message;
@@ -629,7 +629,7 @@ final class Product_Service {
 	 * @return array<string, mixed>|null
 	 */
 	private function validate_global_attribute( array $item, string $field, array &$errors ): ?array {
-		$attribute_id = self::to_id( $item['attribute_id'] );
+		$attribute_id = Input::id( $item['attribute_id'] );
 		$name         = null === $attribute_id ? null : $this->store->global_attribute_name( $attribute_id );
 
 		if ( null === $name ) {
@@ -793,7 +793,7 @@ final class Product_Service {
 				return null;
 			}
 
-			$term_id = self::to_id( $item['term_id'] );
+			$term_id = Input::id( $item['term_id'] );
 			if ( null === $term_id || ! in_array( $term_id, $attribute['term_ids'], true ) ) {
 				$errors[ $field . '.term_id' ][] = __( 'The product does not offer this value.', 'mada-commerce' );
 				return null;
@@ -958,7 +958,7 @@ final class Product_Service {
 	 */
 	private static function attribute_key( array $attribute ): ?string {
 		if ( isset( $attribute['attribute_id'] ) ) {
-			$id = self::to_id( $attribute['attribute_id'] );
+			$id = Input::id( $attribute['attribute_id'] );
 			return null === $id ? null : 'g' . $id;
 		}
 
@@ -1003,23 +1003,5 @@ final class Product_Service {
 		$price = trim( $price );
 
 		return '' === $price ? null : $price;
-	}
-
-	/**
-	 * Converts a submitted ID.
-	 *
-	 * @param mixed $value Submitted value.
-	 * @return int|null Positive ID, or null.
-	 */
-	private static function to_id( $value ): ?int {
-		if ( is_int( $value ) ) {
-			return $value > 0 ? $value : null;
-		}
-
-		if ( is_string( $value ) && 1 === preg_match( '/^[1-9][0-9]*\z/', $value ) ) {
-			return (int) $value;
-		}
-
-		return null;
 	}
 }
