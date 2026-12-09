@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-09T14:50:18+00:00\n"
+"POT-Creation-Date: 2026-12-09T15:19:50+00:00\n"
 "Project-Id-Version: MadaCommerce 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/mada-commerce\n"
 "X-Domain: mada-commerce\n"
@@ -16,11 +16,12 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: mada-commerce.php:3
+#: admin/class-admin-app.php:91
+#: admin/class-admin-app.php:92
+#: admin/class-admin-app.php:157
 #: admin/class-product-compatibility-column.php:64
 #: admin/class-setup-screen.php:100
-#: admin/class-shop-menu.php:58
-#: admin/class-shop-menu.php:59
-#: admin/class-shop-menu.php:79
+#: admin/js/build/index.js:1
 msgid "MadaCommerce"
 msgstr ""
 
@@ -32,6 +33,18 @@ msgstr ""
 #. Author of the plugin
 #: mada-commerce.php:9
 msgid "MadaCommerce contributors"
+msgstr ""
+
+#: admin/class-admin-app.php:77
+msgid "Overview"
+msgstr ""
+
+#: admin/class-admin-app.php:155
+msgid "The MadaCommerce screens need JavaScript."
+msgstr ""
+
+#: admin/class-admin-app.php:158
+msgid "The MadaCommerce screens are missing from this copy of the plugin. Install the plugin from its release archive, or run \"npm run build\" in a development copy."
 msgstr ""
 
 #: admin/class-admin-notices.php:67
@@ -194,23 +207,13 @@ msgstr ""
 msgid "Save"
 msgstr ""
 
-#: admin/class-shop-menu.php:82
-msgid "The catalogue is unavailable until the configuration below is fixed by the site administrator."
-msgstr ""
-
-#: admin/class-shop-menu.php:85
-msgid "Configuration status"
-msgstr ""
-
-#: admin/class-shop-menu.php:88
-msgid "The catalogue management screens will be available in a later version."
-msgstr ""
-
 #: admin/class-status-table.php:35
+#: admin/js/build/index.js:1
 msgid "OK"
 msgstr ""
 
 #: admin/class-status-table.php:35
+#: admin/js/build/index.js:1
 msgid "To fix"
 msgstr ""
 
@@ -563,10 +566,12 @@ msgid "MadaCommerce requires WooCommerce %s or later."
 msgstr ""
 
 #: includes/permissions/class-roles.php:57
+#: admin/js/build/index.js:1
 msgid "Owner"
 msgstr ""
 
 #: includes/permissions/class-roles.php:59
+#: admin/js/build/index.js:1
 msgid "Collaborator"
 msgstr ""
 
@@ -652,6 +657,7 @@ msgid "Reload the page and try again."
 msgstr ""
 
 #: includes/users/class-invitation-page.php:151
+#: admin/js/build/index.js:1
 msgid "Reload"
 msgstr ""
 
@@ -877,4 +883,46 @@ msgstr ""
 
 #: mada-commerce.php:59
 msgid "MadaCommerce is incomplete: the vendor/autoload.php file is missing. Install a release archive, or run \"composer install\" in the plugin folder."
+msgstr ""
+
+#: admin/js/build/index.js:1
+msgid "The server could not be reached. Check your connection and try again."
+msgstr ""
+
+#: admin/js/build/index.js:1
+msgid "The server returned an unexpected error. Try again in a moment."
+msgstr ""
+
+#: admin/js/build/index.js:1
+msgid "Someone changed this item since you opened it. Reload it to see the latest version, then make your changes again."
+msgstr ""
+
+#: admin/js/build/index.js:1
+msgid "Ask the site administrator to fix the configuration shown on the MadaCommerce overview."
+msgstr ""
+
+#: admin/js/build/index.js:1
+msgid "Try again"
+msgstr ""
+
+#: admin/js/build/index.js:1
+msgid "Loading…"
+msgstr ""
+
+#. translators: 1: member name, 2: role, such as Owner.
+#: admin/js/build/index.js:2
+#, js-format
+msgid "Hello %1$s. You are connected as %2$s."
+msgstr ""
+
+#: admin/js/build/index.js:2
+msgid "Configuration status"
+msgstr ""
+
+#: admin/js/build/index.js:2
+msgid "The catalogue is unavailable until the site administrator fixes the configuration below."
+msgstr ""
+
+#: admin/js/build/index.js:2
+msgid "This screen is not available. Reload the page."
 msgstr ""

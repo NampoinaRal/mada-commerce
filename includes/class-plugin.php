@@ -7,10 +7,10 @@
 
 namespace MadaCommerce;
 
+use MadaCommerce\Admin\Admin_App;
 use MadaCommerce\Admin\Admin_Notices;
 use MadaCommerce\Admin\Product_Compatibility_Column;
 use MadaCommerce\Admin\Setup_Screen;
-use MadaCommerce\Admin\Shop_Menu;
 use MadaCommerce\Api\Attributes_Controller;
 use MadaCommerce\Api\Auth_Controller;
 use MadaCommerce\Api\Categories_Controller;
@@ -277,7 +277,7 @@ final class Plugin {
 			( new Setup_Wizard() )->register();
 			( new Product_Compatibility_Column( $this->catalog_engine ) )->register();
 			( new Setup_Screen( $this->ownership, $this->members, $this->system_status ) )->register();
-			( new Shop_Menu( $this->system_status ) )->register();
+			( new Admin_App( $this->member_service ) )->register();
 			( new Admin_Notices( $this->system_status ) )->register();
 		}
 	}

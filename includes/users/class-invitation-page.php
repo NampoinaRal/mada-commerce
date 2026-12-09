@@ -7,7 +7,7 @@
 
 namespace MadaCommerce\Users;
 
-use MadaCommerce\Admin\Shop_Menu;
+use MadaCommerce\Admin\Admin_App;
 use MadaCommerce\Core\Business_Error;
 use MadaCommerce\Core\Options;
 use WP_User;
@@ -183,7 +183,7 @@ final class Invitation_Page {
 
 		return array(
 			'cookie'   => null,
-			'redirect' => admin_url( 'admin.php?page=' . Shop_Menu::PAGE_SLUG ),
+			'redirect' => admin_url( 'admin.php?page=' . Admin_App::PAGE_SLUG ),
 		);
 	}
 
@@ -295,7 +295,7 @@ final class Invitation_Page {
 			return $this->page(
 				__( 'Already a member', 'mada-commerce' ),
 				'<p>' . esc_html__( 'Your account is already a member of the shop.', 'mada-commerce' ) . '</p>'
-				. '<p class="submit"><a class="button button-primary button-large" href="' . esc_url( admin_url( 'admin.php?page=' . Shop_Menu::PAGE_SLUG ) ) . '">' . esc_html__( 'Go to the shop', 'mada-commerce' ) . '</a></p>'
+				. '<p class="submit"><a class="button button-primary button-large" href="' . esc_url( admin_url( 'admin.php?page=' . Admin_App::PAGE_SLUG ) ) . '">' . esc_html__( 'Go to the shop', 'mada-commerce' ) . '</a></p>'
 			);
 		}
 

@@ -1,0 +1,63 @@
+.madacommerce-screen {
+	max-width: 1200px;
+
+	&__header {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 8px 16px;
+	}
+
+	&__actions {
+		display: flex;
+		gap: 8px;
+	}
+
+	.components-card {
+		margin-top: 16px;
+	}
+}
+
+.madacommerce-loading {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 16px 0;
+}
+
+.madacommerce-error {
+	margin: 0 0 16px;
+
+	p {
+		margin: 0 0 8px;
+	}
+}
+
+.madacommerce-welcome {
+	font-size: 14px;
+}
+
+.madacommerce-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 16px 0;
+}
+
+.madacommerce-status {
+	margin: 0;
+
+	&__item {
+		display: flex;
+		gap: 8px;
+		margin: 0 0 8px;
+
+		&.is-passed .madacommerce-status__mark {
+			color: #00a32a;
+		}
+
+		&.is-failed .madacommerce-status__mark {
+			color: #d63638;
+		}
+	}
+}

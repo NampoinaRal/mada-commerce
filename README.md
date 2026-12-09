@@ -46,9 +46,14 @@ composer install          # PHP dev tools and autoloader
 npm install               # wp-env
 npm run env:start         # WordPress 7.1 + WooCommerce 11.2 at http://localhost:8888 (admin / password)
 
+npm run build             # admin screens (React), into admin/js/build; npm start rebuilds on change
+
 composer lint             # WordPress Coding Standards
 composer test:unit        # pure PHP unit tests
 npm run test:integration  # WordPress + WooCommerce integration tests (inside wp-env)
+npm run lint:js           # JavaScript standards (also lint:style for SCSS)
+npm run test:js           # admin screens tests (Vitest)
+npm run i18n:pot          # translation template, PHP and built JavaScript
 ```
 
 Project conventions, licensing and release rules are described in the project specification documents and in [CONTRIBUTING.md](CONTRIBUTING.md).
