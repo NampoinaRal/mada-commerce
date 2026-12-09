@@ -37,6 +37,10 @@ The mobile app authenticates with an `Authorization: Bearer` header. Some Apache
 SetEnvIf Authorization "(.*)" HTTP_AUTHORIZATION=$1
 ```
 
+## Themes
+
+MadaCommerce works with the active theme, block or classic, without changing it. See the [theme integration guide](docs/theme-integration.md) to place the "My selection" counter and the "Add to my selection" button when a theme needs help.
+
 ## Development
 
 Requirements: PHP 8.5, Composer, Node.js 22+, Docker.

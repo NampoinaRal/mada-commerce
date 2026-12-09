@@ -47,14 +47,17 @@ composer install
 npm install
 npm run env:start
 
-npm run build             # admin screens (React)
+npm run build             # admin screens (React) and public components
 
 composer lint             # coding standards
 composer test:unit        # unit tests
 npm run test:integration  # integration tests (WordPress + WooCommerce)
 npm run lint:js           # JavaScript standards (and lint:style)
-npm run test:js           # admin screens tests (Vitest)
+npm run test:js           # admin screens and public script tests (Vitest)
+npm run test:e2e          # public site in a browser (Playwright), see below
 ```
+
+The end-to-end tests run against the wp-env tests site (port 8889) with Twenty Twenty-Five and Storefront, at desktop and phone sizes. They create their products before each run. Install the browser once with `npx playwright install chromium`. Failures leave screenshots and traces in `artifacts/test-results`.
 
 A failing critical test (permissions, authentication, sessions, prices, catalogue, deletions) blocks the merge.
 

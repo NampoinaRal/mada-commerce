@@ -55,6 +55,7 @@ final class Add_To_Selection {
 		add_action( 'woocommerce_single_variation', array( $this, 'render_single' ), 20 );
 		add_filter( 'woocommerce_loop_add_to_cart_link', array( $this, 'loop_link' ), PHP_INT_MAX, 2 );
 		add_filter( 'woocommerce_product_add_to_cart_text', array( $this, 'loop_link_text' ), PHP_INT_MAX, 2 );
+		add_filter( 'woocommerce_product_add_to_cart_description', array( $this, 'loop_link_description' ), PHP_INT_MAX, 2 );
 		add_action( 'init', array( $this, 'register_shortcode' ) );
 	}
 
@@ -111,6 +112,22 @@ final class Add_To_Selection {
 	 */
 	public function loop_link_text( $text, $product = null ) {
 		return $product instanceof \WC_Product && $product->is_type( 'variable' ) ? __( 'Choose options', 'mada-commerce' ) : $text;
+	}
+
+	/**
+	 * Accessible name of that link: it must start with its visible text.
+	 *
+	 * @param string|mixed $description Description.
+	 * @param mixed        $product     Product.
+	 * @return string|mixed
+	 */
+	public function loop_link_description( $description, $product = null ) {
+		if ( ! $product instanceof \WC_Product || ! $product->is_type( 'variable' ) ) {
+			return $description;
+		}
+
+		/* translators: %s: product name. */
+		return sprintf( __( 'Choose options: %s', 'mada-commerce' ), html_entity_decode( wp_strip_all_tags( $product->get_name() ), ENT_QUOTES, 'UTF-8' ) );
 	}
 
 	/**
@@ -200,10 +217,12 @@ final class Add_To_Selection {
 
 		$button = '<button type="submit" class="' . esc_attr( implode( ' ', $classes ) ) . '"'
 			. ( '' === $button_style ? '' : ' style="' . esc_attr( $button_style ) . '"' )
-			. '>' . esc_html__( 'Add to my selection', 'mada-commerce' )
 			// In a list, the product name tells the buttons apart; the visible text stays at the start of the name.
-			. ( self::CONTEXT_LOOP === $context ? '<span class="madacommerce-visually-hidden">: ' . esc_html( $name ) . '</span>' : '' )
-			. '</button>';
+			. ( self::CONTEXT_LOOP === $context
+				/* translators: %s: product name. */
+				? ' aria-label="' . esc_attr( sprintf( __( 'Add to my selection: %s', 'mada-commerce' ), $name ) ) . '"'
+				: '' )
+			. '>' . esc_html__( 'Add to my selection', 'mada-commerce' ) . '</button>';
 
 		$quantity = '';
 		if ( self::CONTEXT_SINGLE === $context ) {

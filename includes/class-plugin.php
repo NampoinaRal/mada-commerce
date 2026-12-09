@@ -35,6 +35,7 @@ use MadaCommerce\Catalog\Product_Service;
 use MadaCommerce\Contact_Cart\Contact_Cart_Page;
 use MadaCommerce\Core\Upgrader;
 use MadaCommerce\Front\Add_To_Selection;
+use MadaCommerce\Front\Header_Cart;
 use MadaCommerce\Front\Public_Components;
 use MadaCommerce\Permissions\Permission_Service;
 use MadaCommerce\Settings\Settings_Service;
@@ -270,6 +271,7 @@ final class Plugin {
 		( new Contact_Cart_Page() )->register();
 		( new Public_Components() )->register();
 		( new Add_To_Selection() )->register();
+		( new Header_Cart() )->register();
 
 		( new Rest_Api(
 			new Products_Controller( $this->product_service, $this->members, $this->system_status ),

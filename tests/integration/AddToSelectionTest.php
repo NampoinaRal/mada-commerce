@@ -127,7 +127,7 @@ final class AddToSelectionTest extends WP_UnitTestCase {
 		$this->assertStringNotContainsString( 'ajax_add_to_cart', $html );
 		$this->assertStringNotContainsString( 'data-wp-on', $html );
 		$this->assertStringNotContainsString( 'type="number"', $html, 'Lists add one article.' );
-		$this->assertStringContainsString( 'Add to my selection<span class="madacommerce-visually-hidden">: Sobika</span></button>', $html );
+		$this->assertStringContainsString( 'aria-label="Add to my selection: Sobika">Add to my selection</button>', $html );
 	}
 
 	public function test_lists_keep_the_link_of_a_variable_product_to_choose_its_options(): void {
@@ -135,6 +135,7 @@ final class AddToSelectionTest extends WP_UnitTestCase {
 		$link            = '<a href="/product/x/" class="button">' . esc_html( $product->add_to_cart_text() ) . '</a>';
 
 		$this->assertSame( '<a href="/product/x/" class="button">Choose options</a>', apply_filters( 'woocommerce_loop_add_to_cart_link', $link, $product, array() ) );
+		$this->assertStringStartsWith( 'Choose options: ', $product->add_to_cart_description(), 'The accessible name starts with the visible text.' );
 	}
 
 	public function test_the_shortcode_and_the_block_place_the_button_for_a_given_product(): void {

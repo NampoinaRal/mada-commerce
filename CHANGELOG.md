@@ -8,7 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
-- "Add to my selection" button where WooCommerce had its purchase button, in classic and block themes: on the page of a simple product with a quantity, in the variation form of a variable product for the chosen variation, and on simple products in product lists. A message announced to screen readers confirms each addition, with a link to the contact cart. Variable products in lists link to their page with "Choose options".
+- The "My selection" counter replaces the WooCommerce cart indicators of themes, which always showed an empty cart: the "Mini-Cart" block of block themes (keeping its typography), and the header cart and phone bar cart of Storefront.
+- Theme integration guide (`docs/theme-integration.md`).
+- End-to-end tests of the buyer's path with Playwright (`npm run test:e2e`), with Twenty Twenty-Five and Storefront at desktop and phone sizes, run in CI after the integration tests.
+- "Add to my selection" button where WooCommerce had its purchase button, in classic and block themes: on the page of a simple product with a quantity, in the variation form of a variable product for the chosen variation, and on simple products in product lists. A message announced to screen readers confirms each addition, with a link to the contact cart. Variable products in lists link to their page with "Choose options". In lists, the accessible names of these buttons and links name the product after their visible text.
 - "Add to my selection" block (`madacommerce/add-to-selection`) and shortcode (`[madacommerce_add_to_selection id="…"]`) to place the button in other templates.
 - The variation data given to the product page includes the amount added to the selection (`unit_price`).
 - Contact cart page "My selection", created when MadaCommerce installs its data (also on sites already using it), marked in the list of pages; the diagnostic reports it when it is missing and the setup screen creates it again.
@@ -68,6 +71,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- The WooCommerce Cart and Checkout pages are left out of automatic page lists, and the WooCommerce cart fragments script is no longer loaded.
 - The WooCommerce "Coming soon" mode is turned off, and its "Site visibility" settings tab is hidden: WooCommerce enables it on new installs, and visitors then saw a holding page instead of the catalogue, which shop members could neither get past nor turn off. The stored WooCommerce setting is kept.
 - The prices WooCommerce gives to themes, blocks, the Store API and the structured data follow the MadaCommerce display: the regular price of a valid fixed price, nothing otherwise, never a sale; variations on request are left out of the price lists; amounts are formatted "35 000 Ar". Stored values are not changed.
 - MadaCommerce data migrations run on `init` instead of `plugins_loaded`, so that they can create pages.

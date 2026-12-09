@@ -59,7 +59,7 @@ jobs:
       - run: npm run build
 
   integration:
-    name: Integration (WP ${{ matrix.wp }}, WC ${{ matrix.wc }})
+    name: Integration and end-to-end (WP ${{ matrix.wp }}, WC ${{ matrix.wc }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -111,3 +111,13 @@ jobs:
           EOF
       - run: npm run env:start
       - run: npm run test:integration
+      # The public site with Twenty Twenty-Five and Storefront, at desktop and phone sizes.
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: e2e-artifacts-wp${{ matrix.wp }}-wc${{ matrix.wc }}
+          path: artifacts/test-results
+          retention-days: 7
+          if-no-files-found: ignore

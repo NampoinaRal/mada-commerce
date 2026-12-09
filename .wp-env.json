@@ -6,6 +6,9 @@
 		"https://downloads.wordpress.org/plugin/woocommerce.11.2.1.zip",
 		"."
 	],
+	"themes": [
+		"https://downloads.wordpress.org/theme/storefront.4.6.2.zip"
+	],
 	"config": {
 		"WP_DEBUG": true,
 		"SCRIPT_DEBUG": true
