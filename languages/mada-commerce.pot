@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-09T12:14:05+00:00\n"
+"POT-Creation-Date: 2026-12-09T13:01:59+00:00\n"
 "Project-Id-Version: MadaCommerce 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/mada-commerce\n"
 "X-Domain: mada-commerce\n"
@@ -214,56 +214,101 @@ msgstr ""
 msgid "To fix"
 msgstr ""
 
-#: includes/api/class-controller.php:102
+#: includes/api/class-categories-controller.php:110
+msgid "The parent must be a category ID, or 0 for the top level."
+msgstr ""
+
+#: includes/api/class-controller.php:111
 msgid "Authentication is required."
 msgstr ""
 
-#: includes/api/class-controller.php:108
+#: includes/api/class-controller.php:117
 msgid "Your access to the shop is disabled."
 msgstr ""
 
-#: includes/api/class-controller.php:112
+#: includes/api/class-controller.php:121
 msgid "You are not allowed to do this."
 msgstr ""
 
-#: includes/api/class-controller.php:118
+#: includes/api/class-controller.php:127
 msgid "The shop is not configured correctly. Check the MadaCommerce status."
 msgstr ""
 
-#: includes/api/class-controller.php:194
+#: includes/api/class-controller.php:261
 msgid "The request is invalid."
 msgstr ""
 
-#: includes/api/class-controller.php:219
+#: includes/api/class-controller.php:286
 msgid "The body must be a JSON object."
 msgstr ""
 
-#: includes/api/class-controller.php:234
+#: includes/api/class-controller.php:301
 msgid "The page must be a whole number from 1."
 msgstr ""
 
 #. translators: %d: maximum page size.
-#: includes/api/class-controller.php:239
+#: includes/api/class-controller.php:306
 #, php-format
 msgid "The page size must be a whole number from 1 to %d."
 msgstr ""
 
-#: includes/api/class-controller.php:258
+#: includes/api/class-controller.php:325
 msgid "Send the ETag of the resource in the If-Match header."
 msgstr ""
 
-#: includes/api/class-controller.php:266
+#: includes/api/class-controller.php:333
 msgid "The resource was changed in the meantime. Reload it and try again."
 msgstr ""
 
 #. translators: %s: allowed values, separated by commas.
 #: includes/api/class-products-controller.php:233
+#: includes/catalog/class-attribute-service.php:311
+#: includes/catalog/class-attribute-service.php:320
 #, php-format
 msgid "Allowed values: %s."
 msgstr ""
 
 #: includes/api/class-products-controller.php:242
 msgid "The category must be a category ID."
+msgstr ""
+
+#: includes/catalog/class-attribute-service.php:93
+#: includes/catalog/class-attribute-service.php:217
+#: includes/catalog/class-category-service.php:85
+#: includes/catalog/class-input.php:52
+#: includes/catalog/class-product-service.php:105
+#: includes/catalog/class-product-service.php:460
+msgid "The name is required."
+msgstr ""
+
+#: includes/catalog/class-attribute-service.php:129
+msgid "The slug cannot be empty."
+msgstr ""
+
+#: includes/catalog/class-attribute-service.php:156
+msgid "Products or variations still use this attribute. Remove it from them before deleting it."
+msgstr ""
+
+#: includes/catalog/class-attribute-service.php:269
+msgid "Products or variations still use this value. Remove it from them before deleting it."
+msgstr ""
+
+#: includes/catalog/class-attribute-service.php:299
+#: includes/catalog/class-input.php:73
+#: includes/catalog/class-media-service.php:107
+#: includes/catalog/class-product-service.php:470
+#: includes/catalog/class-product-service.php:513
+msgid "This field must be text."
+msgstr ""
+
+#: includes/catalog/class-attribute-service.php:328
+#: includes/catalog/class-product-service.php:592
+#: includes/catalog/class-product-service.php:595
+msgid "This field must be true or false."
+msgstr ""
+
+#: includes/catalog/class-attribute-service.php:350
+msgid "This attribute already has a value with this name."
 msgstr ""
 
 #: includes/catalog/class-catalog-error.php:66
@@ -282,13 +327,58 @@ msgstr ""
 msgid "A variable product needs at least one valid variation before it can be published."
 msgstr ""
 
-#: includes/catalog/class-product-service.php:100
-msgid "The type must be \"simple\" or \"variable\"."
+#: includes/catalog/class-category-service.php:134
+msgid "This is the default category of the shop: products without category are placed in it. It cannot be deleted."
 msgstr ""
 
-#: includes/catalog/class-product-service.php:105
-#: includes/catalog/class-product-service.php:460
-msgid "The name is required."
+#: includes/catalog/class-category-service.php:141
+msgid "Move its products and sub-categories to another category before deleting it."
+msgstr ""
+
+#: includes/catalog/class-category-service.php:173
+#: includes/catalog/class-product-service.php:491
+msgid "This category does not exist."
+msgstr ""
+
+#: includes/catalog/class-category-service.php:175
+msgid "A category cannot be placed under itself or one of its sub-categories."
+msgstr ""
+
+#: includes/catalog/class-category-service.php:185
+#: includes/catalog/class-product-service.php:487
+#: includes/catalog/class-product-service.php:523
+msgid "This image does not exist."
+msgstr ""
+
+#: includes/catalog/class-category-service.php:198
+msgid "Another category with this name already exists at this level."
+msgstr ""
+
+#: includes/catalog/class-media-service.php:116
+msgid "Send one image in the \"file\" field."
+msgstr ""
+
+#: includes/catalog/class-media-service.php:120
+#: includes/woocommerce/class-woocommerce-media-store.php:148
+msgid "The upload failed. Try again."
+msgstr ""
+
+#: includes/catalog/class-media-service.php:136
+msgid "Only JPEG, PNG and WebP images are accepted."
+msgstr ""
+
+#: includes/catalog/class-media-service.php:156
+msgid "This image is still used on the site. Remove it from the products, categories and pages that use it first."
+msgstr ""
+
+#. translators: %s: size limit, for example "10 MB".
+#: includes/catalog/class-media-service.php:173
+#, php-format
+msgid "The image is too large. The limit is %s."
+msgstr ""
+
+#: includes/catalog/class-product-service.php:100
+msgid "The type must be \"simple\" or \"variable\"."
 msgstr ""
 
 #: includes/catalog/class-product-service.php:145
@@ -303,22 +393,8 @@ msgstr ""
 msgid "Variations can only be added to variable products."
 msgstr ""
 
-#: includes/catalog/class-product-service.php:470
-#: includes/catalog/class-product-service.php:513
-msgid "This field must be text."
-msgstr ""
-
 #: includes/catalog/class-product-service.php:480
 msgid "The status must be \"draft\" or \"publish\"."
-msgstr ""
-
-#: includes/catalog/class-product-service.php:487
-#: includes/catalog/class-product-service.php:523
-msgid "This image does not exist."
-msgstr ""
-
-#: includes/catalog/class-product-service.php:491
-msgid "This category does not exist."
 msgstr ""
 
 #: includes/catalog/class-product-service.php:544
@@ -332,11 +408,6 @@ msgstr ""
 
 #: includes/catalog/class-product-service.php:584
 msgid "Each attribute must be an object."
-msgstr ""
-
-#: includes/catalog/class-product-service.php:592
-#: includes/catalog/class-product-service.php:595
-msgid "This field must be true or false."
 msgstr ""
 
 #: includes/catalog/class-product-service.php:597

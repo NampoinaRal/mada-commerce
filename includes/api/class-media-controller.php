@@ -1,0 +1,153 @@
+<?php
+/**
+ * Media REST controller.
+ *
+ * @package MadaCommerce
+ */
+
+namespace MadaCommerce\Api;
+
+use MadaCommerce\Catalog\Media_Service;
+use MadaCommerce\System\System_Status;
+use MadaCommerce\Users\Member_Repository;
+use WP_Error;
+use WP_REST_Request;
+use WP_REST_Response;
+use WP_REST_Server;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * `/media` and `/media/{id}`.
+ *
+ * Media have no ETag precondition: they cannot be modified, and a used media cannot be deleted.
+ *
+ * @since 0.2.0
+ */
+final class Media_Controller extends Controller {
+
+	/**
+	 * Media service.
+	 *
+	 * @var Media_Service
+	 */
+	private Media_Service $media;
+
+	/**
+	 * Constructor.
+	 *
+	 * @param Media_Service     $media         Media service.
+	 * @param Member_Repository $members       Member repository.
+	 * @param System_Status     $system_status Configuration diagnostic.
+	 */
+	public function __construct( Media_Service $media, Member_Repository $members, System_Status $system_status ) {
+		parent::__construct( $members, $system_status );
+		$this->media = $media;
+	}
+
+	/**
+	 * Registers the routes.
+	 *
+	 * @return void
+	 */
+	public function register_routes(): void {
+		register_rest_route(
+			self::NAMESPACE,
+			'/media',
+			array(
+				array(
+					'methods'             => WP_REST_Server::READABLE,
+					'callback'            => array( $this, 'list_items' ),
+					'permission_callback' => array( $this, 'can_manage_media' ),
+				),
+				array(
+					'methods'             => WP_REST_Server::CREATABLE,
+					'callback'            => array( $this, 'create_item' ),
+					'permission_callback' => array( $this, 'can_manage_media' ),
+				),
+				'schema' => array( Schemas::class, 'media' ),
+			)
+		);
+
+		register_rest_route(
+			self::NAMESPACE,
+			'/media/(?P<id>\d+)',
+			array(
+				array(
+					'methods'             => WP_REST_Server::READABLE,
+					'callback'            => array( $this, 'get_item' ),
+					'permission_callback' => array( $this, 'can_manage_media' ),
+				),
+				array(
+					'methods'             => WP_REST_Server::DELETABLE,
+					'callback'            => array( $this, 'delete_item' ),
+					'permission_callback' => array( $this, 'can_manage_media' ),
+				),
+				'schema' => array( Schemas::class, 'media' ),
+			)
+		);
+	}
+
+	/**
+	 * GET /media: images uploaded through MadaCommerce or used by the catalogue, newest first.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 * @return WP_REST_Response|WP_Error
+	 */
+	public function list_items( WP_REST_Request $request ) {
+		$errors                  = array();
+		list( $page, $per_page ) = self::pagination( $request, $errors );
+
+		if ( array() !== $errors ) {
+			return self::invalid_request( $errors );
+		}
+
+		$result = $this->media->list_media( $page, $per_page );
+
+		return self::collection( $result['items'], $result['total'], $page, $per_page );
+	}
+
+	/**
+	 * POST /media: `multipart/form-data` with the image in `file` and an optional `alt_text`.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 * @return WP_REST_Response|WP_Error
+	 */
+	public function create_item( WP_REST_Request $request ) {
+		$files = $request->get_file_params();
+
+		return self::handle(
+			function () use ( $request, $files ) {
+				$media = $this->media->upload( $files['file'] ?? null, $request->get_body_params() );
+
+				return self::created( $media, '/media/' . $media['id'] );
+			}
+		);
+	}
+
+	/**
+	 * GET /media/{id}.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 * @return WP_REST_Response|WP_Error
+	 */
+	public function get_item( WP_REST_Request $request ) {
+		return self::handle( fn() => self::resource( $this->media->get_media( (int) $request['id'] ) ) );
+	}
+
+	/**
+	 * DELETE /media/{id}: deletes a media that nothing on the site uses.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 * @return WP_REST_Response|WP_Error
+	 */
+	public function delete_item( WP_REST_Request $request ) {
+		return self::handle(
+			function () use ( $request ) {
+				$this->media->delete_media( (int) $request['id'] );
+
+				return self::no_content();
+			}
+		);
+	}
+}

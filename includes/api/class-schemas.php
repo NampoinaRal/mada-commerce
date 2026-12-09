@@ -117,6 +117,114 @@ final class Schemas {
 	}
 
 	/**
+	 * Category schema.
+	 *
+	 * @return array<string, mixed>
+	 */
+	public static function category(): array {
+		return self::schema(
+			'madacommerce-category',
+			array(
+				'id'            => self::read_only( 'integer', 'Category ID.' ),
+				'name'          => array(
+					'type'        => 'string',
+					'description' => 'Name, unique among the categories of the same parent. Required on creation.',
+				),
+				'slug'          => self::read_only( 'string', 'URL slug, derived from the name on creation.' ),
+				'description'   => array( 'type' => 'string' ),
+				'parent'        => array(
+					'type'        => array( 'integer', 'null' ),
+					'description' => 'Parent category ID, null for the top level.',
+				),
+				'image_id'      => array(
+					'type'        => array( 'integer', 'null' ),
+					'description' => 'Image uploaded through MadaCommerce or already used by the catalogue.',
+				),
+				'product_count' => self::read_only( 'integer', 'Products of any status except the trash. A category with products or sub-categories cannot be deleted.' ),
+			)
+		);
+	}
+
+	/**
+	 * Global attribute schema.
+	 *
+	 * @return array<string, mixed>
+	 */
+	public static function attribute(): array {
+		return self::schema(
+			'madacommerce-attribute',
+			array(
+				'id'           => self::read_only( 'integer', 'Attribute ID.' ),
+				'name'         => array(
+					'type'        => 'string',
+					'description' => 'Name. Required on creation.',
+				),
+				'slug'         => array(
+					'type'        => 'string',
+					'description' => 'Identifier without the "pa_" prefix, derived from the name when absent. Products and variations follow a change.',
+				),
+				'type'         => array(
+					'type'        => 'string',
+					'description' => 'Attribute type supported by the shop. Default "select".',
+				),
+				'order_by'     => array(
+					'type'        => 'string',
+					'enum'        => array( 'menu_order', 'name', 'name_num', 'id' ),
+					'description' => 'Order of the values on the shop. Default "menu_order".',
+				),
+				'has_archives' => array(
+					'type'        => 'boolean',
+					'description' => 'Whether the shop has a page per value. Default false.',
+				),
+			)
+		);
+	}
+
+	/**
+	 * Attribute term schema.
+	 *
+	 * @return array<string, mixed>
+	 */
+	public static function attribute_term(): array {
+		return self::schema(
+			'madacommerce-attribute-term',
+			array(
+				'id'          => self::read_only( 'integer', 'Term ID.' ),
+				'name'        => array(
+					'type'        => 'string',
+					'description' => 'Value, unique within the attribute. Required on creation.',
+				),
+				'slug'        => self::read_only( 'string', 'Derived from the name on creation, never changed: variations refer to it.' ),
+				'description' => array( 'type' => 'string' ),
+			)
+		);
+	}
+
+	/**
+	 * Media schema.
+	 *
+	 * @return array<string, mixed>
+	 */
+	public static function media(): array {
+		return self::schema(
+			'madacommerce-media',
+			array(
+				'id'            => self::read_only( 'integer', 'Attachment ID, used as image_id and in gallery_ids.' ),
+				'url'           => self::read_only( 'string', 'Full-size image URL. Presentation only, not an identifier.' ),
+				'thumbnail_url' => self::read_only( 'string', 'Thumbnail URL.' ),
+				'width'         => self::read_only( 'integer', 'Width in pixels.' ),
+				'height'        => self::read_only( 'integer', 'Height in pixels.' ),
+				'alt_text'      => array(
+					'type'        => 'string',
+					'description' => 'Alternative text, set on upload only.',
+				),
+				'mime_type'     => self::read_only( 'string', 'image/jpeg, image/png or image/webp.' ),
+				'date_created'  => self::read_only( 'string', 'ISO 8601, UTC.' ),
+			)
+		);
+	}
+
+	/**
 	 * System status schema.
 	 *
 	 * @return array<string, mixed>

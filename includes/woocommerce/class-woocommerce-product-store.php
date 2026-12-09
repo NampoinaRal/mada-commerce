@@ -8,6 +8,7 @@
 namespace MadaCommerce\WooCommerce;
 
 use MadaCommerce\Catalog\Catalog_Error;
+use MadaCommerce\Catalog\Media_Store;
 use MadaCommerce\Catalog\Price_Type;
 use MadaCommerce\Catalog\Product_Compatibility;
 use MadaCommerce\Catalog\Product_Store;
@@ -49,12 +50,21 @@ final class WooCommerce_Product_Store implements Product_Store {
 	private Product_Mapper $mapper;
 
 	/**
+	 * Media store, which decides which images products may use.
+	 *
+	 * @var Media_Store
+	 */
+	private Media_Store $media;
+
+	/**
 	 * Constructor.
 	 *
 	 * @param Product_Mapper $mapper Product mapper.
+	 * @param Media_Store    $media  Media store.
 	 */
-	public function __construct( Product_Mapper $mapper ) {
+	public function __construct( Product_Mapper $mapper, Media_Store $media ) {
 		$this->mapper = $mapper;
+		$this->media  = $media;
 	}
 
 	/*
@@ -354,7 +364,7 @@ final class WooCommerce_Product_Store implements Product_Store {
 	 * @return bool
 	 */
 	public function is_image( int $attachment_id ): bool {
-		return 'attachment' === get_post_type( $attachment_id ) && wp_attachment_is_image( $attachment_id );
+		return $this->media->is_available_image( $attachment_id );
 	}
 
 	/*
