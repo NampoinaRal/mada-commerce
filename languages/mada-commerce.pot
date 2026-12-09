@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-09T18:43:10+00:00\n"
+"POT-Creation-Date: 2026-12-09T19:03:01+00:00\n"
 "Project-Id-Version: MadaCommerce 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/mada-commerce\n"
 "X-Domain: mada-commerce\n"
@@ -955,7 +955,7 @@ msgid "Customer accounts are not available on this shop."
 msgstr ""
 
 #. translators: 1: lowest price, 2: highest price.
-#: includes/woocommerce/class-price-display.php:136
+#: includes/woocommerce/class-price-display.php:139
 #, php-format
 msgid "%1$s – %2$s"
 msgstr ""
@@ -976,6 +976,20 @@ msgstr ""
 
 #: mada-commerce.php:59
 msgid "MadaCommerce is incomplete: the vendor/autoload.php file is missing. Install a release archive, or run \"composer install\" in the plugin folder."
+msgstr ""
+
+#: public/class-add-to-selection.php:113
+msgid "Choose options"
+msgstr ""
+
+#: public/class-add-to-selection.php:203
+#: public/js/build/blocks/add-to-selection/index.js:1
+msgid "Add to my selection"
+msgstr ""
+
+#: public/class-add-to-selection.php:212
+#: public/js/build/blocks/add-to-selection/index.js:1
+msgid "Quantity"
 msgstr ""
 
 #: public/class-public-components.php:132
@@ -1496,7 +1510,9 @@ msgid "any"
 msgstr ""
 
 #. translators: 1: attribute name, 2: value.
+#. translators: 1: attribute name, 2: chosen value.
 #: admin/js/build/index.js:17
+#: public/js/build/selection.js:2
 #, js-format
 msgid "%1$s: %2$s"
 msgstr ""
@@ -2145,31 +2161,83 @@ msgstr ""
 msgid "Buyers see their selection here, and send it to the shop."
 msgstr ""
 
-#: public/js/build/selection.js:1
+#: public/js/build/selection.js:2
+msgid "See my selection"
+msgstr ""
+
+#: public/js/build/selection.js:2
+msgid "Choose the options of the product first."
+msgstr ""
+
+#. translators: 1: quantity, 2: product name, with the chosen options.
+#: public/js/build/selection.js:3
+#, js-format
+msgid "%1$d × %2$s added to your selection."
+msgstr ""
+
+#: public/js/build/selection.js:3
+msgid "Your browser does not keep it: it will be lost when you leave this page."
+msgstr ""
+
+#: public/js/build/selection.js:3
 msgid "Your previous selection could not be read, so it was emptied. Add the products again."
 msgstr ""
 
-#: public/js/build/selection.js:1
+#: public/js/build/selection.js:3
 msgid "Your selection is empty."
 msgstr ""
 
-#: public/js/build/selection.js:1
+#: public/js/build/selection.js:3
 msgid "Browse the products"
 msgstr ""
 
 #. translators: %d: quantity.
-#: public/js/build/selection.js:2
+#: public/js/build/selection.js:4
 #, js-format
 msgid "Quantity: %d"
 msgstr ""
 
 #. translators: %d: number of articles.
-#: public/js/build/selection.js:3
+#: public/js/build/selection.js:5
 #, js-format
 msgid "My selection, %d article"
 msgid_plural "My selection, %d articles"
 msgstr[0] ""
 msgstr[1] ""
+
+#: public/js/build/blocks/add-to-selection/block.json
+msgctxt "block title"
+msgid "Add to my selection"
+msgstr ""
+
+#: public/js/build/blocks/add-to-selection/block.json
+msgctxt "block description"
+msgid "Button that adds the product to the buyer's selection, with a quantity field. On a variable product, it comes with the choice of options. MadaCommerce already places it on product pages; use this block for other templates."
+msgstr ""
+
+#: public/js/build/blocks/add-to-selection/block.json
+#: public/js/build/blocks/contact-cart/block.json
+#: public/js/build/blocks/selection-count/block.json
+msgctxt "block keyword"
+msgid "cart"
+msgstr ""
+
+#: public/js/build/blocks/add-to-selection/block.json
+#: public/js/build/blocks/contact-cart/block.json
+#: public/js/build/blocks/selection-count/block.json
+msgctxt "block keyword"
+msgid "selection"
+msgstr ""
+
+#: public/js/build/blocks/add-to-selection/block.json
+msgctxt "block keyword"
+msgid "button"
+msgstr ""
+
+#: public/js/build/blocks/add-to-selection/block.json
+msgctxt "block keyword"
+msgid "product"
+msgstr ""
 
 #: public/js/build/blocks/contact-cart/block.json
 msgctxt "block title"
@@ -2179,18 +2247,6 @@ msgstr ""
 #: public/js/build/blocks/contact-cart/block.json
 msgctxt "block description"
 msgid "The buyer's selection, to review and send to the shop. MadaCommerce puts it on the contact cart page."
-msgstr ""
-
-#: public/js/build/blocks/contact-cart/block.json
-#: public/js/build/blocks/selection-count/block.json
-msgctxt "block keyword"
-msgid "cart"
-msgstr ""
-
-#: public/js/build/blocks/contact-cart/block.json
-#: public/js/build/blocks/selection-count/block.json
-msgctxt "block keyword"
-msgid "selection"
 msgstr ""
 
 #: public/js/build/blocks/contact-cart/block.json

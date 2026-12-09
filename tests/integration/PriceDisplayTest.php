@@ -93,6 +93,8 @@ final class PriceDisplayTest extends WP_UnitTestCase {
 		$this->assertSame( Price_Type::ON_REQUEST, $variations[ $ids['XL'] ]['price_type'] );
 		$this->assertSame( '', $variations[ $ids['XL'] ]['price_html'] );
 		$this->assertSame( Price_Type::FIXED, $variations[ $ids['S'] ]['price_type'] );
+		$this->assertSame( '30000', $variations[ $ids['S'] ]['unit_price'] );
+		$this->assertNull( $variations[ $ids['XL'] ]['unit_price'] );
 		$this->assertSame( '30 000 Ar', $this->text( $variations[ $ids['S'] ]['price_html'] ) );
 	}
 

@@ -1,0 +1,19 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "madacommerce/add-to-selection",
+	"title": "Add to my selection",
+	"category": "woocommerce",
+	"icon": "plus-alt",
+	"description": "Button that adds the product to the buyer's selection, with a quantity field. On a variable product, it comes with the choice of options. MadaCommerce already places it on product pages; use this block for other templates.",
+	"keywords": [ "cart", "selection", "button", "product" ],
+	"textdomain": "mada-commerce",
+	"usesContext": [ "postId", "postType" ],
+	"supports": {
+		"html": false,
+		"spacing": { "padding": true, "margin": true }
+	},
+	"editorScript": "file:./index.js",
+	"style": "madacommerce-selection",
+	"render": "file:./render.php"
+}
