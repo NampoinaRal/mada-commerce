@@ -225,6 +225,107 @@ final class Schemas {
 	}
 
 	/**
+	 * Member schema.
+	 *
+	 * @return array<string, mixed>
+	 */
+	public static function member(): array {
+		return self::schema( 'madacommerce-member', self::member_properties() );
+	}
+
+	/**
+	 * Personal profile schema.
+	 *
+	 * @return array<string, mixed>
+	 */
+	public static function profile(): array {
+		$properties = self::member_properties();
+
+		foreach ( array( 'display_name', 'first_name', 'last_name' ) as $field ) {
+			unset( $properties[ $field ]['readonly'] );
+		}
+
+		$properties['email']         = array(
+			'type'        => 'string',
+			'description' => 'A new address replaces the current one only after confirmation through a link sent to it.',
+		);
+		$properties['pending_email'] = self::read_only( 'string', 'Address waiting for confirmation, or null.' );
+		$properties['description']   = array( 'type' => 'string' );
+		$properties['locale']        = array(
+			'type'        => 'string',
+			'description' => 'Language of the account, among the languages installed on the site. Empty for the site language.',
+		);
+		$properties['capabilities']  = self::read_only( 'array', 'MadaCommerce capabilities, for display only: the server checks permissions on every request.' );
+
+		return self::schema( 'madacommerce-profile', $properties );
+	}
+
+	/**
+	 * Invitation schema.
+	 *
+	 * @return array<string, mixed>
+	 */
+	public static function invitation(): array {
+		return self::schema(
+			'madacommerce-invitation',
+			array(
+				'id'           => self::read_only( 'integer', 'Invitation ID.' ),
+				'email'        => array(
+					'type'        => 'string',
+					'description' => 'Invited address. Required on creation. The invitation always grants the Collaborator role.',
+				),
+				'status'       => self::read_only( 'string', 'pending, accepted, expired or cancelled.' ),
+				'date_created' => self::read_only( 'string', 'ISO 8601, UTC.' ),
+				'date_expires' => self::read_only( 'string', 'ISO 8601, UTC. Seven days after creation or the last resend.' ),
+				'invited_by'   => self::read_only( 'integer', 'User who invited.' ),
+				'accepted_by'  => self::read_only( 'integer', 'User who accepted, or null.' ),
+				'email_sent'   => self::read_only( 'boolean', 'On creation and resend only: whether WordPress handed the email over for delivery.' ),
+			)
+		);
+	}
+
+	/**
+	 * Shop settings schema.
+	 *
+	 * @return array<string, mixed>
+	 */
+	public static function settings(): array {
+		return self::schema(
+			'madacommerce-settings',
+			array(
+				'shop_name'        => array( 'type' => 'string' ),
+				'contact_channels' => array(
+					'type'        => 'object',
+					'description' => 'whatsapp: {enabled, phone} with the number in international format, digits only. messenger: {enabled, url} on m.me, messenger.com or facebook.com. A channel needs its contact to be enabled. Partial updates are allowed at every level.',
+				),
+			)
+		);
+	}
+
+	/**
+	 * Properties shared by members and the personal profile.
+	 *
+	 * @return array<string, mixed>
+	 */
+	private static function member_properties(): array {
+		return array(
+			'id'           => self::read_only( 'integer', 'WordPress user ID.' ),
+			'email'        => self::read_only( 'string', 'Email address.' ),
+			'display_name' => self::read_only( 'string', 'Public name.' ),
+			'first_name'   => self::read_only( 'string', 'First name.' ),
+			'last_name'    => self::read_only( 'string', 'Last name.' ),
+			'role'         => array(
+				'type' => 'string',
+				'enum' => array( 'owner', 'collaborator' ),
+			),
+			'status'       => array(
+				'type' => 'string',
+				'enum' => array( 'active', 'inactive' ),
+			),
+		);
+	}
+
+	/**
 	 * System status schema.
 	 *
 	 * @return array<string, mixed>

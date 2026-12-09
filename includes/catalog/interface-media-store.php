@@ -7,6 +7,8 @@
 
 namespace MadaCommerce\Catalog;
 
+use MadaCommerce\Core\Business_Error;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -69,7 +71,7 @@ interface Media_Store {
 	 * @param array<string, mixed> $file     Checked upload (`name`, `type`, `tmp_name`, `error`, `size`).
 	 * @param string               $alt_text Alternative text.
 	 * @return int Attachment ID.
-	 * @throws Catalog_Error When WordPress cannot store the file.
+	 * @throws Business_Error When WordPress cannot store the file.
 	 */
 	public function create_media( array $file, string $alt_text ): int;
 

@@ -7,9 +7,11 @@
 
 namespace MadaCommerce\Catalog;
 
+use MadaCommerce\Core\Business_Error;
+
 defined( 'ABSPATH' ) || exit;
 
-// phpcs:disable WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Catalog_Error messages are returned as JSON by the REST API, never printed as HTML.
+// phpcs:disable WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Business_Error messages are returned as JSON by the REST API, never printed as HTML.
 
 /**
  * Creates, reads, updates and deletes products and variations under the MadaCommerce catalogue rules.
@@ -79,7 +81,7 @@ final class Product_Service {
 	 *
 	 * @param int $id Product ID.
 	 * @return array<string, mixed>
-	 * @throws Catalog_Error When the product does not exist.
+	 * @throws Business_Error When the product does not exist.
 	 */
 	public function get_product( int $id ): array {
 		return $this->with_compatibility( $this->find_product( $id ) );
@@ -90,7 +92,7 @@ final class Product_Service {
 	 *
 	 * @param array<string, mixed> $input Request fields.
 	 * @return array<string, mixed> Created product.
-	 * @throws Catalog_Error When a rule is broken.
+	 * @throws Business_Error When a rule is broken.
 	 */
 	public function create_product( array $input ): array {
 		$errors = array();
@@ -114,14 +116,14 @@ final class Product_Service {
 		}
 
 		if ( array() !== $errors ) {
-			throw Catalog_Error::validation( $errors );
+			throw Business_Error::validation( $errors );
 		}
 
 		$data['status'] = $data['status'] ?? self::STATUS_DRAFT;
 
 		// A new variable product has no variation yet, so it cannot be published.
 		if ( 'variable' === $type && self::STATUS_PUBLISH === $data['status'] ) {
-			throw Catalog_Error::variation_required();
+			throw Business_Error::variation_required();
 		}
 
 		return $this->get_product( $this->store->create_product( $type, $data ) );
@@ -133,14 +135,14 @@ final class Product_Service {
 	 * @param int                  $id    Product ID.
 	 * @param array<string, mixed> $input Request fields.
 	 * @return array<string, mixed> Updated product.
-	 * @throws Catalog_Error When a rule is broken.
+	 * @throws Business_Error When a rule is broken.
 	 */
 	public function update_product( int $id, array $input ): array {
 		$current = $this->find_product( $id );
 		$report  = $this->compatible_report( $id );
 
 		if ( array_key_exists( 'type', $input ) && $input['type'] !== $current['type'] ) {
-			throw new Catalog_Error(
+			throw new Business_Error(
 				'product_type_immutable',
 				__( 'The type of a product cannot be changed. Create a new product instead.', 'mada-commerce' ),
 				422
@@ -157,7 +159,7 @@ final class Product_Service {
 		}
 
 		if ( array() !== $errors ) {
-			throw Catalog_Error::validation( $errors );
+			throw Business_Error::validation( $errors );
 		}
 
 		$final = array_merge( $current, $changes );
@@ -166,7 +168,7 @@ final class Product_Service {
 			&& ( array_key_exists( 'status', $changes ) || array_key_exists( 'attributes', $changes ) )
 			&& ! $this->has_valid_variation( $final, $this->variation_records( $current ), $report )
 		) {
-			throw Catalog_Error::variation_required();
+			throw Business_Error::variation_required();
 		}
 
 		if ( array() !== $changes ) {
@@ -181,7 +183,7 @@ final class Product_Service {
 	 *
 	 * @param int $id Product ID.
 	 * @return void
-	 * @throws Catalog_Error When the product does not exist.
+	 * @throws Business_Error When the product does not exist.
 	 */
 	public function delete_product( int $id ): void {
 		$this->find_product( $id );
@@ -199,7 +201,7 @@ final class Product_Service {
 	 *
 	 * @param int $product_id Product ID.
 	 * @return array<int, array<string, mixed>>
-	 * @throws Catalog_Error When the product does not exist.
+	 * @throws Business_Error When the product does not exist.
 	 */
 	public function list_variations( int $product_id ): array {
 		$product = $this->find_product( $product_id );
@@ -217,7 +219,7 @@ final class Product_Service {
 	 * @param int $product_id   Product ID.
 	 * @param int $variation_id Variation ID.
 	 * @return array<string, mixed>
-	 * @throws Catalog_Error When the product or the variation does not exist.
+	 * @throws Business_Error When the product or the variation does not exist.
 	 */
 	public function get_variation( int $product_id, int $variation_id ): array {
 		$this->find_product( $product_id );
@@ -233,7 +235,7 @@ final class Product_Service {
 	 * @param int                  $product_id Variable product ID.
 	 * @param array<string, mixed> $input      Request fields.
 	 * @return array<string, mixed> Created variation.
-	 * @throws Catalog_Error When a rule is broken.
+	 * @throws Business_Error When a rule is broken.
 	 */
 	public function create_variation( int $product_id, array $input ): array {
 		$product = $this->find_product( $product_id );
@@ -245,7 +247,7 @@ final class Product_Service {
 		$data  += (array) $this->resolve_price( $input, null, $errors );
 
 		if ( array() !== $errors ) {
-			throw Catalog_Error::validation( $errors );
+			throw Business_Error::validation( $errors );
 		}
 
 		return $this->get_variation( $product_id, $this->store->create_variation( $product_id, $data ) );
@@ -258,7 +260,7 @@ final class Product_Service {
 	 * @param int                  $variation_id Variation ID.
 	 * @param array<string, mixed> $input        Request fields.
 	 * @return array<string, mixed> Updated variation.
-	 * @throws Catalog_Error When a rule is broken.
+	 * @throws Business_Error When a rule is broken.
 	 */
 	public function update_variation( int $product_id, int $variation_id, array $input ): array {
 		$product   = $this->find_product( $product_id );
@@ -268,7 +270,7 @@ final class Product_Service {
 
 		// A sale price cannot be removed through MadaCommerce: the variation must be fixed in WooCommerce.
 		if ( in_array( Compatibility_Report::SALE_PRICE_NOT_SUPPORTED, $reasons, true ) ) {
-			throw Catalog_Error::incompatible( $reasons );
+			throw Business_Error::incompatible( $reasons );
 		}
 
 		$errors   = array();
@@ -276,7 +278,7 @@ final class Product_Service {
 		$changes += (array) $this->resolve_price( $input, $variation, $errors );
 
 		if ( array() !== $errors ) {
-			throw Catalog_Error::validation( $errors );
+			throw Business_Error::validation( $errors );
 		}
 
 		if ( array() !== $changes ) {
@@ -294,7 +296,7 @@ final class Product_Service {
 	 * @param int $product_id   Product ID.
 	 * @param int $variation_id Variation ID.
 	 * @return void
-	 * @throws Catalog_Error When the variation does not exist or is protected.
+	 * @throws Business_Error When the variation does not exist or is protected.
 	 */
 	public function delete_variation( int $product_id, int $variation_id ): void {
 		$product = $this->find_product( $product_id );
@@ -307,7 +309,7 @@ final class Product_Service {
 			);
 
 			if ( array( $variation_id ) === array_column( $valid, 'id' ) ) {
-				throw new Catalog_Error(
+				throw new Business_Error(
 					'last_variation_protected',
 					__( 'This is the last valid variation of a published product. Unpublish the product first.', 'mada-commerce' ),
 					409
@@ -329,13 +331,13 @@ final class Product_Service {
 	 *
 	 * @param int $id Product ID.
 	 * @return array<string, mixed>
-	 * @throws Catalog_Error When the product does not exist.
+	 * @throws Business_Error When the product does not exist.
 	 */
 	private function find_product( int $id ): array {
 		$product = $id > 0 ? $this->store->get_product( $id ) : null;
 
 		if ( null === $product ) {
-			throw Catalog_Error::not_found( 'product' );
+			throw Business_Error::not_found( 'product' );
 		}
 
 		return $product;
@@ -347,13 +349,13 @@ final class Product_Service {
 	 * @param int $product_id   Product ID.
 	 * @param int $variation_id Variation ID.
 	 * @return array<string, mixed>
-	 * @throws Catalog_Error When the variation does not exist or belongs to another product.
+	 * @throws Business_Error When the variation does not exist or belongs to another product.
 	 */
 	private function find_variation( int $product_id, int $variation_id ): array {
 		$variation = $variation_id > 0 ? $this->store->get_variation( $variation_id ) : null;
 
 		if ( null === $variation || $product_id !== $variation['parent_id'] ) {
-			throw Catalog_Error::not_found( 'variation' );
+			throw Business_Error::not_found( 'variation' );
 		}
 
 		return $variation;
@@ -374,17 +376,17 @@ final class Product_Service {
 	 *
 	 * @param int $id Product ID.
 	 * @return Compatibility_Report
-	 * @throws Catalog_Error When the product breaks a product-level rule.
+	 * @throws Business_Error When the product breaks a product-level rule.
 	 */
 	private function compatible_report( int $id ): Compatibility_Report {
 		$report = $this->engine->check_product( $id );
 
 		if ( null === $report ) {
-			throw Catalog_Error::not_found( 'product' );
+			throw Business_Error::not_found( 'product' );
 		}
 
 		if ( ! $report->is_compatible() ) {
-			throw Catalog_Error::incompatible( $report->reasons() );
+			throw Business_Error::incompatible( $report->reasons() );
 		}
 
 		return $report;
@@ -395,11 +397,11 @@ final class Product_Service {
 	 *
 	 * @param array<string, mixed> $product Product record.
 	 * @return void
-	 * @throws Catalog_Error When the product is not variable.
+	 * @throws Business_Error When the product is not variable.
 	 */
 	private function assert_variable( array $product ): void {
 		if ( 'variable' !== $product['type'] ) {
-			throw Catalog_Error::validation( array( 'product' => array( __( 'Variations can only be added to variable products.', 'mada-commerce' ) ) ) );
+			throw Business_Error::validation( array( 'product' => array( __( 'Variations can only be added to variable products.', 'mada-commerce' ) ) ) );
 		}
 	}
 

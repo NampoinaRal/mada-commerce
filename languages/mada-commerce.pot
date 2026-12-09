@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-09T13:01:59+00:00\n"
+"POT-Creation-Date: 2026-12-09T13:47:48+00:00\n"
 "Project-Id-Version: MadaCommerce 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/mada-commerce\n"
 "X-Domain: mada-commerce\n"
@@ -218,265 +218,258 @@ msgstr ""
 msgid "The parent must be a category ID, or 0 for the top level."
 msgstr ""
 
-#: includes/api/class-controller.php:111
+#: includes/api/class-controller.php:129
 msgid "Authentication is required."
 msgstr ""
 
-#: includes/api/class-controller.php:117
+#: includes/api/class-controller.php:135
 msgid "Your access to the shop is disabled."
 msgstr ""
 
-#: includes/api/class-controller.php:121
+#: includes/api/class-controller.php:139
 msgid "You are not allowed to do this."
 msgstr ""
 
-#: includes/api/class-controller.php:127
+#: includes/api/class-controller.php:145
 msgid "The shop is not configured correctly. Check the MadaCommerce status."
 msgstr ""
 
-#: includes/api/class-controller.php:261
+#. translators: %s: allowed values, separated by commas.
+#: includes/api/class-controller.php:279
+#: includes/api/class-products-controller.php:233
+#: includes/catalog/class-attribute-service.php:313
+#: includes/catalog/class-attribute-service.php:322
+#, php-format
+msgid "Allowed values: %s."
+msgstr ""
+
+#: includes/api/class-controller.php:307
 msgid "The request is invalid."
 msgstr ""
 
-#: includes/api/class-controller.php:286
+#: includes/api/class-controller.php:332
 msgid "The body must be a JSON object."
 msgstr ""
 
-#: includes/api/class-controller.php:301
+#: includes/api/class-controller.php:347
 msgid "The page must be a whole number from 1."
 msgstr ""
 
 #. translators: %d: maximum page size.
-#: includes/api/class-controller.php:306
+#: includes/api/class-controller.php:352
 #, php-format
 msgid "The page size must be a whole number from 1 to %d."
 msgstr ""
 
-#: includes/api/class-controller.php:325
+#: includes/api/class-controller.php:371
 msgid "Send the ETag of the resource in the If-Match header."
 msgstr ""
 
-#: includes/api/class-controller.php:333
+#: includes/api/class-controller.php:379
 msgid "The resource was changed in the meantime. Reload it and try again."
 msgstr ""
 
-#. translators: %s: allowed values, separated by commas.
-#: includes/api/class-products-controller.php:233
-#: includes/catalog/class-attribute-service.php:311
-#: includes/catalog/class-attribute-service.php:320
-#, php-format
-msgid "Allowed values: %s."
+#: includes/api/class-invitations-controller.php:131
+msgid "Log in with the invited account first."
 msgstr ""
 
 #: includes/api/class-products-controller.php:242
 msgid "The category must be a category ID."
 msgstr ""
 
-#: includes/catalog/class-attribute-service.php:93
-#: includes/catalog/class-attribute-service.php:217
-#: includes/catalog/class-category-service.php:85
+#: includes/catalog/class-attribute-service.php:95
+#: includes/catalog/class-attribute-service.php:219
+#: includes/catalog/class-category-service.php:87
 #: includes/catalog/class-input.php:52
-#: includes/catalog/class-product-service.php:105
-#: includes/catalog/class-product-service.php:460
+#: includes/catalog/class-product-service.php:107
+#: includes/catalog/class-product-service.php:462
+#: includes/users/class-member-service.php:274
 msgid "The name is required."
 msgstr ""
 
-#: includes/catalog/class-attribute-service.php:129
+#: includes/catalog/class-attribute-service.php:131
 msgid "The slug cannot be empty."
 msgstr ""
 
-#: includes/catalog/class-attribute-service.php:156
+#: includes/catalog/class-attribute-service.php:158
 msgid "Products or variations still use this attribute. Remove it from them before deleting it."
 msgstr ""
 
-#: includes/catalog/class-attribute-service.php:269
+#: includes/catalog/class-attribute-service.php:271
 msgid "Products or variations still use this value. Remove it from them before deleting it."
 msgstr ""
 
-#: includes/catalog/class-attribute-service.php:299
+#: includes/catalog/class-attribute-service.php:301
 #: includes/catalog/class-input.php:73
-#: includes/catalog/class-media-service.php:107
-#: includes/catalog/class-product-service.php:470
-#: includes/catalog/class-product-service.php:513
+#: includes/catalog/class-media-service.php:109
+#: includes/catalog/class-product-service.php:472
+#: includes/catalog/class-product-service.php:515
+#: includes/users/class-member-service.php:265
+#: includes/users/class-member-service.php:282
 msgid "This field must be text."
 msgstr ""
 
-#: includes/catalog/class-attribute-service.php:328
-#: includes/catalog/class-product-service.php:592
-#: includes/catalog/class-product-service.php:595
+#: includes/catalog/class-attribute-service.php:330
+#: includes/catalog/class-product-service.php:594
+#: includes/catalog/class-product-service.php:597
+#: includes/settings/class-settings-service.php:96
 msgid "This field must be true or false."
 msgstr ""
 
-#: includes/catalog/class-attribute-service.php:350
+#: includes/catalog/class-attribute-service.php:352
 msgid "This attribute already has a value with this name."
 msgstr ""
 
-#: includes/catalog/class-catalog-error.php:66
-msgid "The submitted data is invalid."
-msgstr ""
-
-#: includes/catalog/class-catalog-error.php:76
-msgid "The requested resource does not exist."
-msgstr ""
-
-#: includes/catalog/class-catalog-error.php:88
-msgid "This product was changed outside MadaCommerce and no longer follows the catalogue rules. Fix it in WooCommerce first."
-msgstr ""
-
-#: includes/catalog/class-catalog-error.php:102
-msgid "A variable product needs at least one valid variation before it can be published."
-msgstr ""
-
-#: includes/catalog/class-category-service.php:134
+#: includes/catalog/class-category-service.php:136
 msgid "This is the default category of the shop: products without category are placed in it. It cannot be deleted."
 msgstr ""
 
-#: includes/catalog/class-category-service.php:141
+#: includes/catalog/class-category-service.php:143
 msgid "Move its products and sub-categories to another category before deleting it."
 msgstr ""
 
-#: includes/catalog/class-category-service.php:173
-#: includes/catalog/class-product-service.php:491
+#: includes/catalog/class-category-service.php:175
+#: includes/catalog/class-product-service.php:493
 msgid "This category does not exist."
 msgstr ""
 
-#: includes/catalog/class-category-service.php:175
+#: includes/catalog/class-category-service.php:177
 msgid "A category cannot be placed under itself or one of its sub-categories."
 msgstr ""
 
-#: includes/catalog/class-category-service.php:185
-#: includes/catalog/class-product-service.php:487
-#: includes/catalog/class-product-service.php:523
+#: includes/catalog/class-category-service.php:187
+#: includes/catalog/class-product-service.php:489
+#: includes/catalog/class-product-service.php:525
 msgid "This image does not exist."
 msgstr ""
 
-#: includes/catalog/class-category-service.php:198
+#: includes/catalog/class-category-service.php:200
 msgid "Another category with this name already exists at this level."
 msgstr ""
 
-#: includes/catalog/class-media-service.php:116
+#: includes/catalog/class-media-service.php:118
 msgid "Send one image in the \"file\" field."
 msgstr ""
 
-#: includes/catalog/class-media-service.php:120
+#: includes/catalog/class-media-service.php:122
 #: includes/woocommerce/class-woocommerce-media-store.php:148
 msgid "The upload failed. Try again."
 msgstr ""
 
-#: includes/catalog/class-media-service.php:136
+#: includes/catalog/class-media-service.php:138
 msgid "Only JPEG, PNG and WebP images are accepted."
 msgstr ""
 
-#: includes/catalog/class-media-service.php:156
+#: includes/catalog/class-media-service.php:158
 msgid "This image is still used on the site. Remove it from the products, categories and pages that use it first."
 msgstr ""
 
 #. translators: %s: size limit, for example "10 MB".
-#: includes/catalog/class-media-service.php:173
+#: includes/catalog/class-media-service.php:175
 #, php-format
 msgid "The image is too large. The limit is %s."
 msgstr ""
 
-#: includes/catalog/class-product-service.php:100
+#: includes/catalog/class-product-service.php:102
 msgid "The type must be \"simple\" or \"variable\"."
 msgstr ""
 
-#: includes/catalog/class-product-service.php:145
+#: includes/catalog/class-product-service.php:147
 msgid "The type of a product cannot be changed. Create a new product instead."
 msgstr ""
 
-#: includes/catalog/class-product-service.php:312
+#: includes/catalog/class-product-service.php:314
 msgid "This is the last valid variation of a published product. Unpublish the product first."
 msgstr ""
 
-#: includes/catalog/class-product-service.php:402
+#: includes/catalog/class-product-service.php:404
 msgid "Variations can only be added to variable products."
 msgstr ""
 
-#: includes/catalog/class-product-service.php:480
+#: includes/catalog/class-product-service.php:482
 msgid "The status must be \"draft\" or \"publish\"."
 msgstr ""
 
-#: includes/catalog/class-product-service.php:544
+#: includes/catalog/class-product-service.php:546
 msgid "This field must be a list of IDs."
 msgstr ""
 
-#: includes/catalog/class-product-service.php:573
-#: includes/catalog/class-product-service.php:741
+#: includes/catalog/class-product-service.php:575
+#: includes/catalog/class-product-service.php:743
 msgid "The attributes must be a list."
 msgstr ""
 
-#: includes/catalog/class-product-service.php:584
+#: includes/catalog/class-product-service.php:586
 msgid "Each attribute must be an object."
 msgstr ""
 
-#: includes/catalog/class-product-service.php:597
+#: includes/catalog/class-product-service.php:599
 msgid "Only variable products use attributes for variations."
 msgstr ""
 
-#: includes/catalog/class-product-service.php:610
-#: includes/catalog/class-product-service.php:756
+#: includes/catalog/class-product-service.php:612
+#: includes/catalog/class-product-service.php:758
 msgid "This attribute is already in the list."
 msgstr ""
 
-#: includes/catalog/class-product-service.php:636
+#: includes/catalog/class-product-service.php:638
 msgid "This attribute does not exist."
 msgstr ""
 
-#: includes/catalog/class-product-service.php:645
+#: includes/catalog/class-product-service.php:647
 msgid "This value does not belong to the attribute."
 msgstr ""
 
-#: includes/catalog/class-product-service.php:650
+#: includes/catalog/class-product-service.php:652
 msgid "Choose at least one value."
 msgstr ""
 
-#: includes/catalog/class-product-service.php:672
+#: includes/catalog/class-product-service.php:674
 msgid "Give the attribute a name, or the ID of a global attribute."
 msgstr ""
 
-#: includes/catalog/class-product-service.php:678
+#: includes/catalog/class-product-service.php:680
 msgid "Give at least one value."
 msgstr ""
 
-#: includes/catalog/class-product-service.php:688
+#: includes/catalog/class-product-service.php:690
 msgid "Each value must be non-empty text."
 msgstr ""
 
-#: includes/catalog/class-product-service.php:736
+#: includes/catalog/class-product-service.php:738
 msgid "The product has no attribute used for variations."
 msgstr ""
 
-#: includes/catalog/class-product-service.php:752
+#: includes/catalog/class-product-service.php:754
 msgid "The product does not use this attribute for variations."
 msgstr ""
 
-#: includes/catalog/class-product-service.php:798
-#: includes/catalog/class-product-service.php:816
+#: includes/catalog/class-product-service.php:800
+#: includes/catalog/class-product-service.php:818
 msgid "The product does not offer this value."
 msgstr ""
 
-#: includes/catalog/class-product-service.php:841
+#: includes/catalog/class-product-service.php:843
 msgid "The price type must be \"fixed\" or \"on_request\"."
 msgstr ""
 
-#: includes/catalog/class-product-service.php:847
+#: includes/catalog/class-product-service.php:849
 msgid "The price must be a whole number of ariary, written as text."
 msgstr ""
 
-#: includes/catalog/class-product-service.php:857
+#: includes/catalog/class-product-service.php:859
 msgid "A product on request has no price: send null."
 msgstr ""
 
-#: includes/catalog/class-product-service.php:872
+#: includes/catalog/class-product-service.php:874
 msgid "A fixed price is required."
 msgstr ""
 
-#: includes/catalog/class-product-service.php:877
+#: includes/catalog/class-product-service.php:879
 msgid "The price must be a whole number of ariary greater than zero."
 msgstr ""
 
-#: includes/catalog/class-product-service.php:897
+#: includes/catalog/class-product-service.php:899
 msgid "A variable product has no price of its own: set the price on each variation."
 msgstr ""
 
@@ -486,6 +479,22 @@ msgstr ""
 
 #: includes/core/class-activator.php:58
 msgid "MadaCommerce cannot be activated on this site:"
+msgstr ""
+
+#: includes/core/class-business-error.php:66
+msgid "The submitted data is invalid."
+msgstr ""
+
+#: includes/core/class-business-error.php:76
+msgid "The requested resource does not exist."
+msgstr ""
+
+#: includes/core/class-business-error.php:88
+msgid "This product was changed outside MadaCommerce and no longer follows the catalogue rules. Fix it in WooCommerce first."
+msgstr ""
+
+#: includes/core/class-business-error.php:102
+msgid "A variable product needs at least one valid variation before it can be published."
 msgstr ""
 
 #. translators: %s: minimum PHP version.
@@ -522,6 +531,27 @@ msgstr ""
 msgid "Collaborator"
 msgstr ""
 
+#: includes/settings/class-settings-service.php:66
+msgid "The shop name is required."
+msgstr ""
+
+#: includes/settings/class-settings-service.php:74
+#: includes/settings/class-settings-service.php:88
+msgid "This field must be an object."
+msgstr ""
+
+#: includes/settings/class-settings-service.php:106
+msgid "Enter the number in international format, digits only, for example 261340000000."
+msgstr ""
+
+#: includes/settings/class-settings-service.php:107
+msgid "Enter a Messenger link starting with https://m.me/, https://www.messenger.com/ or https://www.facebook.com/."
+msgstr ""
+
+#: includes/settings/class-settings-service.php:115
+msgid "Fill in this contact before enabling the channel."
+msgstr ""
+
 #: includes/system/class-system-status.php:116
 msgid "WooCommerce is installed and active"
 msgstr ""
@@ -546,6 +576,244 @@ msgstr ""
 
 #: includes/system/class-system-status.php:127
 msgid "The first shop Owner is designated"
+msgstr ""
+
+#. translators: %s: shop name.
+#: includes/users/class-invitation-mailer.php:55
+#, php-format
+msgid "You are invited to manage %s"
+msgstr ""
+
+#. translators: %s: shop name.
+#: includes/users/class-invitation-mailer.php:61
+#, php-format
+msgid "You are invited to join the team of %s as a Collaborator: you will be able to manage its products."
+msgstr ""
+
+#: includes/users/class-invitation-mailer.php:62
+msgid "To accept, open this link:"
+msgstr ""
+
+#. translators: %s: expiry date.
+#: includes/users/class-invitation-mailer.php:64
+#, php-format
+msgid "This invitation expires on %s."
+msgstr ""
+
+#: includes/users/class-invitation-mailer.php:65
+msgid "If you do not know this shop, ignore this email."
+msgstr ""
+
+#: includes/users/class-invitation-page.php:149
+msgid "The page expired"
+msgstr ""
+
+#: includes/users/class-invitation-page.php:150
+msgid "Reload the page and try again."
+msgstr ""
+
+#: includes/users/class-invitation-page.php:151
+msgid "Reload"
+msgstr ""
+
+#: includes/users/class-invitation-page.php:214
+msgid "The account could not be created"
+msgstr ""
+
+#: includes/users/class-invitation-page.php:220
+msgid "Check your inbox"
+msgstr ""
+
+#. translators: %s: email address.
+#: includes/users/class-invitation-page.php:224
+#, php-format
+msgid "Your account was created. We sent a link to %s to choose your password."
+msgstr ""
+
+#: includes/users/class-invitation-page.php:227
+msgid "Then open the invitation link from the first email again to join the shop."
+msgstr ""
+
+#. translators: 1: shop name, 2: email address.
+#: includes/users/class-invitation-page.php:241
+#, php-format
+msgid "You are invited to manage %1$s. The invitation is for %2$s."
+msgstr ""
+
+#: includes/users/class-invitation-page.php:249
+msgid "Log in to accept"
+msgstr ""
+
+#: includes/users/class-invitation-page.php:250
+msgid "An account already uses this address. Log in with it to continue."
+msgstr ""
+
+#: includes/users/class-invitation-page.php:251
+#: includes/users/class-invitation-page.php:266
+msgid "Log in"
+msgstr ""
+
+#: includes/users/class-invitation-page.php:252
+msgid "Lost your password?"
+msgstr ""
+
+#: includes/users/class-invitation-page.php:257
+msgid "Create your account"
+msgstr ""
+
+#: includes/users/class-invitation-page.php:261
+msgid "First name"
+msgstr ""
+
+#: includes/users/class-invitation-page.php:262
+msgid "Last name"
+msgstr ""
+
+#: includes/users/class-invitation-page.php:263
+msgid "You will receive an email to choose your password."
+msgstr ""
+
+#: includes/users/class-invitation-page.php:264
+msgid "Create my account"
+msgstr ""
+
+#: includes/users/class-invitation-page.php:266
+msgid "Already have an account?"
+msgstr ""
+
+#: includes/users/class-invitation-page.php:280
+msgid "Wrong account"
+msgstr ""
+
+#. translators: 1: invited email address, 2: email of the current account.
+#: includes/users/class-invitation-page.php:284
+#, php-format
+msgid "This invitation is for %1$s, but you are logged in as %2$s."
+msgstr ""
+
+#: includes/users/class-invitation-page.php:289
+msgid "Log out and continue"
+msgstr ""
+
+#: includes/users/class-invitation-page.php:296
+msgid "Already a member"
+msgstr ""
+
+#: includes/users/class-invitation-page.php:297
+msgid "Your account is already a member of the shop."
+msgstr ""
+
+#: includes/users/class-invitation-page.php:298
+msgid "Go to the shop"
+msgstr ""
+
+#: includes/users/class-invitation-page.php:303
+msgid "Join the shop"
+msgstr ""
+
+#. translators: %s: shop name.
+#: includes/users/class-invitation-page.php:307
+#, php-format
+msgid "You are invited to manage %s as a Collaborator: you will be able to manage its products, categories and images."
+msgstr ""
+
+#: includes/users/class-invitation-page.php:314
+msgid "Accept the invitation"
+msgstr ""
+
+#: includes/users/class-invitation-page.php:327
+msgid "Invitation unavailable"
+msgstr ""
+
+#: includes/users/class-invitation-service.php:113
+#: includes/users/class-member-service.php:302
+msgid "The email address is not valid."
+msgstr ""
+
+#: includes/users/class-invitation-service.php:177
+msgid "This invitation link is not valid. It may have been replaced by a newer one: use the latest email you received."
+msgstr ""
+
+#: includes/users/class-invitation-service.php:184
+msgid "This invitation has already been accepted."
+msgstr ""
+
+#: includes/users/class-invitation-service.php:186
+msgid "This invitation was cancelled. Ask the shop for a new one."
+msgstr ""
+
+#: includes/users/class-invitation-service.php:188
+msgid "This invitation has expired. Ask the shop to send it again."
+msgstr ""
+
+#. translators: %s: invited email address.
+#: includes/users/class-invitation-service.php:210
+#, php-format
+msgid "This invitation is for %s. Log in with the account that uses this address."
+msgstr ""
+
+#: includes/users/class-invitation-service.php:215
+msgid "This account is already a member of the shop."
+msgstr ""
+
+#: includes/users/class-invitation-service.php:281
+msgid "The account with this address is already a member of the shop."
+msgstr ""
+
+#: includes/users/class-invitation-service.php:299
+msgid "An invitation is already waiting for this address. Send it again instead."
+msgstr ""
+
+#: includes/users/class-invitation-service.php:316
+msgid "This invitation was already accepted or cancelled. Create a new invitation if needed."
+msgstr ""
+
+#: includes/users/class-member-service.php:148
+msgid "The role must be \"owner\" or \"collaborator\"."
+msgstr ""
+
+#: includes/users/class-member-service.php:175
+msgid "The status must be \"active\" or \"inactive\"."
+msgstr ""
+
+#: includes/users/class-member-service.php:293
+msgid "This language is not installed on the site. Use an empty value for the site language."
+msgstr ""
+
+#: includes/users/class-member-service.php:306
+msgid "This email address is already used by another account."
+msgstr ""
+
+#: includes/users/class-member-service.php:384
+msgid "You cannot change your own role, status or access. Ask another Owner."
+msgstr ""
+
+#: includes/users/class-member-service.php:400
+msgid "The shop needs at least one active Owner. Make another member Owner first."
+msgstr ""
+
+#. translators: Do not translate USERNAME, ADMIN_URL, EMAIL, SITENAME, SITEURL: those are placeholders.
+#: includes/users/class-member-service.php:444
+msgid ""
+"Hello ###USERNAME###,\n"
+"\n"
+"You asked to change the email address of your account.\n"
+"\n"
+"To confirm, open this link while logged in:\n"
+"###ADMIN_URL###\n"
+"\n"
+"If you did not ask for this change, ignore this email: your address stays the same.\n"
+"\n"
+"This email was sent to ###EMAIL###\n"
+"\n"
+"###SITENAME###\n"
+"###SITEURL###"
+msgstr ""
+
+#. translators: %s: site title.
+#: includes/users/class-member-service.php:470
+#, php-format
+msgid "[%s] Email change request"
 msgstr ""
 
 #: includes/woocommerce/class-customer-accounts.php:57

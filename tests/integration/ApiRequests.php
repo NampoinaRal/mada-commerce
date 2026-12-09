@@ -55,10 +55,11 @@ trait ApiRequests {
 	}
 
 	/**
-	 * Sends a PATCH or DELETE with the current ETag of the resource.
+	 * Sends a PATCH or DELETE with the current ETag of the resource, read from `$etag_route` when the change has its
+	 * own route (for example `/users/{id}/role`).
 	 */
-	private function api_with_etag( string $method, string $route, ?array $body = null ): WP_REST_Response {
-		$etag = $this->api( 'GET', $route )->get_headers()['ETag'];
+	private function api_with_etag( string $method, string $route, ?array $body = null, ?string $etag_route = null ): WP_REST_Response {
+		$etag = $this->api( 'GET', $etag_route ?? $route )->get_headers()['ETag'];
 
 		return $this->api( $method, $route, $body, array( 'If-Match' => $etag ) );
 	}

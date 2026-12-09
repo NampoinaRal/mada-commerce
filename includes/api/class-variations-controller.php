@@ -7,7 +7,7 @@
 
 namespace MadaCommerce\Api;
 
-use MadaCommerce\Catalog\Catalog_Error;
+use MadaCommerce\Core\Business_Error;
 use MadaCommerce\Catalog\Product_Service;
 use MadaCommerce\System\System_Status;
 use MadaCommerce\Users\Member_Repository;
@@ -108,7 +108,7 @@ final class Variations_Controller extends Controller {
 
 		try {
 			$variations = $this->products->list_variations( (int) $request['id'] );
-		} catch ( Catalog_Error $error ) {
+		} catch ( Business_Error $error ) {
 			return self::error( $error );
 		}
 
@@ -130,7 +130,7 @@ final class Variations_Controller extends Controller {
 		try {
 			$product_id = (int) $request['id'];
 			$variation  = $this->products->create_variation( $product_id, $body );
-		} catch ( Catalog_Error $error ) {
+		} catch ( Business_Error $error ) {
 			return self::error( $error );
 		}
 
@@ -149,7 +149,7 @@ final class Variations_Controller extends Controller {
 	public function get_item( WP_REST_Request $request ) {
 		try {
 			return self::resource( $this->products->get_variation( (int) $request['id'], (int) $request['variation_id'] ) );
-		} catch ( Catalog_Error $error ) {
+		} catch ( Business_Error $error ) {
 			return self::error( $error );
 		}
 	}
@@ -175,7 +175,7 @@ final class Variations_Controller extends Controller {
 			}
 
 			return self::resource( $this->products->update_variation( $product_id, $variation_id, $body ) );
-		} catch ( Catalog_Error $error ) {
+		} catch ( Business_Error $error ) {
 			return self::error( $error );
 		}
 	}
@@ -196,7 +196,7 @@ final class Variations_Controller extends Controller {
 			}
 
 			$this->products->delete_variation( $product_id, $variation_id );
-		} catch ( Catalog_Error $error ) {
+		} catch ( Business_Error $error ) {
 			return self::error( $error );
 		}
 

@@ -7,9 +7,11 @@
 
 namespace MadaCommerce\Catalog;
 
+use MadaCommerce\Core\Business_Error;
+
 defined( 'ABSPATH' ) || exit;
 
-// phpcs:disable WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Catalog_Error messages are returned as JSON by the REST API, never printed as HTML.
+// phpcs:disable WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Business_Error messages are returned as JSON by the REST API, never printed as HTML.
 
 /**
  * Creates, reads, updates and deletes product categories.
@@ -60,12 +62,12 @@ final class Category_Service {
 	 *
 	 * @param int $id Category ID.
 	 * @return array<string, mixed>
-	 * @throws Catalog_Error When the category does not exist.
+	 * @throws Business_Error When the category does not exist.
 	 */
 	public function get_category( int $id ): array {
 		$category = $this->store->get_category( $id );
 		if ( null === $category ) {
-			throw Catalog_Error::not_found( 'category' );
+			throw Business_Error::not_found( 'category' );
 		}
 
 		return $category;
@@ -76,7 +78,7 @@ final class Category_Service {
 	 *
 	 * @param array<string, mixed> $input Request fields.
 	 * @return array<string, mixed> Created category.
-	 * @throws Catalog_Error When the data is invalid.
+	 * @throws Business_Error When the data is invalid.
 	 */
 	public function create_category( array $input ): array {
 		$errors = array();
@@ -88,7 +90,7 @@ final class Category_Service {
 		$data = $this->validate( $input, null, $errors );
 
 		if ( array() !== $errors ) {
-			throw Catalog_Error::validation( $errors );
+			throw Business_Error::validation( $errors );
 		}
 
 		return $this->get_category( $this->store->create_category( $data + array( 'parent' => null ) ) );
@@ -100,7 +102,7 @@ final class Category_Service {
 	 * @param int                  $id    Category ID.
 	 * @param array<string, mixed> $input Request fields.
 	 * @return array<string, mixed> Updated category.
-	 * @throws Catalog_Error When the category does not exist or the data is invalid.
+	 * @throws Business_Error When the category does not exist or the data is invalid.
 	 */
 	public function update_category( int $id, array $input ): array {
 		$current = $this->get_category( $id );
@@ -108,7 +110,7 @@ final class Category_Service {
 		$changes = $this->validate( $input, $current, $errors );
 
 		if ( array() !== $errors ) {
-			throw Catalog_Error::validation( $errors );
+			throw Business_Error::validation( $errors );
 		}
 
 		if ( array() !== $changes ) {
@@ -123,20 +125,20 @@ final class Category_Service {
 	 *
 	 * @param int $id Category ID.
 	 * @return void
-	 * @throws Catalog_Error When the category does not exist, still holds products or sub-categories, or is the default category.
+	 * @throws Business_Error When the category does not exist, still holds products or sub-categories, or is the default category.
 	 */
 	public function delete_category( int $id ): void {
 		$category = $this->get_category( $id );
 
 		if ( $this->store->is_default( $id ) ) {
-			throw Catalog_Error::conflict(
+			throw Business_Error::conflict(
 				'default_category_protected',
 				__( 'This is the default category of the shop: products without category are placed in it. It cannot be deleted.', 'mada-commerce' )
 			);
 		}
 
 		if ( $category['product_count'] > 0 || $this->store->has_children( $id ) ) {
-			throw Catalog_Error::conflict(
+			throw Business_Error::conflict(
 				'category_not_empty',
 				__( 'Move its products and sub-categories to another category before deleting it.', 'mada-commerce' )
 			);

@@ -8,13 +8,13 @@
 namespace MadaCommerce\WooCommerce;
 
 use MadaCommerce\Catalog\Attribute_Store;
-use MadaCommerce\Catalog\Catalog_Error;
+use MadaCommerce\Core\Business_Error;
 use WP_Error;
 use WP_Term;
 
 defined( 'ABSPATH' ) || exit;
 
-// phpcs:disable WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Catalog_Error messages are returned as JSON by the REST API, never printed as HTML.
+// phpcs:disable WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Business_Error messages are returned as JSON by the REST API, never printed as HTML.
 
 /**
  * Stores global attributes with the WooCommerce attribute functions, and their terms in the `pa_*` taxonomies.
@@ -101,7 +101,7 @@ final class WooCommerce_Attribute_Store implements Attribute_Store {
 	 *
 	 * @param array<string, mixed> $data Validated fields.
 	 * @return int
-	 * @throws Catalog_Error When the slug is refused.
+	 * @throws Business_Error When the slug is refused.
 	 */
 	public function create_attribute( array $data ): int {
 		$id = self::checked( wc_create_attribute( $data ) );
@@ -117,7 +117,7 @@ final class WooCommerce_Attribute_Store implements Attribute_Store {
 	 * @param int                  $id      Attribute ID.
 	 * @param array<string, mixed> $changes Validated fields.
 	 * @return void
-	 * @throws Catalog_Error When the slug is refused.
+	 * @throws Business_Error When the slug is refused.
 	 */
 	public function update_attribute( int $id, array $changes ): void {
 		global $wpdb;
@@ -260,7 +260,7 @@ final class WooCommerce_Attribute_Store implements Attribute_Store {
 	 * @param int                  $attribute_id Attribute ID.
 	 * @param array<string, mixed> $data         Validated fields.
 	 * @return int
-	 * @throws Catalog_Error When WordPress refuses the term.
+	 * @throws Business_Error When WordPress refuses the term.
 	 */
 	public function create_term( int $attribute_id, array $data ): int {
 		$result = wp_insert_term(
@@ -281,7 +281,7 @@ final class WooCommerce_Attribute_Store implements Attribute_Store {
 	 * @param int                  $term_id      Term ID.
 	 * @param array<string, mixed> $changes      Validated fields.
 	 * @return void
-	 * @throws Catalog_Error When WordPress refuses the change.
+	 * @throws Business_Error When WordPress refuses the change.
 	 */
 	public function update_term( int $attribute_id, int $term_id, array $changes ): void {
 		self::checked_term(
@@ -418,12 +418,12 @@ final class WooCommerce_Attribute_Store implements Attribute_Store {
 	 *
 	 * @param int|WP_Error $result Result.
 	 * @return int
-	 * @throws Catalog_Error When WooCommerce returned an error.
+	 * @throws Business_Error When WooCommerce returned an error.
 	 */
 	private static function checked( $result ): int {
 		if ( $result instanceof WP_Error ) {
 			$field = in_array( $result->get_error_code(), self::SLUG_ERRORS, true ) ? 'slug' : 'name';
-			throw Catalog_Error::validation( array( $field => array( $result->get_error_message() ) ) );
+			throw Business_Error::validation( array( $field => array( $result->get_error_message() ) ) );
 		}
 
 		return (int) $result;
@@ -434,11 +434,11 @@ final class WooCommerce_Attribute_Store implements Attribute_Store {
 	 *
 	 * @param array<string, mixed>|WP_Error $result Result.
 	 * @return array<string, mixed>
-	 * @throws Catalog_Error When WordPress returned an error.
+	 * @throws Business_Error When WordPress returned an error.
 	 */
 	private static function checked_term( $result ): array {
 		if ( $result instanceof WP_Error ) {
-			throw Catalog_Error::validation( array( 'name' => array( $result->get_error_message() ) ) );
+			throw Business_Error::validation( array( 'name' => array( $result->get_error_message() ) ) );
 		}
 
 		return $result;

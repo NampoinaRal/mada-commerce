@@ -7,7 +7,7 @@
 
 namespace MadaCommerce\WooCommerce;
 
-use MadaCommerce\Catalog\Catalog_Error;
+use MadaCommerce\Core\Business_Error;
 use MadaCommerce\Catalog\Media_Store;
 use MadaCommerce\Catalog\Price_Type;
 use MadaCommerce\Catalog\Product_Compatibility;
@@ -15,7 +15,7 @@ use MadaCommerce\Catalog\Product_Store;
 
 defined( 'ABSPATH' ) || exit;
 
-// phpcs:disable WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Catalog_Error messages are returned as JSON by the REST API, never printed as HTML.
+// phpcs:disable WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Business_Error messages are returned as JSON by the REST API, never printed as HTML.
 
 /**
  * Stores products and variations with the official WooCommerce classes.
@@ -208,7 +208,7 @@ final class WooCommerce_Product_Store implements Product_Store {
 	 * @param string               $type Product type.
 	 * @param array<string, mixed> $data Validated fields.
 	 * @return int
-	 * @throws Catalog_Error When WooCommerce refuses a value.
+	 * @throws Business_Error When WooCommerce refuses a value.
 	 */
 	public function create_product( string $type, array $data ): int {
 		$product = 'variable' === $type ? new \WC_Product_Variable() : new \WC_Product_Simple();
@@ -222,7 +222,7 @@ final class WooCommerce_Product_Store implements Product_Store {
 	 * @param int                  $id      Product ID.
 	 * @param array<string, mixed> $changes Validated fields.
 	 * @return void
-	 * @throws Catalog_Error When WooCommerce refuses a value.
+	 * @throws Business_Error When WooCommerce refuses a value.
 	 */
 	public function update_product( int $id, array $changes ): void {
 		$product = $this->load_product( $id );
@@ -270,7 +270,7 @@ final class WooCommerce_Product_Store implements Product_Store {
 	 * @param int                  $parent_id Variable product ID.
 	 * @param array<string, mixed> $data      Validated fields.
 	 * @return int
-	 * @throws Catalog_Error When WooCommerce refuses a value.
+	 * @throws Business_Error When WooCommerce refuses a value.
 	 */
 	public function create_variation( int $parent_id, array $data ): int {
 		$variation = new \WC_Product_Variation();
@@ -289,7 +289,7 @@ final class WooCommerce_Product_Store implements Product_Store {
 	 * @param int                  $id      Variation ID.
 	 * @param array<string, mixed> $changes Validated fields.
 	 * @return void
-	 * @throws Catalog_Error When WooCommerce refuses a value.
+	 * @throws Business_Error When WooCommerce refuses a value.
 	 */
 	public function update_variation( int $id, array $changes ): void {
 		$variation = wc_get_product( $id );
@@ -537,7 +537,7 @@ final class WooCommerce_Product_Store implements Product_Store {
 	 * @param \WC_Product          $product Product or variation.
 	 * @param array<string, mixed> $changes Validated fields.
 	 * @return int Saved ID.
-	 * @throws Catalog_Error When WooCommerce refuses a value.
+	 * @throws Business_Error When WooCommerce refuses a value.
 	 */
 	private function save( \WC_Product $product, array $changes ): int {
 		try {
@@ -547,7 +547,7 @@ final class WooCommerce_Product_Store implements Product_Store {
 		} catch ( \WC_Data_Exception $exception ) {
 			$field = 'product_invalid_sku' === $exception->getErrorCode() ? 'sku' : 'product';
 
-			throw Catalog_Error::validation( array( $field => array( $exception->getMessage() ) ) );
+			throw Business_Error::validation( array( $field => array( $exception->getMessage() ) ) );
 		}
 	}
 

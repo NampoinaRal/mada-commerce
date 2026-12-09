@@ -1,23 +1,23 @@
 <?php
 /**
- * Business errors of the catalogue.
+ * Business errors.
  *
  * @package MadaCommerce
  */
 
-namespace MadaCommerce\Catalog;
+namespace MadaCommerce\Core;
 
 defined( 'ABSPATH' ) || exit;
 
 /**
- * An operation refused by a catalogue rule.
+ * An operation refused by a business rule: catalogue, members, invitations or settings.
  *
  * Carries a stable error code (see the error catalogue in the detailed design), an HTTP status and extra data. The
  * REST layer turns it into an error response; services never build HTTP responses themselves.
  *
  * @since 0.2.0
  */
-final class Catalog_Error extends \Exception {
+final class Business_Error extends \Exception {
 
 	/**
 	 * Stable error code.
@@ -113,6 +113,17 @@ final class Catalog_Error extends \Exception {
 	 */
 	public static function conflict( string $error_code, string $message ): self {
 		return new self( $error_code, $message, 409 );
+	}
+
+	/**
+	 * Request refused although its data is well formed, for example `self_role_change_forbidden`.
+	 *
+	 * @param string $error_code Stable error code.
+	 * @param string $message    Translated message.
+	 * @return self
+	 */
+	public static function refused( string $error_code, string $message ): self {
+		return new self( $error_code, $message, 422 );
 	}
 
 	/**

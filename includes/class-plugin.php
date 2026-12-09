@@ -13,10 +13,13 @@ use MadaCommerce\Admin\Setup_Screen;
 use MadaCommerce\Admin\Shop_Menu;
 use MadaCommerce\Api\Attributes_Controller;
 use MadaCommerce\Api\Categories_Controller;
+use MadaCommerce\Api\Invitations_Controller;
 use MadaCommerce\Api\Media_Controller;
 use MadaCommerce\Api\Products_Controller;
 use MadaCommerce\Api\Rest_Api;
+use MadaCommerce\Api\Settings_Controller;
 use MadaCommerce\Api\System_Controller;
+use MadaCommerce\Api\Users_Controller;
 use MadaCommerce\Api\Variations_Controller;
 use MadaCommerce\Catalog\Attribute_Service;
 use MadaCommerce\Catalog\Catalog_Engine;
@@ -25,8 +28,14 @@ use MadaCommerce\Catalog\Media_Service;
 use MadaCommerce\Catalog\Product_Service;
 use MadaCommerce\Core\Upgrader;
 use MadaCommerce\Permissions\Permission_Service;
+use MadaCommerce\Settings\Settings_Service;
 use MadaCommerce\System\System_Status;
+use MadaCommerce\Users\Invitation_Mailer;
+use MadaCommerce\Users\Invitation_Page;
+use MadaCommerce\Users\Invitation_Repository;
+use MadaCommerce\Users\Invitation_Service;
 use MadaCommerce\Users\Member_Repository;
+use MadaCommerce\Users\Member_Service;
 use MadaCommerce\Users\Ownership_Service;
 use MadaCommerce\WooCommerce\Customer_Accounts;
 use MadaCommerce\WooCommerce\Price_Display;
@@ -108,6 +117,27 @@ final class Plugin {
 	private Media_Service $media_service;
 
 	/**
+	 * Member service.
+	 *
+	 * @var Member_Service
+	 */
+	private Member_Service $member_service;
+
+	/**
+	 * Invitation storage.
+	 *
+	 * @var Invitation_Repository
+	 */
+	private Invitation_Repository $invitation_repository;
+
+	/**
+	 * Invitation service.
+	 *
+	 * @var Invitation_Service
+	 */
+	private Invitation_Service $invitation_service;
+
+	/**
 	 * Member repository.
 	 *
 	 * @var Member_Repository
@@ -164,6 +194,10 @@ final class Plugin {
 		$this->category_service  = new Category_Service( new WooCommerce_Category_Store(), $media_store );
 		$this->attribute_service = new Attribute_Service( new WooCommerce_Attribute_Store() );
 		$this->media_service     = new Media_Service( $media_store );
+
+		$this->member_service        = new Member_Service( $this->members );
+		$this->invitation_repository = new Invitation_Repository();
+		$this->invitation_service    = new Invitation_Service( $this->invitation_repository, $this->members, new Invitation_Mailer() );
 	}
 
 	/**
@@ -190,12 +224,18 @@ final class Plugin {
 		( new Customer_Accounts() )->register();
 		( new Price_Display( $this->product_mapper ) )->register();
 
+		$this->invitation_repository->register();
+		( new Invitation_Page( $this->invitation_service, $this->members ) )->register();
+
 		( new Rest_Api(
 			new Products_Controller( $this->product_service, $this->members, $this->system_status ),
 			new Variations_Controller( $this->product_service, $this->members, $this->system_status ),
 			new Categories_Controller( $this->category_service, $this->members, $this->system_status ),
 			new Attributes_Controller( $this->attribute_service, $this->members, $this->system_status ),
 			new Media_Controller( $this->media_service, $this->members, $this->system_status ),
+			new Users_Controller( $this->member_service, $this->members, $this->system_status ),
+			new Invitations_Controller( $this->invitation_service, $this->member_service, $this->members, $this->system_status ),
+			new Settings_Controller( new Settings_Service(), $this->members, $this->system_status ),
 			new System_Controller( $this->members, $this->system_status )
 		) )->register();
 
@@ -249,6 +289,24 @@ final class Plugin {
 	 */
 	public function product_service(): Product_Service {
 		return $this->product_service;
+	}
+
+	/**
+	 * Returns the member service.
+	 *
+	 * @return Member_Service
+	 */
+	public function member_service(): Member_Service {
+		return $this->member_service;
+	}
+
+	/**
+	 * Returns the invitation service.
+	 *
+	 * @return Invitation_Service
+	 */
+	public function invitations(): Invitation_Service {
+		return $this->invitation_service;
 	}
 
 	/**
