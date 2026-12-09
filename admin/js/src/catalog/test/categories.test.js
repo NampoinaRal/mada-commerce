@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest';
 /**
  * Internal dependencies
  */
-import { categoryTree } from '../categories';
+import { categoryTree, descendantIds } from '../categories';
 
 describe( 'categoryTree', () => {
 	it( 'orders categories by parent, then by name, with their depth', () => {
@@ -29,5 +29,21 @@ describe( 'categoryTree', () => {
 			'1:Chapeaux',
 			'1:Lamba',
 		] );
+	} );
+} );
+
+describe( 'descendantIds', () => {
+	it( 'finds a category and every level below it', () => {
+		const categories = [
+			{ id: 1, parent: null },
+			{ id: 2, parent: 1 },
+			{ id: 3, parent: 2 },
+			{ id: 4, parent: null },
+		];
+
+		expect( [ ...descendantIds( categories, 1 ) ].sort() ).toEqual( [
+			1, 2, 3,
+		] );
+		expect( [ ...descendantIds( categories, 4 ) ] ).toEqual( [ 4 ] );
 	} );
 } );

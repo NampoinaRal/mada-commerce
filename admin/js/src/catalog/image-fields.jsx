@@ -44,15 +44,16 @@ export function Thumbnail( { media, id } ) {
 }
 
 /**
- * Main image of a product.
+ * Main image of a product, a variation or a category.
  *
  * @param {Object}                    props
  * @param {number|null}               props.value      Media ID.
  * @param {(id: number|null) => void} props.onChange   Receives the new value.
  * @param {boolean}                   [props.disabled] Whether the field is read-only.
+ * @param {string}                    [props.title]    Title of the picker.
  * @return {Element} Element.
  */
-export function ImageField( { value, onChange, disabled = false } ) {
+export function ImageField( { value, onChange, disabled = false, title } ) {
 	const [ isPicking, setIsPicking ] = useState( false );
 	const media = useMedia( value ? [ value ] : [] );
 
@@ -90,7 +91,7 @@ export function ImageField( { value, onChange, disabled = false } ) {
 			) }
 			{ isPicking && (
 				<MediaPicker
-					title={ __( 'Product image', 'mada-commerce' ) }
+					title={ title ?? __( 'Product image', 'mada-commerce' ) }
 					onSelect={ ( ids ) => {
 						onChange( ids[ 0 ] );
 						setIsPicking( false );

@@ -29,7 +29,11 @@ describe( 'productPayload', () => {
 			'simple'
 		);
 
-		expect( body ).toEqual( { ...initial, type: 'simple' } );
+		expect( body ).toEqual( {
+			...initial,
+			attributes: [],
+			type: 'simple',
+		} );
 	} );
 
 	it( 'sends only the changed fields of an existing product', () => {

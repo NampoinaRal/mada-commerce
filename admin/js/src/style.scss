@@ -269,3 +269,103 @@
 		}
 	}
 }
+
+.madacommerce-tabs {
+	margin-bottom: 16px;
+}
+
+.madacommerce-modal-form {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	min-width: min(480px, 80vw);
+}
+
+.madacommerce-form-buttons {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+}
+
+.madacommerce-label {
+	margin: 0 0 8px;
+	font-size: 11px;
+	font-weight: 500;
+	text-transform: uppercase;
+}
+
+.madacommerce-inline-form {
+	display: flex;
+	align-items: flex-end;
+	gap: 8px;
+	margin-bottom: 16px;
+
+	.components-base-control {
+		flex: 1 1 auto;
+	}
+}
+
+.madacommerce-delete-button {
+	margin-top: 16px;
+}
+
+.madacommerce-categories,
+.madacommerce-variations {
+
+	.column-image {
+		width: 56px;
+	}
+
+	.column-count {
+		width: 90px;
+		text-align: center;
+	}
+}
+
+.madacommerce-attribute-row {
+	margin: 0 0 16px;
+	padding: 12px 16px;
+	border: 1px solid #dcdcde;
+	border-radius: 2px;
+
+	legend {
+		padding: 0 4px;
+		font-weight: 600;
+	}
+
+	&__options {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 8px 24px;
+		margin-top: 12px;
+	}
+}
+
+.madacommerce-term-choices {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 24px;
+
+	.madacommerce-editor & .components-base-control {
+		margin: 0;
+	}
+}
+
+.madacommerce-term-links {
+	margin: 8px 0 0;
+
+	.components-button.is-link {
+		font-size: inherit;
+	}
+}
+
+.madacommerce-reasons {
+	margin: 4px 0 0 1.5em;
+	list-style: disc;
+	color: #8a6d14;
+}
+
+.madacommerce-editor .components-card__header {
+	gap: 8px;
+}
