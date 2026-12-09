@@ -8,7 +8,9 @@ import { __ } from '@wordpress/i18n';
  * Internal dependencies
  */
 import Catalog from './screens/catalog';
+import MembersScreen from './screens/members/members-screen';
 import Overview from './screens/overview';
+import Settings from './screens/settings';
 
 /**
  * Screens by name, as declared by `Admin_App::pages()`.
@@ -16,6 +18,8 @@ import Overview from './screens/overview';
 export const SCREENS = {
 	overview: Overview,
 	catalog: Catalog,
+	settings: Settings,
+	members: MembersScreen,
 };
 
 /**

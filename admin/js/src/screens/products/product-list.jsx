@@ -24,6 +24,7 @@ import ConfirmDialog from '../../components/confirm-dialog';
 import Link from '../../components/link';
 import LoadingState from '../../components/loading-state';
 import Pagination from '../../components/pagination';
+import { useDebounced } from '../../components/use-debounced';
 import Screen from '../../components/screen';
 import { takeFlash } from '../../flash';
 import { formatDate } from '../../format';
@@ -36,24 +37,6 @@ export const PER_PAGE = 20;
  * Filters read from the URL.
  */
 const FILTERS = [ 'search', 'status', 'type', 'category', 'price_type' ];
-
-/**
- * Waits for typing to pause before searching.
- *
- * @param {string} value Value.
- * @param {number} delay Milliseconds.
- * @return {string} Value after the pause.
- */
-function useDebounced( value, delay ) {
-	const [ debounced, setDebounced ] = useState( value );
-
-	useEffect( () => {
-		const timer = setTimeout( () => setDebounced( value ), delay );
-		return () => clearTimeout( timer );
-	}, [ value, delay ] );
-
-	return debounced;
-}
 
 /**
  * List of products, with search, filters and pages.

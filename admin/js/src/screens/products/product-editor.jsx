@@ -29,9 +29,10 @@ import FieldError from '../../components/field-error';
 import Link from '../../components/link';
 import LoadingState from '../../components/loading-state';
 import Screen from '../../components/screen';
+import { useUnsavedChangesGuard } from '../../components/use-unsaved-changes-guard';
 import { setFlash, takeFlash } from '../../flash';
 import { formatPrice, normalizePrice } from '../../format';
-import { navigate, setNavigationGuard } from '../../router';
+import { navigate } from '../../router';
 import AttributesEditor, {
 	attributesPayload,
 	toAttributeRows,
@@ -149,37 +150,6 @@ export function productPayload( form, initial, type ) {
 }
 
 /**
- * Asks before leaving the page or the view while changes are not saved.
- *
- * @param {boolean} isDirty Whether there are unsaved changes.
- */
-function useUnsavedChangesGuard( isDirty ) {
-	useEffect( () => {
-		if ( ! isDirty ) {
-			setNavigationGuard( null );
-			return;
-		}
-
-		setNavigationGuard(
-			__(
-				'The changes to this product are not saved. Leave anyway?',
-				'mada-commerce'
-			)
-		);
-		const warn = ( event ) => {
-			event.preventDefault();
-			event.returnValue = '';
-		};
-		window.addEventListener( 'beforeunload', warn );
-
-		return () => {
-			setNavigationGuard( null );
-			window.removeEventListener( 'beforeunload', warn );
-		};
-	}, [ isDirty ] );
-}
-
-/**
  * Creates or edits a product.
  *
  * @param {Object}      props
@@ -229,7 +199,13 @@ export default function ProductEditor( { id } ) {
 	const isDirty = isNew
 		? JSON.stringify( form ) !== JSON.stringify( toForm( NEW_PRODUCT ) )
 		: Object.keys( payload ).length > 0;
-	useUnsavedChangesGuard( isDirty && ! isSaving );
+	useUnsavedChangesGuard(
+		isDirty && ! isSaving,
+		__(
+			'The changes to this product are not saved. Leave anyway?',
+			'mada-commerce'
+		)
+	);
 
 	if ( ! isNew && ! product ) {
 		return (
