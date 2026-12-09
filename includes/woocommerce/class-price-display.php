@@ -86,7 +86,7 @@ final class Price_Display {
 	}
 
 	/**
-	 * Adds the price mode to the variation data the product page script receives.
+	 * Adds the price mode and the displayed amount to the variation data the product page script receives.
 	 *
 	 * @param array<string, mixed>|mixed $data      Variation data.
 	 * @param \WC_Product|null           $product   Parent product.
@@ -99,8 +99,11 @@ final class Price_Display {
 		}
 
 		// The displayed mode: a fixed price that cannot be shown is presented as on request.
-		$on_request         = null === $this->mapper->displayable_amount( $variation );
+		$amount             = $this->mapper->displayable_amount( $variation );
+		$on_request         = null === $amount;
 		$data['price_type'] = $on_request ? Price_Type::ON_REQUEST : Price_Type::FIXED;
+		// The amount the buyer's selection keeps, as the API writes it: digits only.
+		$data['unit_price'] = $on_request ? null : (string) $amount;
 
 		if ( $on_request ) {
 			// No empty price wrapper: nothing at all is shown for a variation on request.

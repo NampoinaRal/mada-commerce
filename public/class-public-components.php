@@ -29,7 +29,7 @@ final class Public_Components {
 	public const SCRIPT_HANDLE   = 'madacommerce-selection';
 	public const COUNT_SHORTCODE = 'madacommerce_selection_count';
 	public const BUILD_DIR       = 'public/js/build/';
-	public const BLOCKS          = array( 'selection-count', 'contact-cart' );
+	public const BLOCKS          = array( 'selection-count', 'contact-cart', 'add-to-selection' );
 
 	/**
 	 * Registers the hooks.
@@ -153,7 +153,7 @@ final class Public_Components {
 	 *
 	 * @return void
 	 */
-	private static function enqueue(): void {
+	public static function enqueue(): void {
 		wp_enqueue_script( self::SCRIPT_HANDLE );
 		wp_enqueue_style( self::SCRIPT_HANDLE );
 	}

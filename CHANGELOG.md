@@ -8,6 +8,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- "Add to my selection" button where WooCommerce had its purchase button, in classic and block themes: on the page of a simple product with a quantity, in the variation form of a variable product for the chosen variation, and on simple products in product lists. A message announced to screen readers confirms each addition, with a link to the contact cart. Variable products in lists link to their page with "Choose options".
+- "Add to my selection" block (`madacommerce/add-to-selection`) and shortcode (`[madacommerce_add_to_selection id="…"]`) to place the button in other templates.
+- The variation data given to the product page includes the amount added to the selection (`unit_price`).
 - Contact cart page "My selection", created when MadaCommerce installs its data (also on sites already using it), marked in the list of pages; the diagnostic reports it when it is missing and the setup screen creates it again.
 - Public components as blocks and shortcodes: "My selection" (`madacommerce/selection-count`, `[madacommerce_selection_count]`), a link to the contact cart with the number of articles, and "Contact cart" (`madacommerce/contact-cart`, `[madacommerce_contact_cart]`), which lists the selection for now. They use the theme's fonts and colours and accept block styles.
 - Selection kept in the browser (`localStorage`, key `madacommerce_cart`, version 1): one line per product or variation, quantities added up, lines checked when read, tabs kept in step, an unreadable selection reported then emptied, and a fallback within the page when the browser refuses to store. The public script is 5.5 KB and uses no framework.

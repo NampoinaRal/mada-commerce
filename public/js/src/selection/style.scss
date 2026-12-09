@@ -35,3 +35,55 @@
 	flex: 1 1 12em;
 	font-weight: 600;
 }
+
+.madacommerce-add-to-selection {
+	margin: 0 0 1em;
+
+	&.is-loop {
+		margin: 0;
+	}
+}
+
+.madacommerce-add-to-selection__controls {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75em;
+	align-items: flex-end;
+
+	.is-loop & {
+		justify-content: inherit;
+	}
+}
+
+.madacommerce-add-to-selection__quantity {
+	display: inline-flex;
+	flex-direction: column;
+	gap: 0.25em;
+
+	input {
+		width: 5em;
+	}
+}
+
+.madacommerce-add-to-selection__feedback {
+	display: block;
+	margin-top: 0.5em;
+	font-size: 0.9em;
+
+	&:empty {
+		margin: 0;
+	}
+
+	&.is-error {
+		font-weight: 600;
+	}
+}
+
+.madacommerce-visually-hidden {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
