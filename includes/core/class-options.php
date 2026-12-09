@@ -32,6 +32,13 @@ final class Options {
 	public const DELETE_DATA_ON_UNINSTALL = 'madacommerce_delete_data_on_uninstall';
 
 	/**
+	 * ID of the contact cart page.
+	 *
+	 * @since 0.2.0
+	 */
+	public const CONTACT_CART_PAGE_ID = 'madacommerce_contact_cart_page_id';
+
+	/**
 	 * Returns the default shop settings.
 	 *
 	 * @return array{shop_name: string, contact_channels: array{whatsapp: array{enabled: bool, phone: string}, messenger: array{enabled: bool, url: string}}}

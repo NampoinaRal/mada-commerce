@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-09T08:22:57+00:00\n"
+"POT-Creation-Date: 2026-12-09T11:08:26+00:00\n"
 "Project-Id-Version: MadaCommerce 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/mada-commerce\n"
 "X-Domain: mada-commerce\n"
@@ -16,6 +16,7 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: mada-commerce.php:3
+#: admin/class-product-compatibility-column.php:64
 #: admin/class-setup-screen.php:100
 #: admin/class-shop-menu.php:58
 #: admin/class-shop-menu.php:59
@@ -39,6 +40,54 @@ msgstr ""
 
 #: admin/class-admin-notices.php:69
 msgid "Open the MadaCommerce setup"
+msgstr ""
+
+#. translators: %d: number of variations.
+#: admin/class-product-compatibility-column.php:102
+#, php-format
+msgid "%d variation breaks the catalogue rules"
+msgid_plural "%d variations break the catalogue rules"
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/class-product-compatibility-column.php:106
+msgid "Compatible"
+msgstr ""
+
+#: admin/class-product-compatibility-column.php:109
+msgid "Compatible, with warnings"
+msgstr ""
+
+#: admin/class-product-compatibility-column.php:109
+msgid "Incompatible"
+msgstr ""
+
+#: admin/class-product-compatibility-column.php:127
+msgid "Only simple and variable products are supported"
+msgstr ""
+
+#: admin/class-product-compatibility-column.php:129
+msgid "The fixed price must be a whole number of ariary greater than zero"
+msgstr ""
+
+#: admin/class-product-compatibility-column.php:131
+msgid "A product on request must not have a price"
+msgstr ""
+
+#: admin/class-product-compatibility-column.php:133
+msgid "Sale prices are not supported"
+msgstr ""
+
+#: admin/class-product-compatibility-column.php:135
+msgid "A variable product must not have its own price"
+msgstr ""
+
+#: admin/class-product-compatibility-column.php:137
+msgid "The variation attributes do not match the product"
+msgstr ""
+
+#: admin/class-product-compatibility-column.php:139
+msgid "A published variable product needs at least one valid variation"
 msgstr ""
 
 #: admin/class-setup-screen.php:99
@@ -231,6 +280,20 @@ msgstr ""
 
 #: includes/system/class-system-status.php:127
 msgid "The first shop Owner is designated"
+msgstr ""
+
+#: includes/woocommerce/class-customer-accounts.php:57
+msgid "Customer accounts are not available on this shop."
+msgstr ""
+
+#. translators: 1: lowest price, 2: highest price.
+#: includes/woocommerce/class-price-display.php:153
+#, php-format
+msgid "%1$s – %2$s"
+msgstr ""
+
+#: includes/woocommerce/class-purchase-blocker.php:144
+msgid "Online ordering is not available on this shop. Add products to your selection and send it to the seller."
 msgstr ""
 
 #. translators: 1: required PHP version, 2: current PHP version.

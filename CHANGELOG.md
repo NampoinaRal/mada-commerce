@@ -19,3 +19,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Activation, deactivation (scheduled tasks cleared, data kept) and opt-in uninstall cleanup (catalogue never deleted).
 - Data schema versioning with additive migrations.
 - PHPCS (WPCS + PHPCompatibilityWP), PHPUnit unit and integration suites, wp-env environment, GitHub Actions CI.
+- WooCommerce purchase funnel closed on the server for every product: not purchasable, add to cart and checkout rejected (classic and Store API), no payment gateway, Cart and Checkout pages redirected to the contact cart page (or the shop page until it exists).
+- Price modes `fixed` and `on_request` per simple product and per variation (`_madacommerce_price_type`), deduced without writing for products created in WooCommerce.
+- MGA price rules (whole number of ariary, strictly positive) and public display such as "35 000 Ar"; products and variations on request show no price at all, and variable products show the range of their fixed prices only.
+- Variations without a price stay selectable on the product page; their price mode is exposed to the variation script as `price_type`.
+- Stock management neutralized for the whole catalogue without changing stored settings or product stock data.
+- WooCommerce setup wizard no longer forced on the administrator (activation redirect and WooCommerce › Home redirect), without changing its stored profile; it stays reachable from its own URL.
+- Customer registration through WooCommerce rejected; shop members keep access to WordPress Admin and the admin bar.
+- Product compatibility check (`unsupported_type`, `invalid_price`, `price_on_request_has_price`, `sale_price_not_supported`, `parent_price_not_supported`, `invalid_variation_attributes`, `no_valid_variation`) and a "MadaCommerce" column in the WooCommerce product list reporting incompatible products without correcting them.
