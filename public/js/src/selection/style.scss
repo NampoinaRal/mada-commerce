@@ -1,0 +1,37 @@
+// Presentation belongs to the theme: these rules only lay out the
+// MadaCommerce components, with the theme's colours and fonts.
+
+.madacommerce-selection-count {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4em;
+}
+
+.madacommerce-selection-count__number {
+	min-width: 1.6em;
+	padding: 0 0.4em;
+	border: 1px solid currentcolor;
+	border-radius: 1em;
+	font-size: 0.85em;
+	line-height: 1.5;
+	text-align: center;
+}
+
+.madacommerce-contact-cart__items {
+	margin: 0 0 1.5em;
+	padding: 0;
+	list-style: none;
+}
+
+.madacommerce-contact-cart__item {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25em 1em;
+	padding: 0.75em 0;
+	border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.madacommerce-contact-cart__name {
+	flex: 1 1 12em;
+	font-weight: 600;
+}

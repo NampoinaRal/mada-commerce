@@ -26,7 +26,7 @@ final class Mga_Price {
 	/**
 	 * Non-breaking space, used as thousands separator and before the currency symbol.
 	 */
-	private const SPACE = "\u{00A0}";
+	public const SPACE = "\u{00A0}";
 
 	/**
 	 * Currency symbol.

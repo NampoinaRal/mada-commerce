@@ -50,6 +50,30 @@ final class Product_Mapper {
 	}
 
 	/**
+	 * Amounts shown for the visible variations of a variable product. Variations on request are left out.
+	 *
+	 * @param \WC_Product_Variable $product Variable product.
+	 * @return int[]
+	 */
+	public function displayable_variation_amounts( \WC_Product_Variable $product ): array {
+		$children = $product->get_visible_children();
+		if ( array() !== $children ) {
+			_prime_post_caches( $children );
+		}
+
+		$amounts = array();
+		foreach ( $children as $child_id ) {
+			$variation = wc_get_product( $child_id );
+			$amount    = $variation instanceof \WC_Product_Variation ? $this->displayable_amount( $variation ) : null;
+			if ( null !== $amount ) {
+				$amounts[] = $amount;
+			}
+		}
+
+		return $amounts;
+	}
+
+	/**
 	 * Snapshot used by the compatibility rules.
 	 *
 	 * @see \MadaCommerce\Catalog\Product_Compatibility::check()

@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-09T17:26:59+00:00\n"
+"POT-Creation-Date: 2026-12-09T18:43:10+00:00\n"
 "Project-Id-Version: MadaCommerce 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/mada-commerce\n"
 "X-Domain: mada-commerce\n"
@@ -20,7 +20,7 @@ msgstr ""
 #: admin/class-admin-app.php:107
 #: admin/class-admin-app.php:172
 #: admin/class-product-compatibility-column.php:64
-#: admin/class-setup-screen.php:100
+#: admin/class-setup-screen.php:103
 #: admin/js/build/index.js:43
 msgid "MadaCommerce"
 msgstr ""
@@ -119,107 +119,148 @@ msgstr ""
 msgid "A published variable product needs at least one valid variation"
 msgstr ""
 
-#: admin/class-setup-screen.php:99
-#: admin/class-setup-screen.php:161
+#: admin/class-setup-screen.php:102
+#: admin/class-setup-screen.php:179
 msgid "MadaCommerce setup"
 msgstr ""
 
-#: admin/class-setup-screen.php:114
+#: admin/class-setup-screen.php:117
 msgid "You are not allowed to designate shop Owners."
 msgstr ""
 
-#: admin/class-setup-screen.php:140
+#: admin/class-setup-screen.php:143
 msgid "You are not allowed to change this option."
 msgstr ""
 
-#: admin/class-setup-screen.php:181
+#: admin/class-setup-screen.php:160
+msgid "You are not allowed to create pages here."
+msgstr ""
+
+#: admin/class-setup-screen.php:200
 msgid "The Owner has been designated."
 msgstr ""
 
-#: admin/class-setup-screen.php:182
+#: admin/class-setup-screen.php:201
 msgid "The option has been saved."
 msgstr ""
 
-#: admin/class-setup-screen.php:183
+#: admin/class-setup-screen.php:202
+msgid "The contact cart page is published."
+msgstr ""
+
+#: admin/class-setup-screen.php:203
+msgid "The contact cart page could not be created. Try again, or create a page with the \"My selection\" block."
+msgstr ""
+
+#: admin/class-setup-screen.php:204
 msgid "Select a user and confirm the operation."
 msgstr ""
 
-#: admin/class-setup-screen.php:184
+#: admin/class-setup-screen.php:205
 #: includes/users/class-ownership-service.php:57
 msgid "The first Owner has already been designated."
 msgstr ""
 
-#: admin/class-setup-screen.php:185
+#: admin/class-setup-screen.php:206
 #: includes/users/class-ownership-service.php:74
 msgid "This user is already an active Owner."
 msgstr ""
 
-#: admin/class-setup-screen.php:186
+#: admin/class-setup-screen.php:207
 #: includes/users/class-ownership-service.php:91
 msgid "The selected user does not exist."
 msgstr ""
 
-#: admin/class-setup-screen.php:206
+#: admin/class-setup-screen.php:227
 msgid "Configuration"
 msgstr ""
 
-#: admin/class-setup-screen.php:207
+#: admin/class-setup-screen.php:228
 msgid "MadaCommerce never changes these settings automatically. Fix any failed check in WooCommerce or below."
 msgstr ""
 
-#: admin/class-setup-screen.php:220
-msgid "Shop Owners"
-msgstr ""
-
-#: admin/class-setup-screen.php:223
-msgid "Designate the first Owner of the shop. The Owner manages the catalogue, the shop settings and the members. You do not become Owner unless you select yourself."
-msgstr ""
-
-#: admin/class-setup-screen.php:226
-msgid "Ownership recovery: if the Owners lost access or are unavailable, designate an existing user as an additional Owner. This gives no extra WordPress privilege."
-msgstr ""
-
-#: admin/class-setup-screen.php:233
-msgid "User"
-msgstr ""
-
-#: admin/class-setup-screen.php:238
-msgid "— Select a user —"
+#: admin/class-setup-screen.php:239
+msgid "Contact cart page"
 msgstr ""
 
 #: admin/class-setup-screen.php:245
+msgid "Buyers review and send their selection on this page."
+msgstr ""
+
+#: admin/class-setup-screen.php:247
+#: admin/js/build/index.js:25
+msgid "View"
+msgstr ""
+
+#: admin/class-setup-screen.php:249
+#: admin/js/build/index.js:3
+#: admin/js/build/index.js:11
+#: admin/js/build/index.js:19
+#: admin/js/build/index.js:25
+msgid "Edit"
+msgstr ""
+
+#: admin/class-setup-screen.php:254
+msgid "The contact cart page is missing: buyers cannot review or send their selection, and the WooCommerce cart pages lead to the shop instead. Create it again: the new page holds the \"My selection\" block, which you can move or style like any block."
+msgstr ""
+
+#: admin/class-setup-screen.php:258
+msgid "Create the contact cart page"
+msgstr ""
+
+#: admin/class-setup-screen.php:270
+msgid "Shop Owners"
+msgstr ""
+
+#: admin/class-setup-screen.php:273
+msgid "Designate the first Owner of the shop. The Owner manages the catalogue, the shop settings and the members. You do not become Owner unless you select yourself."
+msgstr ""
+
+#: admin/class-setup-screen.php:276
+msgid "Ownership recovery: if the Owners lost access or are unavailable, designate an existing user as an additional Owner. This gives no extra WordPress privilege."
+msgstr ""
+
+#: admin/class-setup-screen.php:283
+msgid "User"
+msgstr ""
+
+#: admin/class-setup-screen.php:288
+msgid "— Select a user —"
+msgstr ""
+
+#: admin/class-setup-screen.php:295
 msgid "I confirm that this user becomes an Owner of the shop."
 msgstr ""
 
-#: admin/class-setup-screen.php:247
+#: admin/class-setup-screen.php:297
 msgid "Designate the first Owner"
 msgstr ""
 
-#: admin/class-setup-screen.php:247
+#: admin/class-setup-screen.php:297
 msgid "Designate as Owner"
 msgstr ""
 
-#: admin/class-setup-screen.php:260
+#: admin/class-setup-screen.php:310
 msgid "There is no active Owner."
 msgstr ""
 
-#: admin/class-setup-screen.php:264
+#: admin/class-setup-screen.php:314
 msgid "Active Owners:"
 msgstr ""
 
-#: admin/class-setup-screen.php:280
+#: admin/class-setup-screen.php:330
 msgid "Uninstallation"
 msgstr ""
 
-#: admin/class-setup-screen.php:286
+#: admin/class-setup-screen.php:336
 msgid "Delete all MadaCommerce data (settings, members, sessions, invitations) when the plugin is deleted."
 msgstr ""
 
-#: admin/class-setup-screen.php:287
+#: admin/class-setup-screen.php:337
 msgid "Products, variations, categories, attributes and media are never deleted: they belong to WooCommerce and to the site."
 msgstr ""
 
-#: admin/class-setup-screen.php:289
+#: admin/class-setup-screen.php:339
 #: admin/js/build/index.js:1
 #: admin/js/build/index.js:3
 #: admin/js/build/index.js:11
@@ -524,6 +565,21 @@ msgstr ""
 msgid "A variable product has no price of its own: set the price on each variation."
 msgstr ""
 
+#: includes/contact-cart/class-contact-cart-page.php:88
+#: public/class-public-components.php:111
+#: public/js/build/blocks/selection-count/index.js:1
+msgid "My selection"
+msgstr ""
+
+#: includes/contact-cart/class-contact-cart-page.php:89
+msgctxt "contact cart page slug"
+msgid "my-selection"
+msgstr ""
+
+#: includes/contact-cart/class-contact-cart-page.php:115
+msgid "MadaCommerce contact cart page"
+msgstr ""
+
 #: includes/core/class-activator.php:38
 msgid "MadaCommerce cannot be activated"
 msgstr ""
@@ -625,30 +681,34 @@ msgstr ""
 msgid "Fill in this contact before enabling the channel."
 msgstr ""
 
-#: includes/system/class-system-status.php:116
+#: includes/system/class-system-status.php:119
 msgid "WooCommerce is installed and active"
 msgstr ""
 
 #. translators: %s: minimum WooCommerce version.
-#: includes/system/class-system-status.php:119
+#: includes/system/class-system-status.php:122
 #, php-format
 msgid "WooCommerce version is %s or later"
 msgstr ""
 
-#: includes/system/class-system-status.php:121
+#: includes/system/class-system-status.php:124
 msgid "WooCommerce currency is Malagasy ariary (MGA)"
 msgstr ""
 
-#: includes/system/class-system-status.php:123
+#: includes/system/class-system-status.php:126
 msgid "WooCommerce prices use 0 decimals"
 msgstr ""
 
-#: includes/system/class-system-status.php:125
+#: includes/system/class-system-status.php:128
 msgid "MadaCommerce settings are initialised"
 msgstr ""
 
-#: includes/system/class-system-status.php:127
+#: includes/system/class-system-status.php:130
 msgid "The first shop Owner is designated"
+msgstr ""
+
+#: includes/system/class-system-status.php:132
+msgid "The contact cart page is published"
 msgstr ""
 
 #. translators: %s: shop name.
@@ -895,9 +955,13 @@ msgid "Customer accounts are not available on this shop."
 msgstr ""
 
 #. translators: 1: lowest price, 2: highest price.
-#: includes/woocommerce/class-price-display.php:153
+#: includes/woocommerce/class-price-display.php:136
 #, php-format
 msgid "%1$s – %2$s"
+msgstr ""
+
+#: includes/woocommerce/class-public-price-data.php:180
+msgid "Displayed price mode: fixed or on_request. Null for a variable product, whose variations each have their own mode. A product on request has no price, even though the prices fields show 0."
 msgstr ""
 
 #: includes/woocommerce/class-purchase-blocker.php:144
@@ -912,6 +976,10 @@ msgstr ""
 
 #: mada-commerce.php:59
 msgid "MadaCommerce is incomplete: the vendor/autoload.php file is missing. Install a release archive, or run \"composer install\" in the plugin folder."
+msgstr ""
+
+#: public/class-public-components.php:132
+msgid "Your selection is kept in your browser. Enable JavaScript to see it and send it to the shop."
 msgstr ""
 
 #: admin/js/build/index.js:1
@@ -1050,13 +1118,6 @@ msgstr ""
 
 #: admin/js/build/index.js:3
 msgid "No values yet."
-msgstr ""
-
-#: admin/js/build/index.js:3
-#: admin/js/build/index.js:11
-#: admin/js/build/index.js:19
-#: admin/js/build/index.js:25
-msgid "Edit"
 msgstr ""
 
 #: admin/js/build/index.js:3
@@ -1747,10 +1808,6 @@ msgstr ""
 msgid "To fix in WooCommerce"
 msgstr ""
 
-#: admin/js/build/index.js:25
-msgid "View"
-msgstr ""
-
 #: admin/js/build/index.js:27
 msgid "Active"
 msgstr ""
@@ -2078,4 +2135,85 @@ msgstr ""
 
 #: admin/js/build/index.js:44
 msgid "This screen is not available. Reload the page."
+msgstr ""
+
+#: public/js/build/blocks/contact-cart/index.js:1
+msgid "Contact cart"
+msgstr ""
+
+#: public/js/build/blocks/contact-cart/index.js:1
+msgid "Buyers see their selection here, and send it to the shop."
+msgstr ""
+
+#: public/js/build/selection.js:1
+msgid "Your previous selection could not be read, so it was emptied. Add the products again."
+msgstr ""
+
+#: public/js/build/selection.js:1
+msgid "Your selection is empty."
+msgstr ""
+
+#: public/js/build/selection.js:1
+msgid "Browse the products"
+msgstr ""
+
+#. translators: %d: quantity.
+#: public/js/build/selection.js:2
+#, js-format
+msgid "Quantity: %d"
+msgstr ""
+
+#. translators: %d: number of articles.
+#: public/js/build/selection.js:3
+#, js-format
+msgid "My selection, %d article"
+msgid_plural "My selection, %d articles"
+msgstr[0] ""
+msgstr[1] ""
+
+#: public/js/build/blocks/contact-cart/block.json
+msgctxt "block title"
+msgid "Contact cart"
+msgstr ""
+
+#: public/js/build/blocks/contact-cart/block.json
+msgctxt "block description"
+msgid "The buyer's selection, to review and send to the shop. MadaCommerce puts it on the contact cart page."
+msgstr ""
+
+#: public/js/build/blocks/contact-cart/block.json
+#: public/js/build/blocks/selection-count/block.json
+msgctxt "block keyword"
+msgid "cart"
+msgstr ""
+
+#: public/js/build/blocks/contact-cart/block.json
+#: public/js/build/blocks/selection-count/block.json
+msgctxt "block keyword"
+msgid "selection"
+msgstr ""
+
+#: public/js/build/blocks/contact-cart/block.json
+msgctxt "block keyword"
+msgid "whatsapp"
+msgstr ""
+
+#: public/js/build/blocks/contact-cart/block.json
+msgctxt "block keyword"
+msgid "messenger"
+msgstr ""
+
+#: public/js/build/blocks/selection-count/block.json
+msgctxt "block title"
+msgid "My selection"
+msgstr ""
+
+#: public/js/build/blocks/selection-count/block.json
+msgctxt "block description"
+msgid "Link to the contact cart page, with the number of articles the buyer selected. For the header of the site."
+msgstr ""
+
+#: public/js/build/blocks/selection-count/block.json
+msgctxt "block keyword"
+msgid "basket"
 msgstr ""

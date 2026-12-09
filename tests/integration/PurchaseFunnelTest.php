@@ -100,6 +100,7 @@ final class PurchaseFunnelTest extends WP_UnitTestCase {
 		$cart_id = self::factory()->post->create( array( 'post_type' => 'page' ) );
 		update_option( 'woocommerce_shop_page_id', $shop_id );
 		update_option( 'woocommerce_cart_page_id', $cart_id );
+		delete_option( Options::CONTACT_CART_PAGE_ID );
 
 		$this->assertSame( get_permalink( $shop_id ), $blocker->redirect_url(), 'Without a contact cart page, the shop page is used.' );
 

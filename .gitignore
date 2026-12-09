@@ -5,6 +5,7 @@
 # Build output
 /build/
 /admin/js/build/
+/public/js/build/
 *.zip
 
 # Local environment

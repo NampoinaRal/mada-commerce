@@ -1,0 +1,20 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "madacommerce/contact-cart",
+	"title": "Contact cart",
+	"category": "widgets",
+	"icon": "list-view",
+	"description": "The buyer's selection, to review and send to the shop. MadaCommerce puts it on the contact cart page.",
+	"keywords": [ "cart", "selection", "whatsapp", "messenger" ],
+	"textdomain": "mada-commerce",
+	"supports": {
+		"html": false,
+		"multiple": false,
+		"align": [ "wide", "full" ],
+		"spacing": { "padding": true, "margin": true }
+	},
+	"editorScript": "file:./index.js",
+	"style": "madacommerce-selection",
+	"render": "file:./render.php"
+}

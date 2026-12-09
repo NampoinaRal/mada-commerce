@@ -8,6 +8,7 @@
 namespace MadaCommerce\System;
 
 use MadaCommerce\Catalog\Catalog_Engine;
+use MadaCommerce\Contact_Cart\Contact_Cart_Page;
 use MadaCommerce\Core\Options;
 use MadaCommerce\Core\Requirements;
 use MadaCommerce\Users\Member_Repository;
@@ -30,6 +31,7 @@ final class System_Status {
 	public const PRICE_DECIMALS_ZERO    = 'price_decimals_zero';
 	public const PLUGIN_INITIALIZED     = 'plugin_initialized';
 	public const FIRST_OWNER_DESIGNATED = 'first_owner_designated';
+	public const CONTACT_CART_PAGE      = 'contact_cart_page';
 
 	/**
 	 * Required shop currency.
@@ -77,6 +79,7 @@ final class System_Status {
 			self::PRICE_DECIMALS_ZERO    => $available && 0 === $this->engine->price_decimals(),
 			self::PLUGIN_INITIALIZED     => Options::is_initialized(),
 			self::FIRST_OWNER_DESIGNATED => $this->members->has_any_owner(),
+			self::CONTACT_CART_PAGE      => 0 !== Contact_Cart_Page::id(),
 		);
 	}
 
@@ -125,6 +128,8 @@ final class System_Status {
 				return __( 'MadaCommerce settings are initialised', 'mada-commerce' );
 			case self::FIRST_OWNER_DESIGNATED:
 				return __( 'The first shop Owner is designated', 'mada-commerce' );
+			case self::CONTACT_CART_PAGE:
+				return __( 'The contact cart page is published', 'mada-commerce' );
 			default:
 				return $code;
 		}

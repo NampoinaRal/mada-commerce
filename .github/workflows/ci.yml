@@ -44,7 +44,7 @@ jobs:
       - run: composer test:unit
 
   javascript:
-    name: Admin screens (lint, tests, build)
+    name: Admin and public scripts (lint, tests, build)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
