@@ -12,6 +12,7 @@ use MadaCommerce\Admin\Product_Compatibility_Column;
 use MadaCommerce\Admin\Setup_Screen;
 use MadaCommerce\Admin\Shop_Menu;
 use MadaCommerce\Api\Attributes_Controller;
+use MadaCommerce\Api\Auth_Controller;
 use MadaCommerce\Api\Categories_Controller;
 use MadaCommerce\Api\Invitations_Controller;
 use MadaCommerce\Api\Media_Controller;
@@ -21,6 +22,11 @@ use MadaCommerce\Api\Settings_Controller;
 use MadaCommerce\Api\System_Controller;
 use MadaCommerce\Api\Users_Controller;
 use MadaCommerce\Api\Variations_Controller;
+use MadaCommerce\Auth\Bearer_Authentication;
+use MadaCommerce\Auth\Rate_Limiter;
+use MadaCommerce\Auth\Session_Lifecycle;
+use MadaCommerce\Auth\Session_Repository;
+use MadaCommerce\Auth\Session_Service;
 use MadaCommerce\Catalog\Attribute_Service;
 use MadaCommerce\Catalog\Catalog_Engine;
 use MadaCommerce\Catalog\Category_Service;
@@ -138,6 +144,27 @@ final class Plugin {
 	private Invitation_Service $invitation_service;
 
 	/**
+	 * Rate limiter.
+	 *
+	 * @var Rate_Limiter
+	 */
+	private Rate_Limiter $rate_limiter;
+
+	/**
+	 * Mobile session service.
+	 *
+	 * @var Session_Service
+	 */
+	private Session_Service $session_service;
+
+	/**
+	 * Bearer token authentication.
+	 *
+	 * @var Bearer_Authentication
+	 */
+	private Bearer_Authentication $bearer;
+
+	/**
 	 * Member repository.
 	 *
 	 * @var Member_Repository
@@ -198,6 +225,10 @@ final class Plugin {
 		$this->member_service        = new Member_Service( $this->members );
 		$this->invitation_repository = new Invitation_Repository();
 		$this->invitation_service    = new Invitation_Service( $this->invitation_repository, $this->members, new Invitation_Mailer() );
+
+		$this->rate_limiter    = new Rate_Limiter();
+		$this->session_service = new Session_Service( new Session_Repository(), $this->members, $this->member_service, $this->rate_limiter );
+		$this->bearer          = new Bearer_Authentication( $this->session_service );
 	}
 
 	/**
@@ -225,6 +256,8 @@ final class Plugin {
 		( new Price_Display( $this->product_mapper ) )->register();
 
 		$this->invitation_repository->register();
+		$this->bearer->register();
+		( new Session_Lifecycle( $this->session_service ) )->register();
 		( new Invitation_Page( $this->invitation_service, $this->members ) )->register();
 
 		( new Rest_Api(
@@ -232,7 +265,8 @@ final class Plugin {
 			new Variations_Controller( $this->product_service, $this->members, $this->system_status ),
 			new Categories_Controller( $this->category_service, $this->members, $this->system_status ),
 			new Attributes_Controller( $this->attribute_service, $this->members, $this->system_status ),
-			new Media_Controller( $this->media_service, $this->members, $this->system_status ),
+			new Media_Controller( $this->media_service, $this->rate_limiter, $this->members, $this->system_status ),
+			new Auth_Controller( $this->session_service, $this->bearer, $this->members, $this->system_status ),
 			new Users_Controller( $this->member_service, $this->members, $this->system_status ),
 			new Invitations_Controller( $this->invitation_service, $this->member_service, $this->members, $this->system_status ),
 			new Settings_Controller( new Settings_Service(), $this->members, $this->system_status ),
@@ -289,6 +323,24 @@ final class Plugin {
 	 */
 	public function product_service(): Product_Service {
 		return $this->product_service;
+	}
+
+	/**
+	 * Returns the mobile session service.
+	 *
+	 * @return Session_Service
+	 */
+	public function sessions(): Session_Service {
+		return $this->session_service;
+	}
+
+	/**
+	 * Returns the bearer token authentication.
+	 *
+	 * @return Bearer_Authentication
+	 */
+	public function bearer(): Bearer_Authentication {
+		return $this->bearer;
 	}
 
 	/**

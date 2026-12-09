@@ -127,6 +127,81 @@ final class Business_Error extends \Exception {
 	}
 
 	/**
+	 * Wrong credentials, or an invalid or expired token.
+	 *
+	 * @param string|null $message Message; by default about tokens.
+	 * @return self
+	 */
+	public static function authentication_failed( ?string $message = null ): self {
+		return new self( 'authentication_failed', $message ?? __( 'The token is invalid or expired.', 'mada-commerce' ), 401 );
+	}
+
+	/**
+	 * Revoked or expired session.
+	 *
+	 * @return self
+	 */
+	public static function session_expired(): self {
+		return new self( 'session_expired', __( 'Your session has ended. Log in again.', 'mada-commerce' ), 401 );
+	}
+
+	/**
+	 * Replaced refresh token used again: the session was closed.
+	 *
+	 * @return self
+	 */
+	public static function refresh_token_reused(): self {
+		return new self(
+			'refresh_token_reused',
+			__( 'This login was used from another place and has been closed for safety. Log in again.', 'mada-commerce' ),
+			401
+		);
+	}
+
+	/**
+	 * Account whose shop access was removed.
+	 *
+	 * @return self
+	 */
+	public static function access_revoked(): self {
+		return new self( 'access_revoked', __( 'This account no longer has access to the shop.', 'mada-commerce' ), 403 );
+	}
+
+	/**
+	 * Deactivated member.
+	 *
+	 * @return self
+	 */
+	public static function account_disabled(): self {
+		return new self( 'account_disabled', __( 'Your access to the shop is disabled.', 'mada-commerce' ), 403 );
+	}
+
+	/**
+	 * Account without the required permission.
+	 *
+	 * @param string $message Message.
+	 * @return self
+	 */
+	public static function forbidden( string $message ): self {
+		return new self( 'forbidden', $message, 403 );
+	}
+
+	/**
+	 * Too many attempts.
+	 *
+	 * @param int $retry_after Seconds to wait.
+	 * @return self
+	 */
+	public static function rate_limited( int $retry_after ): self {
+		return new self(
+			'rate_limited',
+			__( 'Too many attempts. Wait a moment before trying again.', 'mada-commerce' ),
+			429,
+			array( 'retry_after' => max( 1, $retry_after ) )
+		);
+	}
+
+	/**
 	 * Uploaded file refused.
 	 *
 	 * @param string $error_code `media_type_not_allowed` or `media_too_large`.

@@ -219,7 +219,7 @@ abstract class Controller {
 		try {
 			return $call();
 		} catch ( Business_Error $error ) {
-			return self::error( $error );
+			return 429 === $error->status() ? self::rate_limited( $error ) : self::error( $error );
 		}
 	}
 
@@ -293,6 +293,48 @@ abstract class Controller {
 		$search = $request->get_param( 'search' );
 
 		return is_string( $search ) && '' !== trim( $search ) ? array( 'search' => sanitize_text_field( $search ) ) : array();
+	}
+
+	/**
+	 * Response of a rate-limited request, with its `Retry-After` header.
+	 *
+	 * @param Business_Error $error `rate_limited` error.
+	 * @return WP_REST_Response
+	 */
+	protected static function rate_limited( Business_Error $error ): WP_REST_Response {
+		$data     = $error->data();
+		$response = new WP_REST_Response(
+			array(
+				'code'    => $error->error_code(),
+				'message' => $error->getMessage(),
+				'data'    => array( 'status' => 429 ) + $data,
+			),
+			429
+		);
+		$response->header( 'Retry-After', (string) ( $data['retry_after'] ?? 1 ) );
+
+		return $response;
+	}
+
+	/**
+	 * Address of the client. Only the connection address is trusted; sites behind a proxy or a CDN can use the
+	 * `madacommerce_client_ip` filter.
+	 *
+	 * @return string
+	 */
+	protected static function client_ip(): string {
+		$ip = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
+
+		/**
+		 * Filters the client address used for rate limiting.
+		 *
+		 * @since 0.2.0
+		 *
+		 * @param string $ip Address of the connection.
+		 */
+		$ip = (string) apply_filters( 'madacommerce_client_ip', $ip );
+
+		return false !== filter_var( $ip, FILTER_VALIDATE_IP ) ? $ip : 'unknown';
 	}
 
 	/**

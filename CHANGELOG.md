@@ -21,6 +21,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Invitations endpoints (`/invitations`, `/invitations/{id}`, `/invitations/{id}/resend`, `/invitations/{id}/accept`): Collaborator invitations valid for seven days, sent by email, with tokens stored as a hash; one active invitation per address; resend replaces the token.
 - Invitation acceptance page: the link from the email moves the token to a short-lived HttpOnly cookie, then lets the invitee log in, or create the account of the invited address, and confirm.
 - Settings endpoints (`/settings`): shop name and contact channels, with WhatsApp numbers normalized to international digits and Messenger links restricted to m.me, messenger.com and facebook.com.
+- Mobile authentication (`/auth/login`, `/auth/refresh`, `/auth/logout`): opaque Bearer tokens (access 15 minutes, refresh 30 days) stored only as hashes, one session per device in user metadata. Refresh rotates both tokens; a replaced refresh token used again closes the session (`401 refresh_token_reused`), except during 30 seconds after the rotation, when the same new pair is returned. One refresh at a time per session. Tokens only open the MadaCommerce routes.
+- Sessions endpoints (`/auth/sessions`, `/auth/sessions/{id}`, `/auth/sessions/revoke-others`): every member lists and closes their own sessions.
+- Mobile sessions end when a member is deactivated or removed and when the password is reset or changed; a daily WP-Cron task deletes expired and old revoked sessions.
+- Rate limiting on login (per account and address, per account, per address, with progressive locks and no account lockout), on invalid refresh tokens and on media uploads: `429 rate_limited` with `Retry-After`; limits filterable through `madacommerce_rate_limits`, client address through `madacommerce_client_ip`.
 - `GET /system/status`: configuration checks for every active member, available even when the catalogue is blocked.
 - Plugin bootstrap with Composer classmap autoloading and the `MadaCommerce\` namespace.
 - Requirement checks (PHP 8.5, WordPress 7.1, WooCommerce 11.2) at activation; WordPress Multisite is refused.
