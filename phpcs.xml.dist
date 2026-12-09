@@ -45,6 +45,10 @@
 	<rule ref="WordPress.NamingConventions.ValidFunctionName.MethodNameInvalid">
 		<exclude-pattern>/tests/*</exclude-pattern>
 	</rule>
+	<!-- Tests fire WooCommerce hooks to prove MadaCommerce closes them. -->
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound">
+		<exclude-pattern>/tests/*</exclude-pattern>
+	</rule>
 	<rule ref="Squiz.Commenting">
 		<exclude-pattern>/tests/*</exclude-pattern>
 	</rule>

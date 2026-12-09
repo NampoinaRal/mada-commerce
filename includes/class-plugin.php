@@ -8,6 +8,7 @@
 namespace MadaCommerce;
 
 use MadaCommerce\Admin\Admin_Notices;
+use MadaCommerce\Admin\Product_Compatibility_Column;
 use MadaCommerce\Admin\Setup_Screen;
 use MadaCommerce\Admin\Shop_Menu;
 use MadaCommerce\Catalog\Catalog_Engine;
@@ -16,6 +17,12 @@ use MadaCommerce\Permissions\Permission_Service;
 use MadaCommerce\System\System_Status;
 use MadaCommerce\Users\Member_Repository;
 use MadaCommerce\Users\Ownership_Service;
+use MadaCommerce\WooCommerce\Customer_Accounts;
+use MadaCommerce\WooCommerce\Price_Display;
+use MadaCommerce\WooCommerce\Product_Mapper;
+use MadaCommerce\WooCommerce\Purchase_Blocker;
+use MadaCommerce\WooCommerce\Setup_Wizard;
+use MadaCommerce\WooCommerce\Stock_Neutralizer;
 use MadaCommerce\WooCommerce\WooCommerce_Adapter;
 
 defined( 'ABSPATH' ) || exit;
@@ -42,6 +49,13 @@ final class Plugin {
 	 * @var bool
 	 */
 	private bool $booted = false;
+
+	/**
+	 * WooCommerce product mapper.
+	 *
+	 * @var Product_Mapper
+	 */
+	private Product_Mapper $product_mapper;
 
 	/**
 	 * Catalogue engine (WooCommerce adapter).
@@ -95,7 +109,8 @@ final class Plugin {
 	 * Builds the service graph.
 	 */
 	private function __construct() {
-		$this->catalog_engine = new WooCommerce_Adapter();
+		$this->product_mapper = new Product_Mapper();
+		$this->catalog_engine = new WooCommerce_Adapter( $this->product_mapper );
 		$this->members        = new Member_Repository();
 		$this->permissions    = new Permission_Service( $this->members );
 		$this->ownership      = new Ownership_Service( $this->members );
@@ -120,7 +135,15 @@ final class Plugin {
 		// Business permissions do not depend on WooCommerce: they stay enforced even when the catalogue is unavailable.
 		$this->permissions->register();
 
+		// WooCommerce adaptations are always active, whatever the diagnostic says: the purchase funnel must never open.
+		( new Purchase_Blocker() )->register();
+		( new Stock_Neutralizer() )->register();
+		( new Customer_Accounts() )->register();
+		( new Price_Display( $this->product_mapper ) )->register();
+
 		if ( is_admin() ) {
+			( new Setup_Wizard() )->register();
+			( new Product_Compatibility_Column( $this->catalog_engine ) )->register();
 			( new Setup_Screen( $this->ownership, $this->members, $this->system_status ) )->register();
 			( new Shop_Menu( $this->system_status ) )->register();
 			( new Admin_Notices( $this->system_status ) )->register();

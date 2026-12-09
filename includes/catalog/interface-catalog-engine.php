@@ -46,4 +46,14 @@ interface Catalog_Engine {
 	 * @return int|null
 	 */
 	public function price_decimals(): ?int;
+
+	/**
+	 * Checks a product against the MadaCommerce catalogue rules, without changing it.
+	 *
+	 * @since 0.2.0
+	 *
+	 * @param int $product_id Product ID.
+	 * @return Compatibility_Report|null Null when no product (variations excluded) has this ID.
+	 */
+	public function check_product( int $product_id ): ?Compatibility_Report;
 }
