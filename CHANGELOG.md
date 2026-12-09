@@ -8,6 +8,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- Catalogue screen in WordPress Admin (`madacommerce_manage_catalog`): product list with search, status, type, category and price filters, pages kept in the URL, thumbnails, prices as on the public site, and deletion to the trash.
+- Simple product form: name, descriptions, fixed price or price on request, reference, categories, visibility, main image and ordered gallery. Only changed fields are sent; unsaved changes are protected; server errors are shown next to their fields; a conflict offers to reload; products changed outside MadaCommerce are read-only with their reasons and can still be deleted.
+- Image picker limited to the images MadaCommerce can use, with upload and an optional description for accessibility.
+- `GET /media?include=…` returns only the given media, so a page of products loads its thumbnails in one request.
+
 - WordPress Admin application in React, built with `@wordpress/scripts` and loaded only on the MadaCommerce pages: an "Overview" page for every active member shows their role, the configuration status and the screens they can open. Each page requires a MadaCommerce capability.
 - API client of the admin screens: response envelope, ETag and `If-Match`, stable error codes, automatic renewal of an expired REST nonce, and error notices offering to reload after a conflict or to try again after a network failure.
 - Admin screens tests with Vitest and Testing Library; JavaScript and SCSS linting; CI job for the admin screens; release archive built with the compiled screens; `npm run i18n:pot` extracts the JavaScript strings from the built file.

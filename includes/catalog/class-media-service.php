@@ -49,12 +49,13 @@ final class Media_Service {
 	/**
 	 * Lists the visible media.
 	 *
-	 * @param int $page     Page number.
-	 * @param int $per_page Page size.
+	 * @param int        $page     Page number.
+	 * @param int        $per_page Page size.
+	 * @param int[]|null $only_ids  Only these media, when given.
 	 * @return array{items: array<int, array<string, mixed>>, total: int}
 	 */
-	public function list_media( int $page, int $per_page ): array {
-		return $this->store->query_media( $page, $per_page );
+	public function list_media( int $page, int $per_page, ?array $only_ids = null ): array {
+		return $this->store->query_media( $page, $per_page, $only_ids );
 	}
 
 	/**

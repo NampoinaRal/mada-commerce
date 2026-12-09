@@ -46,12 +46,16 @@ final class WooCommerce_Media_Store implements Media_Store {
 	/**
 	 * {@inheritDoc}
 	 *
-	 * @param int $page     Page number.
-	 * @param int $per_page Page size.
+	 * @param int        $page     Page number.
+	 * @param int        $per_page Page size.
+	 * @param int[]|null $only_ids  Only these media, when given.
 	 * @return array{items: array<int, array<string, mixed>>, total: int}
 	 */
-	public function query_media( int $page, int $per_page ): array {
+	public function query_media( int $page, int $per_page, ?array $only_ids = null ): array {
 		$ids = array_values( array_unique( array_merge( $this->catalog_image_ids(), $this->uploaded_ids() ) ) );
+		if ( null !== $only_ids ) {
+			$ids = array_values( array_intersect( $ids, $only_ids ) );
+		}
 
 		if ( array() === $ids ) {
 			return array(

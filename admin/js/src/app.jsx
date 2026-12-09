@@ -7,6 +7,7 @@ import { __ } from '@wordpress/i18n';
 /**
  * Internal dependencies
  */
+import Catalog from './screens/catalog';
 import Overview from './screens/overview';
 
 /**
@@ -14,6 +15,7 @@ import Overview from './screens/overview';
  */
 export const SCREENS = {
 	overview: Overview,
+	catalog: Catalog,
 };
 
 /**

@@ -61,3 +61,211 @@
 		}
 	}
 }
+
+.madacommerce-filters {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	gap: 12px;
+	margin: 16px 0;
+
+	.components-search-control {
+		flex: 1 1 260px;
+	}
+}
+
+.madacommerce-products {
+
+	.column-image {
+		width: 56px;
+	}
+
+	.row-actions .components-button.is-link {
+		font-size: inherit;
+	}
+}
+
+.madacommerce-product-meta {
+	color: #646970;
+}
+
+.madacommerce-badge {
+	display: inline-block;
+	margin: 4px 0;
+	padding: 0 8px;
+	border-radius: 2px;
+	font-size: 12px;
+
+	&.is-warning {
+		background: #fcf9e8;
+		color: #614a19;
+	}
+}
+
+.madacommerce-thumbnail {
+	display: block;
+	width: 48px;
+	height: 48px;
+	object-fit: cover;
+	border-radius: 2px;
+	background: #f0f0f1;
+}
+
+.madacommerce-empty {
+	padding: 32px;
+	text-align: center;
+	background: #fff;
+	border: 1px solid #c3c4c7;
+}
+
+.madacommerce-pagination {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 8px;
+	margin: 12px 0;
+}
+
+.madacommerce-editor {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 320px;
+	gap: 16px;
+	align-items: start;
+
+	@media (max-width: 960px) {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	&__main,
+	&__side {
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+
+		.components-card {
+			margin-top: 0;
+		}
+
+		.components-base-control + .components-base-control,
+		.components-radio-control + .components-base-control {
+			margin-top: 16px;
+		}
+	}
+
+	&__buttons {
+		display: flex;
+		justify-content: space-between;
+		margin-top: 16px;
+	}
+
+	h2 {
+		margin: 0;
+		font-size: 14px;
+	}
+}
+
+.madacommerce-field-error {
+	color: #d63638;
+
+	p {
+		margin: 4px 0 0;
+	}
+}
+
+.madacommerce-category-picker {
+	max-height: 240px;
+	overflow-y: auto;
+
+	.components-checkbox-control {
+		margin-bottom: 8px;
+	}
+}
+
+.madacommerce-image-field .madacommerce-thumbnail {
+	width: 100%;
+	height: auto;
+	max-height: 240px;
+	object-fit: contain;
+}
+
+.madacommerce-image-field__actions {
+	display: flex;
+	gap: 8px;
+	margin-top: 8px;
+}
+
+.madacommerce-gallery-field ul {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+	gap: 8px;
+	margin: 0 0 8px;
+
+	li {
+		margin: 0;
+	}
+
+	.madacommerce-thumbnail {
+		width: 100%;
+		height: 80px;
+	}
+}
+
+.madacommerce-gallery-field__actions {
+	display: flex;
+	justify-content: center;
+}
+
+.madacommerce-media-picker {
+
+	&__upload {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-start;
+		gap: 12px;
+		margin-bottom: 16px;
+	}
+
+	&__footer {
+		position: sticky;
+		bottom: 0;
+		padding-top: 12px;
+		background: #fff;
+	}
+}
+
+.madacommerce-media-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+	gap: 8px;
+	margin: 0 0 16px;
+
+	li {
+		margin: 0;
+	}
+
+	&__item {
+		display: block;
+		width: 100%;
+		padding: 0;
+		border: 2px solid transparent;
+		background: #f0f0f1;
+		cursor: pointer;
+
+		img {
+			display: block;
+			width: 100%;
+			height: 120px;
+			object-fit: cover;
+		}
+
+		&.is-selected {
+			border-color: var(--wp-admin-theme-color, #3858e9);
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--wp-admin-theme-color, #3858e9);
+			outline-offset: 2px;
+		}
+	}
+}
