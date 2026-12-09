@@ -24,3 +24,6 @@
 *.swp
 .DS_Store
 Thumbs.db
+
+# End-to-end test output
+/artifacts/

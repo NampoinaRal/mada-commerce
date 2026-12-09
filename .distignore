@@ -16,6 +16,9 @@ composer.lock
 package.json
 package-lock.json
 vitest.config.mjs
+playwright.config.js
+webpack.config.js
+/artifacts
 phpcs.xml.dist
 phpunit.xml.dist
 CONTRIBUTING.md

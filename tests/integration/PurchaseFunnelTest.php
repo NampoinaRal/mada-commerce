@@ -112,6 +112,44 @@ final class PurchaseFunnelTest extends WP_UnitTestCase {
 		$this->assertSame( get_permalink( $shop_id ), $blocker->redirect_url(), 'The cart page itself is never a target.' );
 	}
 
+	public function test_page_lists_leave_out_the_purchase_pages(): void {
+		$cart_id     = self::factory()->post->create(
+			array(
+				'post_type'  => 'page',
+				'post_title' => 'Cart',
+			)
+		);
+		$checkout_id = self::factory()->post->create(
+			array(
+				'post_type'  => 'page',
+				'post_title' => 'Checkout',
+			)
+		);
+		$other_id    = self::factory()->post->create(
+			array(
+				'post_type'  => 'page',
+				'post_title' => 'About',
+			)
+		);
+		update_option( 'woocommerce_cart_page_id', $cart_id );
+		update_option( 'woocommerce_checkout_page_id', $checkout_id );
+
+		$listed = wp_list_pages( array( 'echo' => false ) );
+		$this->assertStringContainsString( 'About', $listed );
+		$this->assertStringNotContainsString( '>Cart<', $listed );
+		$this->assertStringNotContainsString( '>Checkout<', $listed );
+
+		$ids = wp_list_pluck( get_pages(), 'ID' );
+		$this->assertContains( $other_id, $ids );
+		$this->assertNotContains( $cart_id, $ids, 'The "Page List" block reads get_pages().' );
+		$this->assertNotContains( $checkout_id, $ids );
+		$this->assertCount( 1, get_pages( array( 'include' => array( $cart_id ) ) ), 'A page asked for by ID is kept.' );
+
+		set_current_screen( 'edit-page' );
+		$this->assertContains( $cart_id, wp_list_pluck( get_pages(), 'ID' ), 'Administration screens see every page.' );
+		set_current_screen( 'front' );
+	}
+
 	public function test_customers_cannot_register(): void {
 		update_option( 'woocommerce_enable_myaccount_registration', 'yes' );
 

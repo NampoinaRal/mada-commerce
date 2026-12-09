@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-09T19:03:01+00:00\n"
+"POT-Creation-Date: 2026-12-09T19:45:51+00:00\n"
 "Project-Id-Version: MadaCommerce 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/mada-commerce\n"
 "X-Domain: mada-commerce\n"
@@ -566,7 +566,7 @@ msgid "A variable product has no price of its own: set the price on each variati
 msgstr ""
 
 #: includes/contact-cart/class-contact-cart-page.php:88
-#: public/class-public-components.php:111
+#: public/class-public-components.php:112
 #: public/js/build/blocks/selection-count/index.js:1
 msgid "My selection"
 msgstr ""
@@ -964,7 +964,7 @@ msgstr ""
 msgid "Displayed price mode: fixed or on_request. Null for a variable product, whose variations each have their own mode. A product on request has no price, even though the prices fields show 0."
 msgstr ""
 
-#: includes/woocommerce/class-purchase-blocker.php:144
+#: includes/woocommerce/class-purchase-blocker.php:179
 msgid "Online ordering is not available on this shop. Add products to your selection and send it to the seller."
 msgstr ""
 
@@ -978,21 +978,32 @@ msgstr ""
 msgid "MadaCommerce is incomplete: the vendor/autoload.php file is missing. Install a release archive, or run \"composer install\" in the plugin folder."
 msgstr ""
 
-#: public/class-add-to-selection.php:113
+#: public/class-add-to-selection.php:114
 msgid "Choose options"
 msgstr ""
 
-#: public/class-add-to-selection.php:203
+#. translators: %s: product name.
+#: public/class-add-to-selection.php:130
+#, php-format
+msgid "Choose options: %s"
+msgstr ""
+
+#: public/class-add-to-selection.php:223
+#, php-format
+msgid "Add to my selection: %s"
+msgstr ""
+
+#: public/class-add-to-selection.php:225
 #: public/js/build/blocks/add-to-selection/index.js:1
 msgid "Add to my selection"
 msgstr ""
 
-#: public/class-add-to-selection.php:212
+#: public/class-add-to-selection.php:231
 #: public/js/build/blocks/add-to-selection/index.js:1
 msgid "Quantity"
 msgstr ""
 
-#: public/class-public-components.php:132
+#: public/class-public-components.php:133
 msgid "Your selection is kept in your browser. Enable JavaScript to see it and send it to the shop."
 msgstr ""
 

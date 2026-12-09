@@ -42,6 +42,9 @@ final class Purchase_Blocker {
 		add_filter( 'woocommerce_available_payment_gateways', array( $this, 'remove_payment_gateways' ), PHP_INT_MAX );
 		add_action( 'template_redirect', array( $this, 'redirect_purchase_pages' ) );
 		add_action( 'wp', array( $this, 'remove_variation_add_to_cart_button' ) );
+		// Themes without a menu list every page: the Cart and Checkout pages would only lead to the contact cart.
+		add_filter( 'wp_list_pages_excludes', array( $this, 'exclude_purchase_pages' ) );
+		add_filter( 'get_pages', array( $this, 'hide_purchase_pages' ), 10, 2 );
 	}
 
 	/**
@@ -125,6 +128,38 @@ final class Purchase_Blocker {
 	}
 
 	/**
+	 * Leaves the Cart and Checkout pages out of the page lists of classic themes.
+	 *
+	 * @param int[]|mixed $excludes Excluded page IDs.
+	 * @return int[]|mixed
+	 */
+	public function exclude_purchase_pages( $excludes ) {
+		return is_array( $excludes ) ? array_merge( $excludes, $this->purchase_page_ids() ) : $excludes;
+	}
+
+	/**
+	 * Leaves the Cart and Checkout pages out of the "Page List" block of block themes, on the public site only.
+	 *
+	 * @param \WP_Post[]|mixed     $pages Pages.
+	 * @param array<string, mixed> $args  Query arguments.
+	 * @return \WP_Post[]|mixed
+	 */
+	public function hide_purchase_pages( $pages, $args = array() ) {
+		if ( ! is_array( $pages ) || is_admin() || wp_is_serving_rest_request() || ! empty( $args['include'] ) ) {
+			return $pages;
+		}
+
+		$hidden = $this->purchase_page_ids();
+
+		return array_values(
+			array_filter(
+				$pages,
+				static fn( $page ): bool => ! $page instanceof \WP_Post || ! in_array( $page->ID, $hidden, true )
+			)
+		);
+	}
+
+	/**
 	 * Removes the add to cart button of the variable product form, which would stay visible but disabled.
 	 *
 	 * Simple products need nothing: WooCommerce does not render their form when they are not purchasable.
@@ -151,10 +186,19 @@ final class Purchase_Blocker {
 	 * @return bool
 	 */
 	private function is_purchase_page( int $page_id ): bool {
+		return in_array( $page_id, $this->purchase_page_ids(), true );
+	}
+
+	/**
+	 * IDs of the WooCommerce Cart and Checkout pages that exist.
+	 *
+	 * @return int[]
+	 */
+	private function purchase_page_ids(): array {
 		if ( ! function_exists( 'wc_get_page_id' ) ) {
-			return false;
+			return array();
 		}
 
-		return in_array( $page_id, array( (int) wc_get_page_id( 'cart' ), (int) wc_get_page_id( 'checkout' ) ), true );
+		return array_values( array_filter( array( (int) wc_get_page_id( 'cart' ), (int) wc_get_page_id( 'checkout' ) ), static fn( int $id ): bool => $id > 0 ) );
 	}
 }

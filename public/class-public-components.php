@@ -102,14 +102,15 @@ final class Public_Components {
 	 * Markup of the selection counter. Without JavaScript, it stays a link to the contact cart page.
 	 *
 	 * @param string $wrapper_attributes Escaped attributes of the wrapper.
+	 * @param string $number_class       Other classes of the number, for the styles of a theme.
 	 * @return string
 	 */
-	public static function selection_count_html( string $wrapper_attributes ): string {
+	public static function selection_count_html( string $wrapper_attributes, string $number_class = '' ): string {
 		self::enqueue();
 
 		$url   = Contact_Cart_Page::url();
 		$inner = '<span class="madacommerce-selection-count__label">' . esc_html__( 'My selection', 'mada-commerce' ) . '</span>'
-			. '<span class="madacommerce-selection-count__number" data-madacommerce-count hidden></span>';
+			. '<span class="' . esc_attr( trim( 'madacommerce-selection-count__number ' . $number_class ) ) . '" data-madacommerce-count hidden></span>';
 
 		if ( null === $url ) {
 			return '<span ' . $wrapper_attributes . ' data-madacommerce-selection-count>' . $inner . '</span>';
