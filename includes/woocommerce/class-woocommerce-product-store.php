@@ -1,0 +1,655 @@
+<?php
+/**
+ * WooCommerce product storage.
+ *
+ * @package MadaCommerce
+ */
+
+namespace MadaCommerce\WooCommerce;
+
+use MadaCommerce\Catalog\Catalog_Error;
+use MadaCommerce\Catalog\Price_Type;
+use MadaCommerce\Catalog\Product_Compatibility;
+use MadaCommerce\Catalog\Product_Store;
+
+defined( 'ABSPATH' ) || exit;
+
+// phpcs:disable WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Catalog_Error messages are returned as JSON by the REST API, never printed as HTML.
+
+/**
+ * Stores products and variations with the official WooCommerce classes.
+ *
+ * Converts WooCommerce objects to the records of the Product_Store contract and back. It never checks business
+ * rules (Product_Service does) and never queries WooCommerce tables directly.
+ *
+ * @since 0.2.0
+ */
+final class WooCommerce_Product_Store implements Product_Store {
+
+	/**
+	 * Custom query variable carrying the price mode filter.
+	 */
+	private const PRICE_TYPE_QUERY_VAR = 'madacommerce_price_type';
+
+	/**
+	 * Orderings the API allows, mapped to WooCommerce ones.
+	 */
+	private const ORDERBY = array(
+		'name'     => 'title',
+		'date'     => 'date',
+		'modified' => 'modified',
+		'id'       => 'ID',
+	);
+
+	/**
+	 * Product mapper.
+	 *
+	 * @var Product_Mapper
+	 */
+	private Product_Mapper $mapper;
+
+	/**
+	 * Constructor.
+	 *
+	 * @param Product_Mapper $mapper Product mapper.
+	 */
+	public function __construct( Product_Mapper $mapper ) {
+		$this->mapper = $mapper;
+	}
+
+	/*
+	|--------------------------------------------------------------------------
+	| Products
+	|--------------------------------------------------------------------------
+	*/
+
+	/**
+	 * {@inheritDoc}
+	 *
+	 * @param int $id Product ID.
+	 * @return array<string, mixed>|null
+	 */
+	public function get_product( int $id ): ?array {
+		$product = $this->load_product( $id );
+
+		return null === $product ? null : $this->product_record( $product );
+	}
+
+	/**
+	 * {@inheritDoc}
+	 *
+	 * @param array<string, mixed> $filters  Filters.
+	 * @param int                  $page     Page number.
+	 * @param int                  $per_page Items per page.
+	 * @return array{items: array<int, array<string, mixed>>, total: int}
+	 */
+	public function query_products( array $filters, int $page, int $per_page ): array {
+		$empty = array(
+			'items' => array(),
+			'total' => 0,
+		);
+
+		$args = array(
+			'type'     => isset( $filters['type'] ) ? array( $filters['type'] ) : Product_Compatibility::SUPPORTED_TYPES,
+			'status'   => isset( $filters['status'] ) ? array( $filters['status'] ) : array( 'draft', 'publish' ),
+			'limit'    => $per_page,
+			'page'     => $page,
+			'paginate' => true,
+			'orderby'  => self::ORDERBY[ $filters['orderby'] ?? 'date' ] ?? 'date',
+			'order'    => 'asc' === ( $filters['order'] ?? 'desc' ) ? 'ASC' : 'DESC',
+		);
+
+		if ( isset( $filters['category'] ) ) {
+			$category = get_term( (int) $filters['category'], 'product_cat' );
+			if ( ! $category instanceof \WP_Term ) {
+				return $empty;
+			}
+			$args['category'] = array( $category->slug );
+		}
+
+		if ( isset( $filters['price_type'] ) ) {
+			// Only simple products carry a price mode: variable products have one per variation.
+			if ( isset( $filters['type'] ) && 'simple' !== $filters['type'] ) {
+				return $empty;
+			}
+			$args['type']                       = array( 'simple' );
+			$args[ self::PRICE_TYPE_QUERY_VAR ] = $filters['price_type'];
+		}
+
+		if ( isset( $filters['search'] ) && '' !== $filters['search'] ) {
+			// Searches name, descriptions and SKU; a variation SKU matches its parent product.
+			$ids = \WC_Data_Store::load( 'product' )->search_products( $filters['search'], '', true, true );
+			$ids = array_values( array_filter( array_map( 'intval', $ids ) ) );
+			if ( array() === $ids ) {
+				return $empty;
+			}
+			$args['include'] = $ids;
+		}
+
+		add_filter( 'woocommerce_product_data_store_cpt_get_products_query', array( $this, 'add_price_type_query' ), 10, 2 );
+		$result = wc_get_products( $args );
+		remove_filter( 'woocommerce_product_data_store_cpt_get_products_query', array( $this, 'add_price_type_query' ), 10 );
+
+		return array(
+			'items' => array_map( array( $this, 'product_record' ), $result->products ),
+			'total' => (int) $result->total,
+		);
+	}
+
+	/**
+	 * Turns the price mode filter into a meta query.
+	 *
+	 * Products created in WooCommerce have no stored mode: it is deduced from the regular price, as everywhere else.
+	 *
+	 * @param array<string, mixed> $query      WP_Query arguments.
+	 * @param array<string, mixed> $query_vars WooCommerce query variables.
+	 * @return array<string, mixed>
+	 */
+	public function add_price_type_query( $query, $query_vars ) {
+		$price_type = $query_vars[ self::PRICE_TYPE_QUERY_VAR ] ?? null;
+		unset( $query[ self::PRICE_TYPE_QUERY_VAR ] );
+
+		if ( ! Price_Type::is_valid( $price_type ) ) {
+			return $query;
+		}
+
+		$no_stored_mode = array(
+			'key'     => Price_Type::META_KEY,
+			'compare' => 'NOT EXISTS',
+		);
+
+		$deduced = Price_Type::FIXED === $price_type
+			? array(
+				'key'     => '_regular_price',
+				'value'   => '',
+				'compare' => '!=',
+			)
+			: array(
+				'relation' => 'OR',
+				array(
+					'key'     => '_regular_price',
+					'compare' => 'NOT EXISTS',
+				),
+				array(
+					'key'   => '_regular_price',
+					'value' => '',
+				),
+			);
+
+		$query['meta_query'][] = array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Filter on a product field the merchant chose.
+			'relation' => 'OR',
+			array(
+				'key'   => Price_Type::META_KEY,
+				'value' => $price_type,
+			),
+			array(
+				'relation' => 'AND',
+				$no_stored_mode,
+				$deduced,
+			),
+		);
+
+		return $query;
+	}
+
+	/**
+	 * {@inheritDoc}
+	 *
+	 * @param string               $type Product type.
+	 * @param array<string, mixed> $data Validated fields.
+	 * @return int
+	 * @throws Catalog_Error When WooCommerce refuses a value.
+	 */
+	public function create_product( string $type, array $data ): int {
+		$product = 'variable' === $type ? new \WC_Product_Variable() : new \WC_Product_Simple();
+
+		return $this->save( $product, $data );
+	}
+
+	/**
+	 * {@inheritDoc}
+	 *
+	 * @param int                  $id      Product ID.
+	 * @param array<string, mixed> $changes Validated fields.
+	 * @return void
+	 * @throws Catalog_Error When WooCommerce refuses a value.
+	 */
+	public function update_product( int $id, array $changes ): void {
+		$product = $this->load_product( $id );
+
+		if ( null !== $product ) {
+			$this->save( $product, $changes );
+		}
+	}
+
+	/**
+	 * {@inheritDoc}
+	 *
+	 * @param int $id Product ID.
+	 * @return void
+	 */
+	public function trash_product( int $id ): void {
+		$product = $this->load_product( $id );
+
+		if ( null !== $product ) {
+			$product->delete( false );
+		}
+	}
+
+	/*
+	|--------------------------------------------------------------------------
+	| Variations
+	|--------------------------------------------------------------------------
+	*/
+
+	/**
+	 * {@inheritDoc}
+	 *
+	 * @param int $id Variation ID.
+	 * @return array<string, mixed>|null
+	 */
+	public function get_variation( int $id ): ?array {
+		$variation = wc_get_product( $id );
+
+		return $variation instanceof \WC_Product_Variation ? $this->variation_record( $variation ) : null;
+	}
+
+	/**
+	 * {@inheritDoc}
+	 *
+	 * @param int                  $parent_id Variable product ID.
+	 * @param array<string, mixed> $data      Validated fields.
+	 * @return int
+	 * @throws Catalog_Error When WooCommerce refuses a value.
+	 */
+	public function create_variation( int $parent_id, array $data ): int {
+		$variation = new \WC_Product_Variation();
+		$variation->set_parent_id( $parent_id );
+		$variation->set_status( 'publish' );
+
+		$id = $this->save( $variation, $data );
+		\WC_Product_Variable::sync( $parent_id );
+
+		return $id;
+	}
+
+	/**
+	 * {@inheritDoc}
+	 *
+	 * @param int                  $id      Variation ID.
+	 * @param array<string, mixed> $changes Validated fields.
+	 * @return void
+	 * @throws Catalog_Error When WooCommerce refuses a value.
+	 */
+	public function update_variation( int $id, array $changes ): void {
+		$variation = wc_get_product( $id );
+
+		if ( $variation instanceof \WC_Product_Variation ) {
+			$this->save( $variation, $changes );
+			\WC_Product_Variable::sync( $variation->get_parent_id() );
+		}
+	}
+
+	/**
+	 * {@inheritDoc}
+	 *
+	 * @param int $id Variation ID.
+	 * @return void
+	 */
+	public function delete_variation( int $id ): void {
+		$variation = wc_get_product( $id );
+
+		if ( $variation instanceof \WC_Product_Variation ) {
+			$parent_id = $variation->get_parent_id();
+			$variation->delete( true );
+			\WC_Product_Variable::sync( $parent_id );
+		}
+	}
+
+	/*
+	|--------------------------------------------------------------------------
+	| Lookups
+	|--------------------------------------------------------------------------
+	*/
+
+	/**
+	 * {@inheritDoc}
+	 *
+	 * @param int $attribute_id Global attribute ID.
+	 * @return string|null
+	 */
+	public function global_attribute_name( int $attribute_id ): ?string {
+		$attribute = wc_get_attribute( $attribute_id );
+
+		return null === $attribute ? null : (string) $attribute->name;
+	}
+
+	/**
+	 * {@inheritDoc}
+	 *
+	 * @param int $attribute_id Global attribute ID.
+	 * @param int $term_id      Term ID.
+	 * @return bool
+	 */
+	public function is_attribute_term( int $attribute_id, int $term_id ): bool {
+		$taxonomy = wc_attribute_taxonomy_name_by_id( $attribute_id );
+
+		return '' !== $taxonomy && get_term( $term_id, $taxonomy ) instanceof \WP_Term;
+	}
+
+	/**
+	 * {@inheritDoc}
+	 *
+	 * @param int $category_id Category ID.
+	 * @return bool
+	 */
+	public function category_exists( int $category_id ): bool {
+		return get_term( $category_id, 'product_cat' ) instanceof \WP_Term;
+	}
+
+	/**
+	 * {@inheritDoc}
+	 *
+	 * @param int $attachment_id Attachment ID.
+	 * @return bool
+	 */
+	public function is_image( int $attachment_id ): bool {
+		return 'attachment' === get_post_type( $attachment_id ) && wp_attachment_is_image( $attachment_id );
+	}
+
+	/*
+	|--------------------------------------------------------------------------
+	| Conversion
+	|--------------------------------------------------------------------------
+	*/
+
+	/**
+	 * Loads a product, excluding variations, trashed products and auto-drafts.
+	 *
+	 * @param int $id Product ID.
+	 * @return \WC_Product|null
+	 */
+	private function load_product( int $id ): ?\WC_Product {
+		$product = wc_get_product( $id );
+
+		if ( ! $product instanceof \WC_Product || $product instanceof \WC_Product_Variation ) {
+			return null;
+		}
+
+		return in_array( $product->get_status( 'edit' ), array( 'trash', 'auto-draft' ), true ) ? null : $product;
+	}
+
+	/**
+	 * Product record.
+	 *
+	 * @param \WC_Product $product Product.
+	 * @return array<string, mixed>
+	 */
+	public function product_record( \WC_Product $product ): array {
+		$variable = $product instanceof \WC_Product_Variable;
+		$price    = (string) $product->get_regular_price( 'edit' );
+		$image_id = (int) $product->get_image_id( 'edit' );
+
+		return array(
+			'id'                => $product->get_id(),
+			'type'              => $product->get_type(),
+			'status'            => $product->get_status( 'edit' ),
+			'name'              => $product->get_name( 'edit' ),
+			'slug'              => $product->get_slug( 'edit' ),
+			'permalink'         => (string) get_permalink( $product->get_id() ),
+			'description'       => $product->get_description( 'edit' ),
+			'short_description' => $product->get_short_description( 'edit' ),
+			'sku'               => $product->get_sku( 'edit' ),
+			'price_type'        => $variable ? null : $this->mapper->price_type( $product ),
+			'regular_price'     => $variable || '' === $price ? null : $price,
+			'image_id'          => $image_id > 0 ? $image_id : null,
+			'gallery_ids'       => array_map( 'intval', $product->get_gallery_image_ids( 'edit' ) ),
+			'category_ids'      => array_map( 'intval', $product->get_category_ids( 'edit' ) ),
+			'attributes'        => $this->product_attributes( $product ),
+			'variation_ids'     => $variable ? array_map( 'intval', $product->get_children() ) : array(),
+			'date_created'      => self::date( $product->get_date_created( 'edit' ) ),
+			'date_modified'     => self::date( $product->get_date_modified( 'edit' ) ),
+		);
+	}
+
+	/**
+	 * Attributes of a product.
+	 *
+	 * @param \WC_Product $product Product.
+	 * @return array<int, array<string, mixed>>
+	 */
+	private function product_attributes( \WC_Product $product ): array {
+		$attributes = array();
+
+		foreach ( $product->get_attributes( 'edit' ) as $attribute ) {
+			if ( ! $attribute instanceof \WC_Product_Attribute ) {
+				continue;
+			}
+
+			$common = array(
+				'visible'   => (bool) $attribute->get_visible(),
+				'variation' => (bool) $attribute->get_variation(),
+			);
+
+			$attributes[] = $attribute->is_taxonomy()
+				? array(
+					'attribute_id' => (int) $attribute->get_id(),
+					'name'         => $this->global_attribute_name( (int) $attribute->get_id() ) ?? $attribute->get_name(),
+					'term_ids'     => array_map( 'intval', $attribute->get_options() ),
+				) + $common
+				: array(
+					'name'    => $attribute->get_name(),
+					'options' => array_values( array_map( 'strval', $attribute->get_options() ) ),
+				) + $common;
+		}//end foreach
+
+		return $attributes;
+	}
+
+	/**
+	 * Variation record.
+	 *
+	 * @param \WC_Product_Variation $variation Variation.
+	 * @return array<string, mixed>
+	 */
+	private function variation_record( \WC_Product_Variation $variation ): array {
+		$price    = (string) $variation->get_regular_price( 'edit' );
+		$image_id = (int) $variation->get_image_id( 'edit' );
+
+		return array(
+			'id'            => $variation->get_id(),
+			'parent_id'     => $variation->get_parent_id(),
+			'enabled'       => 'publish' === $variation->get_status( 'edit' ),
+			'attributes'    => $this->variation_attributes( $variation ),
+			'sku'           => $variation->get_sku( 'edit' ),
+			'price_type'    => $this->mapper->price_type( $variation ),
+			'regular_price' => '' === $price ? null : $price,
+			'image_id'      => $image_id > 0 ? $image_id : null,
+			'date_created'  => self::date( $variation->get_date_created( 'edit' ) ),
+			'date_modified' => self::date( $variation->get_date_modified( 'edit' ) ),
+		);
+	}
+
+	/**
+	 * Attributes of a variation, in API form.
+	 *
+	 * A term slug that no longer exists is reported with `term_id` 0, so that the variation stays invalid instead of
+	 * being read as "any value".
+	 *
+	 * @param \WC_Product_Variation $variation Variation.
+	 * @return array<int, array<string, mixed>>
+	 */
+	private function variation_attributes( \WC_Product_Variation $variation ): array {
+		$parent            = wc_get_product( $variation->get_parent_id() );
+		$parent_attributes = $parent instanceof \WC_Product ? $parent->get_attributes( 'edit' ) : array();
+		$attributes        = array();
+
+		foreach ( $variation->get_attributes( 'edit' ) as $key => $value ) {
+			$value            = (string) $value;
+			$parent_attribute = $parent_attributes[ $key ] ?? null;
+
+			// The parent attribute says reliably whether the attribute is global; WooCommerce's taxonomy list is cached.
+			$is_global = $parent_attribute instanceof \WC_Product_Attribute ? $parent_attribute->is_taxonomy() : str_starts_with( $key, 'pa_' );
+
+			if ( $is_global ) {
+				$term         = '' === $value ? null : get_term_by( 'slug', $value, $key );
+				$attributes[] = array(
+					'attribute_id' => $parent_attribute instanceof \WC_Product_Attribute ? (int) $parent_attribute->get_id() : (int) wc_attribute_taxonomy_id_by_name( $key ),
+					'term_id'      => '' === $value ? null : ( $term instanceof \WP_Term ? (int) $term->term_id : 0 ),
+				);
+				continue;
+			}
+
+			$name   = $parent_attribute instanceof \WC_Product_Attribute ? $parent_attribute->get_name() : $key;
+			$option = '' === $value ? null : $value;
+
+			if ( null !== $option && $parent_attribute instanceof \WC_Product_Attribute ) {
+				foreach ( $parent_attribute->get_options() as $candidate ) {
+					if ( sanitize_title( $candidate ) === sanitize_title( $value ) ) {
+						$option = (string) $candidate;
+						break;
+					}
+				}
+			}
+
+			$attributes[] = array(
+				'name'   => $name,
+				'option' => $option,
+			);
+		}//end foreach
+
+		return $attributes;
+	}
+
+	/**
+	 * Applies validated fields to a product or a variation, then saves it.
+	 *
+	 * @param \WC_Product          $product Product or variation.
+	 * @param array<string, mixed> $changes Validated fields.
+	 * @return int Saved ID.
+	 * @throws Catalog_Error When WooCommerce refuses a value.
+	 */
+	private function save( \WC_Product $product, array $changes ): int {
+		try {
+			$this->apply( $product, $changes );
+
+			return (int) $product->save();
+		} catch ( \WC_Data_Exception $exception ) {
+			$field = 'product_invalid_sku' === $exception->getErrorCode() ? 'sku' : 'product';
+
+			throw Catalog_Error::validation( array( $field => array( $exception->getMessage() ) ) );
+		}
+	}
+
+	/**
+	 * Applies validated fields.
+	 *
+	 * @param \WC_Product          $product Product or variation.
+	 * @param array<string, mixed> $changes Validated fields.
+	 * @return void
+	 * @throws \WC_Data_Exception When WooCommerce refuses a value.
+	 */
+	private function apply( \WC_Product $product, array $changes ): void {
+		$setters = array(
+			'name'              => 'set_name',
+			'description'       => 'set_description',
+			'short_description' => 'set_short_description',
+			'status'            => 'set_status',
+			'sku'               => 'set_sku',
+			'gallery_ids'       => 'set_gallery_image_ids',
+			'category_ids'      => 'set_category_ids',
+		);
+
+		foreach ( $setters as $field => $setter ) {
+			if ( array_key_exists( $field, $changes ) ) {
+				$product->$setter( $changes[ $field ] );
+			}
+		}
+
+		if ( array_key_exists( 'image_id', $changes ) ) {
+			$product->set_image_id( $changes['image_id'] ?? '' );
+		}
+
+		if ( array_key_exists( 'attributes', $changes ) ) {
+			if ( $product instanceof \WC_Product_Variation ) {
+				$product->set_attributes( $this->wc_variation_attributes( $changes['attributes'] ) );
+			} else {
+				$product->set_attributes( $this->wc_product_attributes( $changes['attributes'] ) );
+			}
+		}
+
+		// The mode is written on every explicit save, including for products whose mode was only deduced so far.
+		if ( array_key_exists( 'price_type', $changes ) ) {
+			$product->update_meta_data( Price_Type::META_KEY, $changes['price_type'] );
+		}
+
+		if ( array_key_exists( 'regular_price', $changes ) ) {
+			$product->set_regular_price( $changes['regular_price'] ?? '' );
+		}
+	}
+
+	/**
+	 * Converts product attributes to WooCommerce objects.
+	 *
+	 * @param array<int, array<string, mixed>> $attributes Validated attributes.
+	 * @return \WC_Product_Attribute[]
+	 */
+	private function wc_product_attributes( array $attributes ): array {
+		$objects = array();
+
+		foreach ( array_values( $attributes ) as $position => $attribute ) {
+			$object = new \WC_Product_Attribute();
+
+			if ( isset( $attribute['attribute_id'] ) ) {
+				$object->set_id( $attribute['attribute_id'] );
+				$object->set_name( wc_attribute_taxonomy_name_by_id( $attribute['attribute_id'] ) );
+				$object->set_options( $attribute['term_ids'] );
+			} else {
+				$object->set_id( 0 );
+				$object->set_name( $attribute['name'] );
+				$object->set_options( $attribute['options'] );
+			}
+
+			$object->set_position( $position );
+			$object->set_visible( $attribute['visible'] );
+			$object->set_variation( $attribute['variation'] );
+			$objects[] = $object;
+		}
+
+		return $objects;
+	}
+
+	/**
+	 * Converts variation attributes to the WooCommerce key => value form ('' meaning any value).
+	 *
+	 * @param array<int, array<string, mixed>> $attributes Validated variation attributes.
+	 * @return array<string, string>
+	 */
+	private function wc_variation_attributes( array $attributes ): array {
+		$values = array();
+
+		foreach ( $attributes as $attribute ) {
+			if ( array_key_exists( 'attribute_id', $attribute ) ) {
+				$taxonomy = wc_attribute_taxonomy_name_by_id( $attribute['attribute_id'] );
+				$term     = null === $attribute['term_id'] ? null : get_term( $attribute['term_id'], $taxonomy );
+
+				$values[ $taxonomy ] = $term instanceof \WP_Term ? $term->slug : '';
+				continue;
+			}
+
+			$values[ sanitize_title( $attribute['name'] ) ] = (string) ( $attribute['option'] ?? '' );
+		}
+
+		return $values;
+	}
+
+	/**
+	 * Formats a date as ISO 8601 in UTC.
+	 *
+	 * @param \WC_DateTime|null $date Date.
+	 * @return string|null
+	 */
+	private static function date( ?\WC_DateTime $date ): ?string {
+		return null === $date ? null : gmdate( 'Y-m-d\TH:i:s\Z', $date->getTimestamp() );
+	}
+}

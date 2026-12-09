@@ -38,3 +38,4 @@ tests_add_filter(
 require $madacommerce_tests_dir . '/includes/bootstrap.php';
 
 require __DIR__ . '/ProductFactory.php';
+require __DIR__ . '/ApiRequests.php';

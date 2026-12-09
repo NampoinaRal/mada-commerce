@@ -11,7 +11,12 @@ use MadaCommerce\Admin\Admin_Notices;
 use MadaCommerce\Admin\Product_Compatibility_Column;
 use MadaCommerce\Admin\Setup_Screen;
 use MadaCommerce\Admin\Shop_Menu;
+use MadaCommerce\Api\Products_Controller;
+use MadaCommerce\Api\Rest_Api;
+use MadaCommerce\Api\System_Controller;
+use MadaCommerce\Api\Variations_Controller;
 use MadaCommerce\Catalog\Catalog_Engine;
+use MadaCommerce\Catalog\Product_Service;
 use MadaCommerce\Core\Upgrader;
 use MadaCommerce\Permissions\Permission_Service;
 use MadaCommerce\System\System_Status;
@@ -24,6 +29,7 @@ use MadaCommerce\WooCommerce\Purchase_Blocker;
 use MadaCommerce\WooCommerce\Setup_Wizard;
 use MadaCommerce\WooCommerce\Stock_Neutralizer;
 use MadaCommerce\WooCommerce\WooCommerce_Adapter;
+use MadaCommerce\WooCommerce\WooCommerce_Product_Store;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -63,6 +69,13 @@ final class Plugin {
 	 * @var Catalog_Engine
 	 */
 	private Catalog_Engine $catalog_engine;
+
+	/**
+	 * Product service.
+	 *
+	 * @var Product_Service
+	 */
+	private Product_Service $product_service;
 
 	/**
 	 * Member repository.
@@ -115,6 +128,8 @@ final class Plugin {
 		$this->permissions    = new Permission_Service( $this->members );
 		$this->ownership      = new Ownership_Service( $this->members );
 		$this->system_status  = new System_Status( $this->catalog_engine, $this->members );
+
+		$this->product_service = new Product_Service( new WooCommerce_Product_Store( $this->product_mapper ), $this->catalog_engine );
 	}
 
 	/**
@@ -140,6 +155,12 @@ final class Plugin {
 		( new Stock_Neutralizer() )->register();
 		( new Customer_Accounts() )->register();
 		( new Price_Display( $this->product_mapper ) )->register();
+
+		( new Rest_Api(
+			new Products_Controller( $this->product_service, $this->members, $this->system_status ),
+			new Variations_Controller( $this->product_service, $this->members, $this->system_status ),
+			new System_Controller( $this->members, $this->system_status )
+		) )->register();
 
 		if ( is_admin() ) {
 			( new Setup_Wizard() )->register();
@@ -182,6 +203,15 @@ final class Plugin {
 	 */
 	public function catalog_engine(): Catalog_Engine {
 		return $this->catalog_engine;
+	}
+
+	/**
+	 * Returns the product service.
+	 *
+	 * @return Product_Service
+	 */
+	public function product_service(): Product_Service {
+		return $this->product_service;
 	}
 
 	/**
