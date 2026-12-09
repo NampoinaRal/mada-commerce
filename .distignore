@@ -1,0 +1,21 @@
+# Files excluded from the release archive.
+# vendor/ is included: the release is built with "composer install --no-dev".
+/.git
+/.github
+/node_modules
+/tests
+/coverage
+.distignore
+.editorconfig
+.gitignore
+.wp-env.json
+.wp-env.override.json
+.phpunit.result.cache
+composer.json
+composer.lock
+package.json
+package-lock.json
+phpcs.xml.dist
+phpunit.xml.dist
+CONTRIBUTING.md
+CODE_OF_CONDUCT.md

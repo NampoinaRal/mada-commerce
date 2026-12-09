@@ -1,0 +1,52 @@
+# MadaCommerce
+
+MadaCommerce is an open source WordPress plugin that helps Malagasy merchants put their catalogue online and receive requests from buyers, without imposing a classic e-commerce checkout.
+
+Buyers browse the catalogue, build a **contact cart**, and send their selection to the seller through WhatsApp or Messenger. Negotiation, payment and delivery stay between the seller and the buyer.
+
+> **Status:** early development (Phase 1 — core). Not ready for production use.
+
+## Principles
+
+- One WordPress installation = one shop = one seller. WordPress Multisite and multi-vendor marketplaces are not supported.
+- WooCommerce is the catalogue data engine only. Its purchase flow (cart, checkout, payment) is disabled.
+- Prices are in Malagasy ariary (MGA), whole numbers, either fixed or "price on request".
+- Shop members have business roles (**Owner**, **Collaborator**) that are distinct from WordPress roles. A WordPress administrator never becomes Owner automatically.
+- No SaaS, no account with the author, no external service.
+
+## Requirements
+
+| Component | Minimum | Tested up to |
+|---|---|---|
+| PHP | 8.5 | 8.6 |
+| WordPress | 7.1 | 7.2 |
+| WooCommerce | 11.2 | 11.3 |
+
+WooCommerce must be configured with the **MGA** currency and **0** price decimals. MadaCommerce reports any mismatch but never changes WooCommerce settings itself.
+
+## Installation
+
+1. Download the archive from the GitHub Releases page.
+2. In WordPress, go to **Plugins > Add New > Upload Plugin** and upload the archive.
+3. Activate WooCommerce, then MadaCommerce.
+4. Go to **Settings > MadaCommerce** and designate the first shop Owner.
+
+## Development
+
+Requirements: PHP 8.5, Composer, Node.js 22+, Docker.
+
+```bash
+composer install          # PHP dev tools and autoloader
+npm install               # wp-env
+npm run env:start         # WordPress 7.1 + WooCommerce 11.2 at http://localhost:8888 (admin / password)
+
+composer lint             # WordPress Coding Standards
+composer test:unit        # pure PHP unit tests
+npm run test:integration  # WordPress + WooCommerce integration tests (inside wp-env)
+```
+
+Project conventions, licensing and release rules are described in the project specification documents and in [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+MadaCommerce is free software, released under the [GNU General Public License v2 or later](LICENSE).

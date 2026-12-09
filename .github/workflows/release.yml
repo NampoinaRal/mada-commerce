@@ -1,0 +1,46 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build and publish the plugin archive
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          tools: composer
+          coverage: none
+
+      - name: Check that the tag matches the plugin version
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          grep -q "Version:              ${VERSION}$" mada-commerce.php
+          grep -q "define( 'MADACOMMERCE_VERSION', '${VERSION}' );" mada-commerce.php
+          grep -q "^Stable tag: ${VERSION}$" readme.txt
+
+      - name: Install production dependencies
+        run: composer install --no-dev --no-interaction --no-progress --optimize-autoloader
+
+      - name: Build the archive
+        run: |
+          mkdir -p dist/mada-commerce
+          rsync -a --exclude-from=.distignore --exclude=dist ./ dist/mada-commerce/
+          cd dist && zip -qr "mada-commerce-${GITHUB_REF_NAME#v}.zip" mada-commerce
+
+      - name: Publish the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" "dist/mada-commerce-${GITHUB_REF_NAME#v}.zip" \
+            --title "MadaCommerce ${GITHUB_REF_NAME#v}" \
+            --notes "See CHANGELOG.md for the changes in this version." \
+            --verify-tag

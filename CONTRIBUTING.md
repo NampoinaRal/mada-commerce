@@ -1,0 +1,63 @@
+# Contributing to MadaCommerce
+
+Thank you for your interest in MadaCommerce. This guide explains how to propose changes.
+
+## Before you start
+
+- Open an issue to discuss any new feature before writing code. The MVP scope is deliberately limited: features such as checkout, online payment, stock management or multi-vendor marketplaces are out of scope.
+- Bugs can be fixed directly through a pull request, with a test that reproduces the bug.
+- Security vulnerabilities must **not** be reported in public issues: follow [SECURITY.md](SECURITY.md).
+
+## Developer Certificate of Origin (DCO)
+
+Every commit must be signed off, which certifies that you wrote the code or have the right to submit it under the project licence ([DCO 1.1](https://developercertificate.org/)):
+
+```bash
+git commit -s -m "fix: reject prices with decimals"
+```
+
+This adds a `Signed-off-by: Your Name <your@email>` line. Pull requests with unsigned commits cannot be merged. No copyright assignment is required: your contribution stays yours, licensed under the [GPL v2 or later](LICENSE).
+
+## Workflow
+
+1. Fork the repository and create a branch from `main`: `feature/<topic>`, `fix/<topic>`, `docs/<topic>` or `chore/<topic>`.
+2. Write the code and its tests.
+3. Run the checks locally (see below).
+4. Open a pull request describing the goal, the specification it relates to, and the tests added.
+
+`main` is protected: a pull request needs passing CI and a review before it is merged.
+
+## Commit messages
+
+Use [Conventional Commits](https://www.conventionalcommits.org/): `feat:`, `fix:`, `docs:`, `test:`, `refactor:`, `chore:`, `ci:`. Mark breaking changes with `!` and a `BREAKING CHANGE:` footer. One commit, one intention.
+
+## Code conventions
+
+- PHP follows the [WordPress Coding Standards](https://developer.wordpress.org/coding-standards/wordpress-coding-standards/php/) (`WordPress-Extra`, `WordPress-Docs`).
+- Classes live in the `MadaCommerce\` namespace, one class per file named `class-{name}.php`.
+- Every global identifier (option, hook, meta key, capability, handle) is prefixed with `madacommerce_` (or `_madacommerce_` for private meta).
+- Code, comments and docblocks are written in English. User-facing strings use the `mada-commerce` text domain.
+- Validate and sanitise every input, escape every output as late as possible, and check a MadaCommerce capability before any action.
+- Never query WooCommerce tables directly and never modify WooCommerce: go through `MadaCommerce\WooCommerce\WooCommerce_Adapter`.
+
+## Running the checks
+
+```bash
+composer install
+npm install
+npm run env:start
+
+composer lint             # coding standards
+composer test:unit        # unit tests
+npm run test:integration  # integration tests (WordPress + WooCommerce)
+```
+
+A failing critical test (permissions, authentication, sessions, prices, catalogue, deletions) blocks the merge.
+
+## Changelog
+
+Add a line to the `Unreleased` section of [CHANGELOG.md](CHANGELOG.md) for every user-visible change.
+
+## Code of conduct
+
+This project follows the [Contributor Covenant](CODE_OF_CONDUCT.md).

@@ -1,0 +1,199 @@
+<?php
+/**
+ * Plugin bootstrap.
+ *
+ * @package MadaCommerce
+ */
+
+namespace MadaCommerce;
+
+use MadaCommerce\Admin\Admin_Notices;
+use MadaCommerce\Admin\Setup_Screen;
+use MadaCommerce\Admin\Shop_Menu;
+use MadaCommerce\Catalog\Catalog_Engine;
+use MadaCommerce\Core\Upgrader;
+use MadaCommerce\Permissions\Permission_Service;
+use MadaCommerce\System\System_Status;
+use MadaCommerce\Users\Member_Repository;
+use MadaCommerce\Users\Ownership_Service;
+use MadaCommerce\WooCommerce\WooCommerce_Adapter;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Wires the plugin services and registers their hooks.
+ *
+ * Services are plain objects created once per request. There is no container: the graph is small and explicit.
+ *
+ * @since 0.1.0
+ */
+final class Plugin {
+
+	/**
+	 * Single instance.
+	 *
+	 * @var Plugin|null
+	 */
+	private static ?Plugin $instance = null;
+
+	/**
+	 * Whether boot() already ran.
+	 *
+	 * @var bool
+	 */
+	private bool $booted = false;
+
+	/**
+	 * Catalogue engine (WooCommerce adapter).
+	 *
+	 * @var Catalog_Engine
+	 */
+	private Catalog_Engine $catalog_engine;
+
+	/**
+	 * Member repository.
+	 *
+	 * @var Member_Repository
+	 */
+	private Member_Repository $members;
+
+	/**
+	 * Permission service.
+	 *
+	 * @var Permission_Service
+	 */
+	private Permission_Service $permissions;
+
+	/**
+	 * Ownership service.
+	 *
+	 * @var Ownership_Service
+	 */
+	private Ownership_Service $ownership;
+
+	/**
+	 * Configuration diagnostic.
+	 *
+	 * @var System_Status
+	 */
+	private System_Status $system_status;
+
+	/**
+	 * Returns the plugin instance.
+	 *
+	 * @return Plugin
+	 */
+	public static function instance(): Plugin {
+		if ( null === self::$instance ) {
+			self::$instance = new self();
+		}
+
+		return self::$instance;
+	}
+
+	/**
+	 * Builds the service graph.
+	 */
+	private function __construct() {
+		$this->catalog_engine = new WooCommerce_Adapter();
+		$this->members        = new Member_Repository();
+		$this->permissions    = new Permission_Service( $this->members );
+		$this->ownership      = new Ownership_Service( $this->members );
+		$this->system_status  = new System_Status( $this->catalog_engine, $this->members );
+	}
+
+	/**
+	 * Registers the hooks. Safe to call more than once.
+	 *
+	 * @return void
+	 */
+	public function boot(): void {
+		if ( $this->booted ) {
+			return;
+		}
+		$this->booted = true;
+
+		add_action( 'before_woocommerce_init', array( $this, 'declare_woocommerce_compatibility' ) );
+		add_action( 'init', array( $this, 'load_textdomain' ) );
+		add_action( 'plugins_loaded', array( Upgrader::class, 'maybe_upgrade' ) );
+
+		// Business permissions do not depend on WooCommerce: they stay enforced even when the catalogue is unavailable.
+		$this->permissions->register();
+
+		if ( is_admin() ) {
+			( new Setup_Screen( $this->ownership, $this->members, $this->system_status ) )->register();
+			( new Shop_Menu( $this->system_status ) )->register();
+			( new Admin_Notices( $this->system_status ) )->register();
+		}
+	}
+
+	/**
+	 * Declares compatibility with WooCommerce features MadaCommerce does not interfere with.
+	 *
+	 * MadaCommerce never reads or writes orders, so it is compatible with High-Performance Order Storage.
+	 *
+	 * @return void
+	 */
+	public function declare_woocommerce_compatibility(): void {
+		if ( class_exists( \Automattic\WooCommerce\Utilities\FeaturesUtil::class ) ) {
+			\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', MADACOMMERCE_FILE, true );
+			\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'cart_checkout_blocks', MADACOMMERCE_FILE, true );
+		}
+	}
+
+	/**
+	 * Loads translations shipped in the languages folder.
+	 *
+	 * The plugin is not distributed on WordPress.org for the MVP, so translations are not loaded automatically.
+	 *
+	 * @return void
+	 */
+	public function load_textdomain(): void {
+		load_plugin_textdomain( 'mada-commerce', false, dirname( plugin_basename( MADACOMMERCE_FILE ) ) . '/languages' );
+	}
+
+	/**
+	 * Returns the catalogue engine.
+	 *
+	 * @return Catalog_Engine
+	 */
+	public function catalog_engine(): Catalog_Engine {
+		return $this->catalog_engine;
+	}
+
+	/**
+	 * Returns the member repository.
+	 *
+	 * @return Member_Repository
+	 */
+	public function members(): Member_Repository {
+		return $this->members;
+	}
+
+	/**
+	 * Returns the permission service.
+	 *
+	 * @return Permission_Service
+	 */
+	public function permissions(): Permission_Service {
+		return $this->permissions;
+	}
+
+	/**
+	 * Returns the ownership service.
+	 *
+	 * @return Ownership_Service
+	 */
+	public function ownership(): Ownership_Service {
+		return $this->ownership;
+	}
+
+	/**
+	 * Returns the configuration diagnostic.
+	 *
+	 * @return System_Status
+	 */
+	public function system_status(): System_Status {
+		return $this->system_status;
+	}
+}

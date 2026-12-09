@@ -1,0 +1,16 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/wp-env.json",
+	"core": "WordPress/WordPress#7.1",
+	"phpVersion": "8.5",
+	"plugins": [
+		"https://downloads.wordpress.org/plugin/woocommerce.11.2.1.zip",
+		"."
+	],
+	"config": {
+		"WP_DEBUG": true,
+		"SCRIPT_DEBUG": true
+	},
+	"lifecycleScripts": {
+		"afterStart": "npx wp-env run cli wp option update woocommerce_currency MGA && npx wp-env run cli wp option update woocommerce_price_num_decimals 0"
+	}
+}
