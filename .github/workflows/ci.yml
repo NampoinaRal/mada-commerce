@@ -53,13 +53,9 @@ jobs:
           # Minimum supported versions.
           - wp: '7.1'
             wc: '11.2.1'
-            wc_zip: 'woocommerce.11.2.1.zip'
           # Latest stable versions.
           - wp: '7.2'
-            wc: 'latest stable'
-            # wp-env names the plugin folder after the zip without its version number, so the
-            # latest stable release must use the unversioned zip to be installed as "woocommerce".
-            wc_zip: 'woocommerce.zip'
+            wc: 'latest'
     steps:
       - uses: actions/checkout@v4
       - uses: shivammathur/setup-php@v2
@@ -73,13 +69,25 @@ jobs:
           cache: npm
       - run: composer install --no-interaction --no-progress
       - run: npm ci
+      # The unversioned woocommerce.zip serves the development version (betas included), which is not
+      # supported: ask WordPress.org for the current stable release. A versioned zip is also installed
+      # as "woocommerce", because wp-env strips the version number from the folder name.
+      - name: Resolve the WooCommerce version
+        id: wc
+        run: |
+          version='${{ matrix.wc }}'
+          if [ "$version" = 'latest' ]; then
+            version=$(curl -fsSL https://api.wordpress.org/plugins/info/1.0/woocommerce.json | jq -r .version)
+          fi
+          echo "Testing WooCommerce $version"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
       - name: Select WordPress and WooCommerce versions
         run: |
           cat > .wp-env.override.json <<EOF
           {
             "core": "WordPress/WordPress#${{ matrix.wp }}",
             "plugins": [
-              "https://downloads.wordpress.org/plugin/${{ matrix.wc_zip }}",
+              "https://downloads.wordpress.org/plugin/woocommerce.${{ steps.wc.outputs.version }}.zip",
               "."
             ]
           }
