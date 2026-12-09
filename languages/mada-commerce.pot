@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-09T16:31:50+00:00\n"
+"POT-Creation-Date: 2026-12-09T17:26:59+00:00\n"
 "Project-Id-Version: MadaCommerce 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/mada-commerce\n"
 "X-Domain: mada-commerce\n"
@@ -16,12 +16,12 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: mada-commerce.php:3
-#: admin/class-admin-app.php:96
-#: admin/class-admin-app.php:97
-#: admin/class-admin-app.php:162
+#: admin/class-admin-app.php:106
+#: admin/class-admin-app.php:107
+#: admin/class-admin-app.php:172
 #: admin/class-product-compatibility-column.php:64
 #: admin/class-setup-screen.php:100
-#: admin/js/build/index.js:27
+#: admin/js/build/index.js:43
 msgid "MadaCommerce"
 msgstr ""
 
@@ -44,11 +44,22 @@ msgstr ""
 msgid "Catalogue"
 msgstr ""
 
-#: admin/class-admin-app.php:160
+#: admin/class-admin-app.php:87
+#: admin/js/build/index.js:3
+#: admin/js/build/index.js:44
+msgid "Settings"
+msgstr ""
+
+#: admin/class-admin-app.php:92
+#: admin/js/build/index.js:44
+msgid "Members"
+msgstr ""
+
+#: admin/class-admin-app.php:170
 msgid "The MadaCommerce screens need JavaScript."
 msgstr ""
 
-#: admin/class-admin-app.php:163
+#: admin/class-admin-app.php:173
 msgid "The MadaCommerce screens are missing from this copy of the plugin. Install the plugin from its release archive, or run \"npm run build\" in a development copy."
 msgstr ""
 
@@ -218,12 +229,12 @@ msgid "Save"
 msgstr ""
 
 #: admin/class-status-table.php:35
-#: admin/js/build/index.js:27
+#: admin/js/build/index.js:33
 msgid "OK"
 msgstr ""
 
 #: admin/class-status-table.php:35
-#: admin/js/build/index.js:27
+#: admin/js/build/index.js:33
 msgid "To fix"
 msgstr ""
 
@@ -584,12 +595,12 @@ msgid "MadaCommerce requires WooCommerce %s or later."
 msgstr ""
 
 #: includes/permissions/class-roles.php:57
-#: admin/js/build/index.js:27
+#: admin/js/build/index.js:33
 msgid "Owner"
 msgstr ""
 
 #: includes/permissions/class-roles.php:59
-#: admin/js/build/index.js:27
+#: admin/js/build/index.js:33
 msgid "Collaborator"
 msgstr ""
 
@@ -927,6 +938,8 @@ msgstr ""
 #: admin/js/build/index.js:9
 #: admin/js/build/index.js:11
 #: admin/js/build/index.js:19
+#: admin/js/build/index.js:30
+#: admin/js/build/index.js:33
 msgid "Cancel"
 msgstr ""
 
@@ -944,6 +957,7 @@ msgstr ""
 #: admin/js/build/index.js:16
 #: admin/js/build/index.js:20
 #: admin/js/build/index.js:25
+#: admin/js/build/index.js:43
 msgid "Name"
 msgstr ""
 
@@ -1056,10 +1070,6 @@ msgstr ""
 #: admin/js/build/index.js:25
 #: admin/js/build/index.js:26
 msgid "Delete"
-msgstr ""
-
-#: admin/js/build/index.js:3
-msgid "Settings"
 msgstr ""
 
 #: admin/js/build/index.js:3
@@ -1690,10 +1700,14 @@ msgid "Name, description or reference"
 msgstr ""
 
 #: admin/js/build/index.js:25
+#: admin/js/build/index.js:30
+#: admin/js/build/index.js:43
 msgid "Status"
 msgstr ""
 
 #: admin/js/build/index.js:25
+#: admin/js/build/index.js:30
+#: admin/js/build/index.js:43
 msgid "All"
 msgstr ""
 
@@ -1737,20 +1751,331 @@ msgstr ""
 msgid "View"
 msgstr ""
 
-#. translators: 1: member name, 2: role, such as Owner.
+#: admin/js/build/index.js:27
+msgid "Active"
+msgstr ""
+
+#: admin/js/build/index.js:27
+msgid "Deactivated"
+msgstr ""
+
+#: admin/js/build/index.js:27
+msgid "Waiting for an answer"
+msgstr ""
+
+#: admin/js/build/index.js:27
+msgid "Accepted"
+msgstr ""
+
+#: admin/js/build/index.js:27
+msgid "Expired"
+msgstr ""
+
+#: admin/js/build/index.js:27
+msgid "Cancelled"
+msgstr ""
+
+#. translators: %s: email address.
 #: admin/js/build/index.js:28
+#, js-format
+msgid "Invitation sent again to %s. The previous link no longer works."
+msgstr ""
+
+#. translators: %s: email address.
+#: admin/js/build/index.js:29
+#, js-format
+msgid "Invitation sent to %s."
+msgstr ""
+
+#. translators: %s: email address.
+#: admin/js/build/index.js:30
+#, js-format
+msgid "The invitation to %s is saved, but the email could not be sent. Check that the site can send emails, then resend it."
+msgstr ""
+
+#: admin/js/build/index.js:30
+msgid "No invitation has this status."
+msgstr ""
+
+#: admin/js/build/index.js:30
+msgid "No invitation yet. Invite a collaborator to manage the catalogue with you."
+msgstr ""
+
+#: admin/js/build/index.js:30
+#: admin/js/build/index.js:43
+msgid "Email"
+msgstr ""
+
+#: admin/js/build/index.js:30
+msgid "Sent"
+msgstr ""
+
+#: admin/js/build/index.js:30
+msgid "Invited by"
+msgstr ""
+
+#: admin/js/build/index.js:30
+msgid "Resend"
+msgstr ""
+
+#. translators: %s: date.
+#: admin/js/build/index.js:31
+#, js-format
+msgid "Valid until %s"
+msgstr ""
+
+#. translators: %s: email address.
+#: admin/js/build/index.js:32
+#, js-format
+msgid "Cancel the invitation to %s?"
+msgstr ""
+
+#: admin/js/build/index.js:32
+msgid "The link in the email will no longer work. You can invite this address again later."
+msgstr ""
+
+#: admin/js/build/index.js:32
+msgid "Cancel the invitation"
+msgstr ""
+
+#. translators: %s: email address.
+#: admin/js/build/index.js:33
+#, js-format
+msgid "Invitation to %s cancelled. Its link no longer works."
+msgstr ""
+
+#: admin/js/build/index.js:33
+#: admin/js/build/index.js:44
+msgid "Invite a collaborator"
+msgstr ""
+
+#: admin/js/build/index.js:33
+msgid "The person receives an email with a link valid for seven days. They join as a Collaborator: they manage the catalogue, not the settings or the members."
+msgstr ""
+
+#: admin/js/build/index.js:33
+msgid "Email address"
+msgstr ""
+
+#: admin/js/build/index.js:33
+msgid "Send the invitation"
+msgstr ""
+
+#. translators: %s: member name.
+#: admin/js/build/index.js:34
+#, js-format
+msgid "Make %s an Owner?"
+msgstr ""
+
+#: admin/js/build/index.js:34
+msgid "Owners manage the settings and the members, including the other Owners."
+msgstr ""
+
+#: admin/js/build/index.js:34
+#: admin/js/build/index.js:43
+msgid "Make Owner"
+msgstr ""
+
+#. translators: %s: member name.
+#: admin/js/build/index.js:35
+#, js-format
+msgid "%s is now an Owner."
+msgstr ""
+
+#. translators: %s: member name.
+#: admin/js/build/index.js:36
+#, js-format
+msgid "Make %s a Collaborator?"
+msgstr ""
+
+#: admin/js/build/index.js:36
+msgid "Collaborators keep the catalogue, but no longer manage the settings or the members."
+msgstr ""
+
+#: admin/js/build/index.js:36
+#: admin/js/build/index.js:43
+msgid "Make Collaborator"
+msgstr ""
+
+#. translators: %s: member name.
+#: admin/js/build/index.js:37
+#, js-format
+msgid "%s is now a Collaborator."
+msgstr ""
+
+#. translators: %s: member name.
+#: admin/js/build/index.js:38
+#, js-format
+msgid "Deactivate %s?"
+msgstr ""
+
+#: admin/js/build/index.js:38
+msgid "They can no longer use MadaCommerce, on this site or in the app, until you reactivate them. They are logged out of the app now."
+msgstr ""
+
+#: admin/js/build/index.js:38
+#: admin/js/build/index.js:43
+msgid "Deactivate"
+msgstr ""
+
+#. translators: %s: member name.
+#: admin/js/build/index.js:39
+#, js-format
+msgid "%s is deactivated."
+msgstr ""
+
+#. translators: %s: member name.
+#: admin/js/build/index.js:40
+#, js-format
+msgid "Reactivate %s?"
+msgstr ""
+
+#: admin/js/build/index.js:40
+msgid "They get back the access of their role."
+msgstr ""
+
+#: admin/js/build/index.js:40
+#: admin/js/build/index.js:43
+msgid "Reactivate"
+msgstr ""
+
+#. translators: %s: member name.
+#: admin/js/build/index.js:41
+#, js-format
+msgid "%s is reactivated."
+msgstr ""
+
+#. translators: %s: member name.
+#: admin/js/build/index.js:42
+#, js-format
+msgid "Revoke the access of %s?"
+msgstr ""
+
+#: admin/js/build/index.js:42
+msgid "They leave the shop and are logged out of the app. Their WordPress account and the products they created are kept. To give them access again, invite them."
+msgstr ""
+
+#: admin/js/build/index.js:42
+#: admin/js/build/index.js:43
+msgid "Revoke the access"
+msgstr ""
+
+#. translators: %s: member name.
+#: admin/js/build/index.js:43
+#, js-format
+msgid "%s no longer has access to the shop."
+msgstr ""
+
+#: admin/js/build/index.js:43
+msgid "Search members"
+msgstr ""
+
+#: admin/js/build/index.js:43
+msgid "Name or email"
+msgstr ""
+
+#: admin/js/build/index.js:43
+msgid "Role"
+msgstr ""
+
+#: admin/js/build/index.js:43
+msgid "No member matches these filters."
+msgstr ""
+
+#: admin/js/build/index.js:43
+msgid "No member yet."
+msgstr ""
+
+#: admin/js/build/index.js:43
+msgid "You"
+msgstr ""
+
+#. translators: 1: member name, 2: role, such as Owner.
+#: admin/js/build/index.js:44
 #, js-format
 msgid "Hello %1$s. You are connected as %2$s."
 msgstr ""
 
-#: admin/js/build/index.js:28
+#: admin/js/build/index.js:44
 msgid "Configuration status"
 msgstr ""
 
-#: admin/js/build/index.js:28
+#: admin/js/build/index.js:44
 msgid "The catalogue is unavailable until the site administrator fixes the configuration below."
 msgstr ""
 
-#: admin/js/build/index.js:28
+#: admin/js/build/index.js:44
+msgid "The settings are not saved. Leave anyway?"
+msgstr ""
+
+#: admin/js/build/index.js:44
+msgid "No contact channel is enabled: buyers cannot send their selection. Enable WhatsApp or Messenger below."
+msgstr ""
+
+#: admin/js/build/index.js:44
+msgid "Settings saved."
+msgstr ""
+
+#: admin/js/build/index.js:44
+msgid "Shop"
+msgstr ""
+
+#: admin/js/build/index.js:44
+msgid "Shop name"
+msgstr ""
+
+#: admin/js/build/index.js:44
+msgid "Shown to buyers in the message that sends their selection."
+msgstr ""
+
+#: admin/js/build/index.js:44
+msgid "WhatsApp"
+msgstr ""
+
+#: admin/js/build/index.js:44
+msgid "Buyers can send their selection on WhatsApp"
+msgstr ""
+
+#: admin/js/build/index.js:44
+msgid "WhatsApp number"
+msgstr ""
+
+#: admin/js/build/index.js:44
+msgid "International format, with the country code: for example 261 34 00 000 00."
+msgstr ""
+
+#: admin/js/build/index.js:44
+msgid "Try the saved number"
+msgstr ""
+
+#: admin/js/build/index.js:44
+msgid "Messenger"
+msgstr ""
+
+#: admin/js/build/index.js:44
+msgid "Buyers can send their selection on Messenger"
+msgstr ""
+
+#: admin/js/build/index.js:44
+msgid "Messenger link"
+msgstr ""
+
+#: admin/js/build/index.js:44
+msgid "The link of your Facebook page on Messenger, for example https://m.me/your-page."
+msgstr ""
+
+#: admin/js/build/index.js:44
+msgid "Try the saved link"
+msgstr ""
+
+#: admin/js/build/index.js:44
+msgid "Save the settings"
+msgstr ""
+
+#: admin/js/build/index.js:44
+msgid "Invitations"
+msgstr ""
+
+#: admin/js/build/index.js:44
 msgid "This screen is not available. Reload the page."
 msgstr ""

@@ -73,15 +73,25 @@ final class Admin_App {
 	 */
 	public static function pages(): array {
 		return array(
-			self::PAGE_SLUG        => array(
+			self::PAGE_SLUG         => array(
 				'title'      => __( 'Overview', 'mada-commerce' ),
 				'capability' => Capabilities::ACCESS,
 				'screen'     => 'overview',
 			),
-			'madacommerce-catalog' => array(
+			'madacommerce-catalog'  => array(
 				'title'      => __( 'Catalogue', 'mada-commerce' ),
 				'capability' => Capabilities::MANAGE_CATALOG,
 				'screen'     => 'catalog',
+			),
+			'madacommerce-settings' => array(
+				'title'      => __( 'Settings', 'mada-commerce' ),
+				'capability' => Capabilities::MANAGE_SETTINGS,
+				'screen'     => 'settings',
+			),
+			'madacommerce-members'  => array(
+				'title'      => __( 'Members', 'mada-commerce' ),
+				'capability' => Capabilities::MANAGE_MEMBERS,
+				'screen'     => 'members',
 			),
 		);
 	}

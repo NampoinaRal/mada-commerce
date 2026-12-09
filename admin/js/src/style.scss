@@ -369,3 +369,26 @@
 .madacommerce-editor .components-card__header {
 	gap: 8px;
 }
+
+.madacommerce-settings {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	max-width: 760px;
+
+	.components-card__body > * + * {
+		margin-top: 12px;
+	}
+}
+
+.madacommerce-form-buttons.is-start {
+	justify-content: flex-start;
+}
+
+.madacommerce-members,
+.madacommerce-invitations {
+
+	.madacommerce-badge {
+		margin-left: 8px;
+	}
+}

@@ -43,14 +43,49 @@ final class AdminAppTest extends WP_UnitTestCase {
 		return array_column( $GLOBALS['submenu'][ Admin_App::PAGE_SLUG ] ?? array(), 2 );
 	}
 
-	public function test_every_active_member_gets_the_overview_and_the_catalogue(): void {
-		foreach ( array( Roles::OWNER, Roles::COLLABORATOR ) as $role ) {
+	public function test_owners_get_every_page_and_collaborators_only_the_catalogue(): void {
+		$expected = array(
+			Roles::OWNER        => array( Admin_App::PAGE_SLUG, 'madacommerce-catalog', 'madacommerce-settings', 'madacommerce-members' ),
+			Roles::COLLABORATOR => array( Admin_App::PAGE_SLUG, 'madacommerce-catalog' ),
+		);
+
+		foreach ( $expected as $role => $slugs ) {
 			$GLOBALS['submenu'] = array();
 			$this->act_as_member( $role );
 			$this->app->add_menu();
 
-			$this->assertSame( array( Admin_App::PAGE_SLUG, 'madacommerce-catalog' ), $this->submenu_slugs(), $role );
+			$this->assertSame( $slugs, $this->submenu_slugs(), $role );
 		}
+	}
+
+	public function test_the_settings_and_members_pages_load_their_screens(): void {
+		if ( ! file_exists( MADACOMMERCE_PATH . 'admin/js/build/index.asset.php' ) ) {
+			$this->markTestSkipped( 'Run "npm run build" first.' );
+		}
+
+		$this->act_as_member( Roles::OWNER );
+		$this->app->add_menu();
+
+		foreach ( array(
+			'madacommerce-settings' => 'settings',
+			'madacommerce-members'  => 'members',
+		) as $slug => $screen ) {
+			$GLOBALS['wp_scripts'] = null;
+			$this->app->enqueue( get_plugin_page_hookname( $slug, Admin_App::PAGE_SLUG ) );
+
+			$inline = implode( '', wp_scripts()->get_data( Admin_App::SCRIPT_HANDLE, 'before' ) );
+			$this->assertStringContainsString( '"screen":"' . $screen . '"', $inline, $slug );
+		}
+	}
+
+	public function test_a_collaborator_cannot_load_the_owner_pages(): void {
+		$this->act_as_member( Roles::OWNER );
+		$this->app->add_menu();
+		$this->act_as_member( Roles::COLLABORATOR );
+
+		$this->app->enqueue( get_plugin_page_hookname( 'madacommerce-members', Admin_App::PAGE_SLUG ) );
+
+		$this->assertFalse( wp_script_is( Admin_App::SCRIPT_HANDLE, 'enqueued' ) );
 	}
 
 	public function test_the_catalogue_page_loads_the_catalogue_screen(): void {
