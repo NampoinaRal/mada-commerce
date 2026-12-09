@@ -43,6 +43,21 @@ jobs:
       - run: composer install --no-interaction --no-progress
       - run: composer test:unit
 
+  javascript:
+    name: Admin screens (lint, tests, build)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run lint:js
+      - run: npm run lint:style
+      - run: npm run test:js
+      - run: npm run build
+
   integration:
     name: Integration (WP ${{ matrix.wp }}, WC ${{ matrix.wc }})
     runs-on: ubuntu-latest
@@ -69,6 +84,8 @@ jobs:
           cache: npm
       - run: composer install --no-interaction --no-progress
       - run: npm ci
+      # The admin tests check that the built application is loaded.
+      - run: npm run build
       # The unversioned woocommerce.zip serves the development version (betas included), which is not
       # supported: ask WordPress.org for the current stable release. A versioned zip is also installed
       # as "woocommerce", because wp-env strips the version number from the folder name.

@@ -30,6 +30,17 @@ jobs:
       - name: Install production dependencies
         run: composer install --no-dev --no-interaction --no-progress --optimize-autoloader
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Build the admin screens
+        run: |
+          npm ci
+          npm run build
+          test -f admin/js/build/index.asset.php
+
       - name: Build the archive
         run: |
           mkdir -p dist/mada-commerce

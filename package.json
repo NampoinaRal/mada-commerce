@@ -5,12 +5,35 @@
 	"description": "WordPress plugin: product catalogue and contact cart for Malagasy merchants.",
 	"license": "GPL-2.0-or-later",
 	"scripts": {
+		"build": "wp-scripts build admin/js/src/index.jsx --output-path=admin/js/build",
+		"start": "wp-scripts start admin/js/src/index.jsx --output-path=admin/js/build",
+		"lint:js": "wp-scripts lint-js admin/js/src",
+		"lint:style": "wp-scripts lint-style \"admin/js/src/**/*.scss\"",
+		"format": "wp-scripts format admin/js/src",
+		"test:js": "wp-scripts test-unit-js",
+		"test:js:watch": "wp-scripts test-unit-js --watch",
 		"env:start": "wp-env start",
 		"env:stop": "wp-env stop",
 		"env:reset": "wp-env clean all",
-		"test:integration": "wp-env run tests-cli --env-cwd=wp-content/plugins/mada-commerce vendor/bin/phpunit --testsuite integration"
+		"test:integration": "wp-env run tests-cli --env-cwd=wp-content/plugins/mada-commerce vendor/bin/phpunit --testsuite integration",
+		"i18n:pot": "npm run build && wp-env run cli --env-cwd=wp-content/plugins/mada-commerce wp i18n make-pot . languages/mada-commerce.pot --exclude=vendor,node_modules,tests,admin/js/src"
 	},
 	"devDependencies": {
-		"@wordpress/env": "^12.3.0"
+		"@testing-library/dom": "^10.4.2",
+		"@testing-library/jest-dom": "^8.0.0",
+		"@testing-library/react": "^16.3.3",
+		"@testing-library/user-event": "^14.6.14",
+		"@vitejs/plugin-react-swc": "^4.3.3",
+		"@wordpress/api-fetch": "^8.3.0",
+		"@wordpress/components": "^45.1.0",
+		"@wordpress/element": "^10.3.0",
+		"@wordpress/env": "^12.3.0",
+		"@wordpress/i18n": "^7.3.0",
+		"@wordpress/icons": "^21.1.0",
+		"@wordpress/scripts": "^37.3.0",
+		"@wordpress/url": "^5.3.0",
+		"jsdom": "^26.1.0",
+		"vite": "^8.4.2",
+		"vitest": "^5.1.2"
 	}
 }

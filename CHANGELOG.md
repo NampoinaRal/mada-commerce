@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- WordPress Admin application in React, built with `@wordpress/scripts` and loaded only on the MadaCommerce pages: an "Overview" page for every active member shows their role, the configuration status and the screens they can open. Each page requires a MadaCommerce capability.
+- API client of the admin screens: response envelope, ETag and `If-Match`, stable error codes, automatic renewal of an expired REST nonce, and error notices offering to reload after a conflict or to try again after a network failure.
+- Admin screens tests with Vitest and Testing Library; JavaScript and SCSS linting; CI job for the admin screens; release archive built with the compiled screens; `npm run i18n:pot` extracts the JavaScript strings from the built file.
+
 - REST API `madacommerce/v1` foundation: `data` / `meta` response envelope, stable error codes, `invalid_request` for malformed requests, `503 configuration_error` while the catalogue configuration is wrong, ETag / If-Match on PATCH and DELETE (`428` when missing, `412` when stale), and JSON schemas of the resources.
 - Access through the WordPress session (cookie + REST nonce): active Owners and Collaborators only; WordPress administrators without a business role are refused.
 - Products endpoints (`/products`, `/products/{id}`): list with pagination, search (name, descriptions, SKU including variation SKUs), filters (`status`, `type`, `category`, `price_type`) and ordering; creation as draft; partial update; move to trash. Every write enforces the catalogue rules: supported types, immutable type, MGA prices, price modes, categories, images, global and custom attributes, and publication of variable products only with a valid variation.
@@ -32,7 +36,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Business roles Owner and Collaborator stored in user metadata, with capabilities granted dynamically and never through WordPress roles.
 - Protection against deleting the WordPress account of the last active Owner.
 - Settings > MadaCommerce setup screen: first Owner designation, ownership recovery, "delete data on uninstall" option.
-- "MadaCommerce" menu for shop members showing the configuration status.
+- "MadaCommerce" menu for shop members.
 - WooCommerce adapter as the single entry point to WooCommerce; HPOS and cart/checkout blocks compatibility declared.
 - Activation, deactivation (scheduled tasks cleared, data kept) and opt-in uninstall cleanup (catalogue never deleted).
 - Data schema versioning with additive migrations.

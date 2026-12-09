@@ -47,9 +47,13 @@ composer install
 npm install
 npm run env:start
 
+npm run build             # admin screens (React)
+
 composer lint             # coding standards
 composer test:unit        # unit tests
 npm run test:integration  # integration tests (WordPress + WooCommerce)
+npm run lint:js           # JavaScript standards (and lint:style)
+npm run test:js           # admin screens tests (Vitest)
 ```
 
 A failing critical test (permissions, authentication, sessions, prices, catalogue, deletions) blocks the merge.
