@@ -8,6 +8,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- REST API `madacommerce/v1` foundation: `data` / `meta` response envelope, stable error codes, `invalid_request` for malformed requests, `503 configuration_error` while the catalogue configuration is wrong, ETag / If-Match on PATCH and DELETE (`428` when missing, `412` when stale), and JSON schemas of the resources.
+- Access through the WordPress session (cookie + REST nonce): active Owners and Collaborators only; WordPress administrators without a business role are refused.
+- Products endpoints (`/products`, `/products/{id}`): list with pagination, search (name, descriptions, SKU including variation SKUs), filters (`status`, `type`, `category`, `price_type`) and ordering; creation as draft; partial update; move to trash. Every write enforces the catalogue rules: supported types, immutable type, MGA prices, price modes, categories, images, global and custom attributes, and publication of variable products only with a valid variation.
+- Variations endpoints (`/products/{id}/variations`, `/products/{id}/variations/{variation_id}`): attributes checked against the product, own price mode and price, SKU and image; the last valid variation of a published product is protected (`409 last_variation_protected`).
+- Products changed outside MadaCommerce are readable with their compatibility report and can be deleted, but not modified (`422 product_incompatible`).
+- `GET /system/status`: configuration checks for every active member, available even when the catalogue is blocked.
 - Plugin bootstrap with Composer classmap autoloading and the `MadaCommerce\` namespace.
 - Requirement checks (PHP 8.5, WordPress 7.1, WooCommerce 11.2) at activation; WordPress Multisite is refused.
 - Configuration diagnostic: WooCommerce active and supported, MGA currency, 0 price decimals, plugin initialised, first Owner designated. Nothing is corrected automatically.

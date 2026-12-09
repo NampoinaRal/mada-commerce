@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-09T11:08:26+00:00\n"
+"POT-Creation-Date: 2026-12-09T12:14:05+00:00\n"
 "Project-Id-Version: MadaCommerce 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/mada-commerce\n"
 "X-Domain: mada-commerce\n"
@@ -212,6 +212,201 @@ msgstr ""
 
 #: admin/class-status-table.php:35
 msgid "To fix"
+msgstr ""
+
+#: includes/api/class-controller.php:102
+msgid "Authentication is required."
+msgstr ""
+
+#: includes/api/class-controller.php:108
+msgid "Your access to the shop is disabled."
+msgstr ""
+
+#: includes/api/class-controller.php:112
+msgid "You are not allowed to do this."
+msgstr ""
+
+#: includes/api/class-controller.php:118
+msgid "The shop is not configured correctly. Check the MadaCommerce status."
+msgstr ""
+
+#: includes/api/class-controller.php:194
+msgid "The request is invalid."
+msgstr ""
+
+#: includes/api/class-controller.php:219
+msgid "The body must be a JSON object."
+msgstr ""
+
+#: includes/api/class-controller.php:234
+msgid "The page must be a whole number from 1."
+msgstr ""
+
+#. translators: %d: maximum page size.
+#: includes/api/class-controller.php:239
+#, php-format
+msgid "The page size must be a whole number from 1 to %d."
+msgstr ""
+
+#: includes/api/class-controller.php:258
+msgid "Send the ETag of the resource in the If-Match header."
+msgstr ""
+
+#: includes/api/class-controller.php:266
+msgid "The resource was changed in the meantime. Reload it and try again."
+msgstr ""
+
+#. translators: %s: allowed values, separated by commas.
+#: includes/api/class-products-controller.php:233
+#, php-format
+msgid "Allowed values: %s."
+msgstr ""
+
+#: includes/api/class-products-controller.php:242
+msgid "The category must be a category ID."
+msgstr ""
+
+#: includes/catalog/class-catalog-error.php:66
+msgid "The submitted data is invalid."
+msgstr ""
+
+#: includes/catalog/class-catalog-error.php:76
+msgid "The requested resource does not exist."
+msgstr ""
+
+#: includes/catalog/class-catalog-error.php:88
+msgid "This product was changed outside MadaCommerce and no longer follows the catalogue rules. Fix it in WooCommerce first."
+msgstr ""
+
+#: includes/catalog/class-catalog-error.php:102
+msgid "A variable product needs at least one valid variation before it can be published."
+msgstr ""
+
+#: includes/catalog/class-product-service.php:100
+msgid "The type must be \"simple\" or \"variable\"."
+msgstr ""
+
+#: includes/catalog/class-product-service.php:105
+#: includes/catalog/class-product-service.php:460
+msgid "The name is required."
+msgstr ""
+
+#: includes/catalog/class-product-service.php:145
+msgid "The type of a product cannot be changed. Create a new product instead."
+msgstr ""
+
+#: includes/catalog/class-product-service.php:312
+msgid "This is the last valid variation of a published product. Unpublish the product first."
+msgstr ""
+
+#: includes/catalog/class-product-service.php:402
+msgid "Variations can only be added to variable products."
+msgstr ""
+
+#: includes/catalog/class-product-service.php:470
+#: includes/catalog/class-product-service.php:513
+msgid "This field must be text."
+msgstr ""
+
+#: includes/catalog/class-product-service.php:480
+msgid "The status must be \"draft\" or \"publish\"."
+msgstr ""
+
+#: includes/catalog/class-product-service.php:487
+#: includes/catalog/class-product-service.php:523
+msgid "This image does not exist."
+msgstr ""
+
+#: includes/catalog/class-product-service.php:491
+msgid "This category does not exist."
+msgstr ""
+
+#: includes/catalog/class-product-service.php:544
+msgid "This field must be a list of IDs."
+msgstr ""
+
+#: includes/catalog/class-product-service.php:573
+#: includes/catalog/class-product-service.php:741
+msgid "The attributes must be a list."
+msgstr ""
+
+#: includes/catalog/class-product-service.php:584
+msgid "Each attribute must be an object."
+msgstr ""
+
+#: includes/catalog/class-product-service.php:592
+#: includes/catalog/class-product-service.php:595
+msgid "This field must be true or false."
+msgstr ""
+
+#: includes/catalog/class-product-service.php:597
+msgid "Only variable products use attributes for variations."
+msgstr ""
+
+#: includes/catalog/class-product-service.php:610
+#: includes/catalog/class-product-service.php:756
+msgid "This attribute is already in the list."
+msgstr ""
+
+#: includes/catalog/class-product-service.php:636
+msgid "This attribute does not exist."
+msgstr ""
+
+#: includes/catalog/class-product-service.php:645
+msgid "This value does not belong to the attribute."
+msgstr ""
+
+#: includes/catalog/class-product-service.php:650
+msgid "Choose at least one value."
+msgstr ""
+
+#: includes/catalog/class-product-service.php:672
+msgid "Give the attribute a name, or the ID of a global attribute."
+msgstr ""
+
+#: includes/catalog/class-product-service.php:678
+msgid "Give at least one value."
+msgstr ""
+
+#: includes/catalog/class-product-service.php:688
+msgid "Each value must be non-empty text."
+msgstr ""
+
+#: includes/catalog/class-product-service.php:736
+msgid "The product has no attribute used for variations."
+msgstr ""
+
+#: includes/catalog/class-product-service.php:752
+msgid "The product does not use this attribute for variations."
+msgstr ""
+
+#: includes/catalog/class-product-service.php:798
+#: includes/catalog/class-product-service.php:816
+msgid "The product does not offer this value."
+msgstr ""
+
+#: includes/catalog/class-product-service.php:841
+msgid "The price type must be \"fixed\" or \"on_request\"."
+msgstr ""
+
+#: includes/catalog/class-product-service.php:847
+msgid "The price must be a whole number of ariary, written as text."
+msgstr ""
+
+#: includes/catalog/class-product-service.php:857
+msgid "A product on request has no price: send null."
+msgstr ""
+
+#: includes/catalog/class-product-service.php:872
+msgid "A fixed price is required."
+msgstr ""
+
+#: includes/catalog/class-product-service.php:877
+msgid "The price must be a whole number of ariary greater than zero."
+msgstr ""
+
+#: includes/catalog/class-product-service.php:897
+msgid "A variable product has no price of its own: set the price on each variation."
 msgstr ""
 
 #: includes/core/class-activator.php:38
