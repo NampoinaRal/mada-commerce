@@ -5,6 +5,7 @@
 /node_modules
 /tests
 /bin
+/dev
 /dist
 /admin/js/src/test
 /admin/js/src/**/test

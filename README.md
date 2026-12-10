@@ -49,6 +49,7 @@ Requirements: PHP 8.5, Composer, Node.js 22+, Docker.
 composer install          # PHP dev tools and autoloader
 npm install               # wp-env
 npm run env:start         # WordPress 7.1 + WooCommerce 11.2 at http://localhost:8888 (admin / password)
+npm run mail:start        # Mailpit: the sites' emails, at http://localhost:8025
 
 npm run build             # admin screens (React), into admin/js/build; npm start rebuilds on change
 
@@ -59,6 +60,8 @@ npm run lint:js           # JavaScript standards (also lint:style for SCSS)
 npm run test:js           # admin screens tests (Vitest)
 npm run i18n:pot          # translation template, PHP and built JavaScript
 ```
+
+The wp-env sites send no email on their own. With `npm run mail:start`, [Mailpit](https://mailpit.axllent.org/) catches every email of the development and tests sites, such as invitations and password links, and shows them in a local inbox at http://localhost:8025. Nothing leaves the computer. A development-only must-use plugin (`dev/mailpit.php`, not part of the release archive) sends the emails there. Start Mailpit again after `wp-env stop` or `destroy`; `npm run mail:stop` stops it.
 
 Project conventions, licensing and release rules are described in the project specification documents and in [CONTRIBUTING.md](CONTRIBUTING.md).
 
