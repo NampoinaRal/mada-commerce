@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-10T06:09:10+00:00\n"
+"POT-Creation-Date: 2026-12-10T09:13:21+00:00\n"
 "Project-Id-Version: MadaCommerce 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/mada-commerce\n"
 "X-Domain: mada-commerce\n"
@@ -966,6 +966,10 @@ msgstr ""
 
 #: includes/woocommerce/class-purchase-blocker.php:179
 msgid "Online ordering is not available on this shop. Add products to your selection and send it to the seller."
+msgstr ""
+
+#: includes/woocommerce/class-woocommerce-product-store.php:557
+msgid "Invalid or duplicated SKU."
 msgstr ""
 
 #. translators: 1: required PHP version, 2: current PHP version.

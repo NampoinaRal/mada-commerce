@@ -220,6 +220,37 @@ final class ProductsApiTest extends WP_UnitTestCase {
 		$this->assertArrayHasKey( 'sku', $response->get_data()['data']['errors'] );
 	}
 
+	public function test_sku_taken_by_a_concurrent_creation_is_a_validation_error(): void {
+		// WooCommerce locks the SKU on REST requests only. Another request takes it between the insertion
+		// of the product and its lock.
+		$uri                    = $_SERVER['REQUEST_URI'] ?? null; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+		$_SERVER['REQUEST_URI'] = '/wp-json/madacommerce/v1/products';
+		add_filter( 'wc_product_pre_lock_on_sku', '__return_false' );
+		$before = (int) wp_count_posts( 'product' )->draft;
+
+		$response = $this->api(
+			'POST',
+			'/products',
+			array(
+				'type' => 'simple',
+				'name' => 'B',
+				'sku'  => 'RACE-1',
+			)
+		);
+
+		remove_filter( 'wc_product_pre_lock_on_sku', '__return_false' );
+		if ( null === $uri ) {
+			unset( $_SERVER['REQUEST_URI'] );
+		} else {
+			$_SERVER['REQUEST_URI'] = $uri;
+		}
+
+		$this->assertApiError( 422, 'validation_error', $response );
+		$this->assertArrayHasKey( 'sku', $response->get_data()['data']['errors'] );
+		wp_cache_delete( _count_posts_cache_key( 'product' ), 'counts' );
+		$this->assertSame( $before, (int) wp_count_posts( 'product' )->draft );
+	}
+
 	public function test_malformed_body_is_an_invalid_request(): void {
 		$request = new \WP_REST_Request( 'POST', '/madacommerce/v1/products' );
 		$request->set_header( 'Content-Type', 'application/json' );
