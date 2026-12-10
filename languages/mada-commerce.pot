@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-10T05:36:57+00:00\n"
+"POT-Creation-Date: 2026-12-10T06:09:10+00:00\n"
 "Project-Id-Version: MadaCommerce 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/mada-commerce\n"
 "X-Domain: mada-commerce\n"
@@ -566,7 +566,7 @@ msgid "A variable product has no price of its own: set the price on each variati
 msgstr ""
 
 #: includes/contact-cart/class-contact-cart-page.php:88
-#: public/class-public-components.php:113
+#: public/class-public-components.php:116
 #: public/js/build/blocks/selection-count/index.js:1
 msgid "My selection"
 msgstr ""
@@ -1000,12 +1000,18 @@ msgstr ""
 
 #: public/class-add-to-selection.php:231
 #: public/js/build/blocks/add-to-selection/index.js:1
-#: public/js/build/selection.js:8
+#: public/js/build/selection.js:13
 msgid "Quantity"
 msgstr ""
 
-#: public/class-public-components.php:134
+#: public/class-public-components.php:137
 msgid "Your selection is kept in your browser. Enable JavaScript to see it and send it to the shop."
+msgstr ""
+
+#. translators: %s: shop name.
+#: public/class-public-components.php:197
+#, php-format
+msgid "Hello, I would like information about these products from %s:"
 msgstr ""
 
 #: admin/js/build/index.js:1
@@ -1314,7 +1320,7 @@ msgstr ""
 
 #: admin/js/build/index.js:11
 #: admin/js/build/index.js:16
-#: public/js/build/selection.js:8
+#: public/js/build/selection.js:13
 msgid "Remove"
 msgstr ""
 
@@ -2192,80 +2198,161 @@ msgstr ""
 msgid "Your browser does not keep it: it will be lost when you leave this page."
 msgstr ""
 
-#. translators: %s: price, such as "15 000 Ar".
+#. translators: %d: quantity.
 #: public/js/build/selection.js:4
+#, js-format
+msgid "Quantity: %d"
+msgstr ""
+
+#. translators: %s: price, such as "15 000 Ar".
+#: public/js/build/selection.js:5
+#: public/js/build/selection.js:9
 #, js-format
 msgid "Unit price: %s"
 msgstr ""
 
 #. translators: %s: price, such as "30 000 Ar".
-#: public/js/build/selection.js:5
+#: public/js/build/selection.js:6
+#: public/js/build/selection.js:10
 #, js-format
 msgid "Subtotal: %s"
 msgstr ""
 
+#. translators: %s: price, such as "45 000 Ar".
+#: public/js/build/selection.js:7
+#: public/js/build/selection.js:13
+#, js-format
+msgid "Total: %s"
+msgstr ""
+
+#: public/js/build/selection.js:7
+msgid "Prices as shown when the products were selected."
+msgstr ""
+
+#. translators: %d: number of products left out of the message.
+#: public/js/build/selection.js:8
+#, js-format
+msgid "… and %d other product."
+msgid_plural "… and %d other products."
+msgstr[0] ""
+msgstr[1] ""
+
+#: public/js/build/selection.js:8
+msgid "Send on WhatsApp"
+msgstr ""
+
+#: public/js/build/selection.js:8
+msgid "Send on Messenger"
+msgstr ""
+
 #. translators: %s: product name, with its variation.
-#: public/js/build/selection.js:6
+#: public/js/build/selection.js:11
 #, js-format
 msgid "Quantity: %s"
 msgstr ""
 
 #. translators: %s: product name, with its variation.
-#: public/js/build/selection.js:7
+#: public/js/build/selection.js:12
 #, js-format
 msgid "Remove: %s"
 msgstr ""
 
-#. translators: %s: price, such as "45 000 Ar".
-#: public/js/build/selection.js:8
-#, js-format
-msgid "Total: %s"
-msgstr ""
-
-#: public/js/build/selection.js:8
+#: public/js/build/selection.js:13
 msgid "Prices are indicative, as they were when you selected the products."
 msgstr ""
 
-#: public/js/build/selection.js:8
+#: public/js/build/selection.js:13
 msgid "Your previous selection could not be read, so it was emptied. Add the products again."
 msgstr ""
 
-#: public/js/build/selection.js:8
+#: public/js/build/selection.js:13
 msgid "Your selection is empty."
 msgstr ""
 
-#: public/js/build/selection.js:8
+#: public/js/build/selection.js:13
 msgid "Browse the products"
 msgstr ""
 
+#: public/js/build/selection.js:13
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: public/js/build/selection.js:13
+msgid "Send my selection"
+msgstr ""
+
 #. translators: %d: number of articles.
-#: public/js/build/selection.js:9
+#: public/js/build/selection.js:14
 #, js-format
 msgid "My selection, %d article"
 msgid_plural "My selection, %d articles"
 msgstr[0] ""
 msgstr[1] ""
 
+#: public/js/build/selection.js:14
+msgid "Send your selection to the shop, then continue the conversation with the seller. Nothing is ordered or paid here."
+msgstr ""
+
+#: public/js/build/selection.js:14
+msgid "The shop has not set up a way to contact it yet. Your selection is kept in this browser: come back later to send it."
+msgstr ""
+
+#: public/js/build/selection.js:14
+msgid "Summary of your selection"
+msgstr ""
+
+#: public/js/build/selection.js:14
+msgid "Copy the summary"
+msgstr ""
+
 #. translators: %d: largest quantity.
-#: public/js/build/selection.js:10
+#: public/js/build/selection.js:15
 #, js-format
 msgid "Enter a whole number from 1 to %d."
 msgstr ""
 
-#: public/js/build/selection.js:10
+#: public/js/build/selection.js:15
 msgid "The quantity is at least 1. Use \"Remove\" to take the product out of your selection."
 msgstr ""
 
 #. translators: %d: largest quantity.
-#: public/js/build/selection.js:11
+#: public/js/build/selection.js:16
 #, js-format
 msgid "The quantity is at most %d."
 msgstr ""
 
 #. translators: %s: product name, with its variation.
-#: public/js/build/selection.js:12
+#: public/js/build/selection.js:17
 #, js-format
 msgid "%s removed from your selection."
+msgstr ""
+
+#: public/js/build/selection.js:17
+msgid "WhatsApp opens with your message. Send it to start the conversation with the shop; your selection is kept here."
+msgstr ""
+
+#: public/js/build/selection.js:17
+msgid "Your selection is too long for one WhatsApp message: the message lists the first products. The full summary was copied: paste it in the conversation to complete your request."
+msgstr ""
+
+#: public/js/build/selection.js:17
+msgid "Your selection is too long for one WhatsApp message: the message lists the first products. Copy the full summary below and paste it in the conversation to complete your request."
+msgstr ""
+
+#: public/js/build/selection.js:17
+msgid "Your summary was copied. Paste it in the conversation to send your request to the shop."
+msgstr ""
+
+#: public/js/build/selection.js:17
+msgid "The summary could not be copied automatically. Copy it below, then paste it in the conversation to send your request to the shop."
+msgstr ""
+
+#: public/js/build/selection.js:17
+msgid "Summary copied."
+msgstr ""
+
+#: public/js/build/selection.js:17
+msgid "The summary could not be copied. It is selected: copy it with your device, then paste it in the conversation."
 msgstr ""
 
 #: public/js/build/blocks/add-to-selection/block.json

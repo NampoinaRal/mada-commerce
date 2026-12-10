@@ -71,9 +71,30 @@ The components use few rules of their own: layout and spacing only. Their classe
 | `.madacommerce-contact-cart__quantity`, `.madacommerce-contact-cart__remove` | Quantity field of a line, with its label, and its "Remove" button |
 | `.madacommerce-contact-cart__subtotal` | Subtotal of a line, empty when the line has no fixed price |
 | `.madacommerce-contact-cart__summary`, `.madacommerce-contact-cart__total`, `.madacommerce-contact-cart__note` | Total, shown only when every line has a fixed price, and the note on indicative prices |
-| `.madacommerce-contact-cart__status` | Message shown after a change, such as a removed line |
+| `.madacommerce-contact-cart__send`, `.madacommerce-contact-cart__send-intro` | Sending area and its explanation, which says why the selection cannot be sent when the shop has no contact channel |
+| `.madacommerce-contact-cart__channel` | "Send on WhatsApp" and "Send on Messenger" links, `.is-whatsapp` or `.is-messenger`, with the `wp-element-button` and `button` classes of the theme's buttons; disabled buttons while they cannot be used |
+| `.madacommerce-contact-cart__copy`, `.madacommerce-contact-cart__copy-text`, `.madacommerce-contact-cart__copy-button` | Summary to copy by hand, shown when the clipboard cannot be used or when a WhatsApp message is too long |
+| `.madacommerce-contact-cart__status` | Message shown after a change, such as a removed line or a copied summary |
 
-Keep the message areas visible: screen readers announce what they say after each addition, removal or refused quantity.
+Keep the message areas visible: screen readers announce what they say after each addition, removal, refused quantity or copy.
+
+## Message sent to the shop
+
+The buyer sends the selection through the channels the Owner enabled in MadaCommerce > Settings: WhatsApp opens with the message pre-filled, and Messenger opens with the message copied to the clipboard. The message is plain text: an introduction naming the shop, the numbered products with their quantity and, when they have a fixed price, their unit price and subtotal, the total when every product has a fixed price, then an optional closing text.
+
+The `madacommerce_contact_cart_message` filter changes the introduction and the closing text. The product lines and the total cannot be changed:
+
+```php
+add_filter(
+	'madacommerce_contact_cart_message',
+	static function ( array $template, string $shop_name ): array {
+		$template['closing'] = 'Misaotra!';
+		return $template;
+	},
+	10,
+	2
+);
+```
 
 ## JavaScript
 

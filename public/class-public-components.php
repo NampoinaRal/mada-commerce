@@ -8,6 +8,7 @@
 namespace MadaCommerce\Front;
 
 use MadaCommerce\Contact_Cart\Contact_Cart_Page;
+use MadaCommerce\Settings\Settings_Service;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -17,7 +18,9 @@ defined( 'ABSPATH' ) || exit;
  * - "My selection" (`madacommerce/selection-count`, `[madacommerce_selection_count]`): a link to the contact cart
  *   page with the number of articles selected, for the header of the theme.
  * - "Contact cart" (`madacommerce/contact-cart`, `[madacommerce_contact_cart]`): the buyer's selection, where the
- *   quantities change and lines are removed, with prices, subtotals and the total when every line has a fixed price.
+ *   quantities change and lines are removed, with prices, subtotals and the total when every line has a fixed price,
+ *   and the buyer sends the summary to the shop through the contact channels the Owner enabled: WhatsApp with a
+ *   pre-filled message, or Messenger with the summary copied to the clipboard.
  *
  * The selection lives in the buyer's browser: the server renders the components, and a light script without a
  * framework fills them. It never calls the MadaCommerce API. The theme keeps the presentation: the components use its
@@ -138,15 +141,83 @@ final class Public_Components {
 	/**
 	 * Configuration given to the script.
 	 *
-	 * @return array{shop: string, shopUrl: string|null, cartUrl: string|null}
+	 * @return array{shop: string, shopUrl: string|null, cartUrl: string|null, channels: array{whatsapp?: array{phone: string}, messenger?: array{url: string}}, message: array{intro: string, closing: string}}
 	 */
 	public static function config(): array {
 		$shop_url = function_exists( 'wc_get_page_permalink' ) ? (string) wc_get_page_permalink( 'shop' ) : '';
 
 		return array(
-			'shop'    => home_url( '/' ),
-			'shopUrl' => '' === $shop_url ? null : $shop_url,
-			'cartUrl' => Contact_Cart_Page::url(),
+			'shop'     => home_url( '/' ),
+			'shopUrl'  => '' === $shop_url ? null : $shop_url,
+			'cartUrl'  => Contact_Cart_Page::url(),
+			'channels' => self::channels(),
+			'message'  => self::message_template(),
+		);
+	}
+
+	/**
+	 * Contact channels offered to buyers: those the Owner enabled, with a valid contact.
+	 *
+	 * The stored values are checked again, so that a value changed outside MadaCommerce is never offered.
+	 *
+	 * @return array{whatsapp?: array{phone: string}, messenger?: array{url: string}}
+	 */
+	public static function channels(): array {
+		$service  = new Settings_Service();
+		$settings = $service->get_settings()['contact_channels'];
+		$channels = array();
+
+		$phone = $service->normalize_phone( $settings['whatsapp']['phone'] );
+		if ( $settings['whatsapp']['enabled'] && null !== $phone && '' !== $phone ) {
+			$channels['whatsapp'] = array( 'phone' => $phone );
+		}
+
+		$url = $service->normalize_messenger_url( $settings['messenger']['url'] );
+		if ( $settings['messenger']['enabled'] && null !== $url && '' !== $url ) {
+			$channels['messenger'] = array( 'url' => $url );
+		}
+
+		return $channels;
+	}
+
+	/**
+	 * Texts around the product lines of the message sent to the shop, in the language of the site.
+	 *
+	 * @return array{intro: string, closing: string}
+	 */
+	public static function message_template(): array {
+		$shop_name = ( new Settings_Service() )->get_settings()['shop_name'];
+		if ( '' === $shop_name ) {
+			$shop_name = wp_specialchars_decode( (string) get_bloginfo( 'name' ), ENT_QUOTES );
+		}
+
+		$switched = switch_to_locale( get_locale() );
+		$template = array(
+			/* translators: %s: shop name. */
+			'intro'   => sprintf( __( 'Hello, I would like information about these products from %s:', 'mada-commerce' ), $shop_name ),
+			'closing' => '',
+		);
+		if ( $switched ) {
+			restore_previous_locale();
+		}
+
+		/**
+		 * Filters the texts around the product lines of the message the buyer sends to the shop.
+		 *
+		 * The message is plain text: the introduction, the numbered product lines, the total when every line has a
+		 * fixed price, then the closing text. The product lines and the total cannot be changed or removed.
+		 *
+		 * @since 0.2.0
+		 *
+		 * @param array{intro: string, closing: string} $template  Introduction and closing text, which may be empty.
+		 * @param string                                $shop_name Shop name.
+		 */
+		$filtered = apply_filters( 'madacommerce_contact_cart_message', $template, $shop_name );
+		$filtered = is_array( $filtered ) ? $filtered : array();
+
+		return array(
+			'intro'   => trim( is_string( $filtered['intro'] ?? null ) ? $filtered['intro'] : $template['intro'] ),
+			'closing' => trim( is_string( $filtered['closing'] ?? null ) ? $filtered['closing'] : '' ),
 		);
 	}
 
