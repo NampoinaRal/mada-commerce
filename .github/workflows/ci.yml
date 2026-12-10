@@ -110,6 +110,8 @@ jobs:
           }
           EOF
       - run: npm run env:start
+      # Catches the emails, for the invitation end-to-end test.
+      - run: npm run mail:start
       - run: npm run test:integration
       # The public site with Twenty Twenty-Five and Storefront, at desktop and phone sizes.
       - run: npx playwright install --with-deps chromium

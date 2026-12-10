@@ -14,6 +14,8 @@ const { saveShopSettings, wp } = require( './wp-cli' );
 module.exports = async function globalSetup( config ) {
 	// The PHP integration tests share the tests site database and reset it: set the site up again.
 	wp( 'plugin activate woocommerce mada-commerce' );
+	// Otherwise WordPress Admin may ask for a database update before showing any page.
+	wp( 'core update-db' );
 	wp( 'option update woocommerce_currency MGA' );
 	wp( 'option update woocommerce_price_num_decimals 0' );
 	wp( "rewrite structure '/%postname%/' --hard" );

@@ -9,6 +9,9 @@
 	"themes": [
 		"https://downloads.wordpress.org/theme/storefront.4.6.2.zip"
 	],
+	"mappings": {
+		"wp-content/mu-plugins/madacommerce-dev-mail.php": "./dev/mailpit.php"
+	},
 	"config": {
 		"WP_DEBUG": true,
 		"SCRIPT_DEBUG": true
