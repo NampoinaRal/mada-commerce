@@ -4,7 +4,7 @@
 # Usage: bin/check-archive.sh dist/mada-commerce-<version>.zip
 #
 # The site is a separate wp-env environment on port 8890 (ARCHIVE_SITE_PORT), without a tests site, destroyed at the
-# end. WordPress and WooCommerce are those of .wp-env.json; CORE and WOOCOMMERCE (a zip URL) override them.
+# end (KEEP_SITE=1 keeps it). WordPress and WooCommerce are those of .wp-env.json; CORE and WOOCOMMERCE (a zip URL) override them.
 set -euo pipefail
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
@@ -27,11 +27,11 @@ step() {
 step 'Contents of the archive'
 files="$(unzip -Z1 "$archive")"
 for required in mada-commerce/mada-commerce.php mada-commerce/readme.txt mada-commerce/LICENSE mada-commerce/uninstall.php \
-	mada-commerce/vendor/autoload.php mada-commerce/admin/js/build/index.asset.php \
+	mada-commerce/vendor/autoload.php mada-commerce/composer.json mada-commerce/admin/js/build/index.asset.php \
 	mada-commerce/public/js/build/selection.asset.php mada-commerce/languages/mada-commerce.pot; do
 	grep -qx "$required" <<<"$files" || fail "missing $required"
 done
-forbidden='^mada-commerce/(tests|node_modules|\.git|\.github|artifacts|dist|coverage)/|^mada-commerce/vendor/(phpunit|squizlabs|wp-coding-standards|yoast|dealerdirect)/|^mada-commerce/(composer\.(json|lock)|package(-lock)?\.json|\.wp-env[^/]*\.json|phpunit\.xml\.dist|phpcs\.xml\.dist|\.distignore|\.phpunit\.result\.cache)$'
+forbidden='^mada-commerce/(tests|node_modules|\.git|\.github|artifacts|dist|coverage)/|^mada-commerce/vendor/(phpunit|squizlabs|wp-coding-standards|yoast|dealerdirect)/|^mada-commerce/(composer\.lock|package(-lock)?\.json|\.wp-env[^/]*\.json|phpunit\.xml\.dist|phpcs\.xml\.dist|\.distignore|\.phpunit\.result\.cache)$'
 if found="$(grep -E "$forbidden" <<<"$files")"; then
 	fail "development files in the archive:"$'\n'"$(head -20 <<<"$found")"
 fi
@@ -40,6 +40,7 @@ echo "$(wc -l <<<"$files") files, no development file."
 # --- A new site -------------------------------------------------------------------------------------------------
 
 core="${CORE:-$(jq -r .core "$root/.wp-env.json")}"
+plugin_check="${PLUGIN_CHECK:-2.2.0}"
 woocommerce="${WOOCOMMERCE:-$(jq -r '.plugins[] | select(test("woocommerce"))' "$root/.wp-env.json")}"
 
 rm -rf "$work"
@@ -49,7 +50,7 @@ cat >"$work/.wp-env.json" <<JSON
 {
 	"core": "$core",
 	"phpVersion": "$(jq -r .phpVersion "$root/.wp-env.json")",
-	"plugins": [ "$woocommerce" ],
+	"plugins": [ "$woocommerce", "https://downloads.wordpress.org/plugin/plugin-check.$plugin_check.zip" ],
 	"mappings": { "wp-content/plugins/mada-commerce": "./plugin/mada-commerce" },
 	"port": $port,
 	"testsEnvironment": false
@@ -58,6 +59,10 @@ JSON
 
 cd "$work"
 cleanup() {
+	if [ -n "${KEEP_SITE:-}" ]; then
+		echo "The site stays at $site: (cd $work && npx wp-env destroy) removes it."
+		return
+	fi
 	(cd "$work" && "$wp_env" destroy --force >/dev/null 2>&1) || true
 }
 trap cleanup EXIT
@@ -81,6 +86,16 @@ wp plugin is-installed mada-commerce || fail 'the plugin is not found'
 
 step 'Activation'
 wp plugin activate mada-commerce >/dev/null || fail 'the activation failed'
+
+step "Plugin Check $plugin_check: the WordPress.org review checks, experimental and low-severity ones included"
+# Any error or warning fails, except load_plugin_textdomain(): WordPress loads the translations of plugins hosted on
+# WordPress.org by itself, but MadaCommerce is distributed from GitHub with its own translations.
+wp plugin activate plugin-check >/dev/null
+findings="$(wp plugin check mada-commerce --include-experimental --include-low-severity-errors \
+	--include-low-severity-warnings --ignore-codes=PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound \
+	--format=csv --fields=type,code,file,line,message | grep -E '^(ERROR|WARNING),' || true)"
+wp plugin deactivate plugin-check >/dev/null
+[ -z "$findings" ] || fail "Plugin Check:"$'\n'"$findings"
 schema="$(wp eval 'echo \MadaCommerce\Core\Upgrader::SCHEMA_VERSION;')"
 [ "$(wp option get madacommerce_db_version)" = "$schema" ] || fail 'the data was not installed'
 page="$(wp option get madacommerce_contact_cart_page_id)"

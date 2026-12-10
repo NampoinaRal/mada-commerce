@@ -20,10 +20,11 @@ rm -rf dist
 mkdir -p dist/mada-commerce
 rsync -a --exclude-from=.distignore --exclude=/vendor ./ dist/mada-commerce/
 
-# Production dependencies only, then the Composer files go: the archive needs the autoloader, not Composer.
+# Production dependencies only. composer.json stays, to tell where the vendor/ folder comes from, as WordPress.org
+# asks; the lock file goes.
 cp composer.json composer.lock dist/mada-commerce/
 composer install --working-dir=dist/mada-commerce --no-dev --optimize-autoloader --no-interaction --no-progress --quiet
-rm dist/mada-commerce/composer.json dist/mada-commerce/composer.lock
+rm dist/mada-commerce/composer.lock
 
 (cd dist && zip -qr "mada-commerce-$version.zip" mada-commerce)
 echo "dist/mada-commerce-$version.zip"
