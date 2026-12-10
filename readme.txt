@@ -37,6 +37,8 @@ WooCommerce stores the catalogue. Its purchase flow is disabled: no cart, checko
 
 The MadaCommerce app for Android signs in to the shop through the plugin's REST API (`madacommerce/v1`), with sessions that each member can see and end. The app is distributed separately.
 
+Available in English and French.
+
 This version is an early development release, distributed from GitHub.
 
 == Installation ==

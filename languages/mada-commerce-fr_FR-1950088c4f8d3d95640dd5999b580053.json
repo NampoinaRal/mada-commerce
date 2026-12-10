@@ -1,0 +1,21 @@
+{
+    "translation-revision-date": "2026-12-10T17:11:57+00:00",
+    "generator": "WP-CLI\/3.0.1",
+    "source": "public\/js\/build\/blocks\/add-to-selection\/index.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "fr_FR",
+                "plural-forms": "nplurals=2; plural=n > 1;"
+            },
+            "Add to my selection": [
+                "Ajouter \u00e0 ma s\u00e9lection"
+            ],
+            "Quantity": [
+                "Quantit\u00e9"
+            ]
+        }
+    }
+}

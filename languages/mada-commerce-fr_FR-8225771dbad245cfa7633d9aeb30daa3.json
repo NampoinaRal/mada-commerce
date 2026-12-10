@@ -1,0 +1,134 @@
+{
+    "translation-revision-date": "2026-12-10T17:11:57+00:00",
+    "generator": "WP-CLI\/3.0.1",
+    "source": "public\/js\/build\/selection.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "fr_FR",
+                "plural-forms": "nplurals=2; plural=n > 1;"
+            },
+            "Quantity": [
+                "Quantit\u00e9"
+            ],
+            "Remove": [
+                "Retirer"
+            ],
+            "%1$s: %2$s": [
+                "%1$s : %2$s"
+            ],
+            "See my selection": [
+                "Voir ma s\u00e9lection"
+            ],
+            "Choose the options of the product first.": [
+                "Choisissez d\u2019abord les options du produit."
+            ],
+            "%1$d \u00d7 %2$s added to your selection.": [
+                "%1$d \u00d7 %2$s ajout\u00e9 \u00e0 votre s\u00e9lection."
+            ],
+            "Your browser does not keep it: it will be lost when you leave this page.": [
+                "Votre navigateur ne la conserve pas : elle sera perdue quand vous quitterez cette page."
+            ],
+            "Quantity: %d": [
+                "Quantit\u00e9 : %d"
+            ],
+            "Unit price: %s": [
+                "Prix unitaire : %s"
+            ],
+            "Subtotal: %s": [
+                "Sous-total : %s"
+            ],
+            "Total: %s": [
+                "Total : %s"
+            ],
+            "Prices as shown when the products were selected.": [
+                "Prix tels qu\u2019affich\u00e9s lors de la s\u00e9lection des produits."
+            ],
+            "\u2026 and %d other product.": [
+                "\u2026 et %d autre produit.",
+                "\u2026 et %d autres produits."
+            ],
+            "Send on WhatsApp": [
+                "Envoyer sur WhatsApp"
+            ],
+            "Send on Messenger": [
+                "Envoyer sur Messenger"
+            ],
+            "Quantity: %s": [
+                "Quantit\u00e9 : %s"
+            ],
+            "Remove: %s": [
+                "Retirer : %s"
+            ],
+            "Prices are indicative, as they were when you selected the products.": [
+                "Les prix sont indicatifs, tels qu\u2019ils \u00e9taient lorsque vous avez s\u00e9lectionn\u00e9 les produits."
+            ],
+            "Your previous selection could not be read, so it was emptied. Add the products again.": [
+                "Votre s\u00e9lection pr\u00e9c\u00e9dente n\u2019a pas pu \u00eatre lue : elle a donc \u00e9t\u00e9 vid\u00e9e. Ajoutez \u00e0 nouveau les produits."
+            ],
+            "Your selection is empty.": [
+                "Votre s\u00e9lection est vide."
+            ],
+            "Browse the products": [
+                "Parcourir les produits"
+            ],
+            "(opens in a new tab)": [
+                "(s\u2019ouvre dans un nouvel onglet)"
+            ],
+            "Send my selection": [
+                "Envoyer ma s\u00e9lection"
+            ],
+            "My selection, %d article": [
+                "Ma s\u00e9lection, %d article",
+                "Ma s\u00e9lection, %d articles"
+            ],
+            "Send your selection to the shop, then continue the conversation with the seller. Nothing is ordered or paid here.": [
+                "Envoyez votre s\u00e9lection \u00e0 la boutique, puis poursuivez la conversation avec le vendeur. Rien n\u2019est command\u00e9 ni pay\u00e9 ici."
+            ],
+            "The shop has not set up a way to contact it yet. Your selection is kept in this browser: come back later to send it.": [
+                "La boutique n\u2019a pas encore indiqu\u00e9 comment la contacter. Votre s\u00e9lection est conserv\u00e9e dans ce navigateur : revenez plus tard pour l\u2019envoyer."
+            ],
+            "Summary of your selection": [
+                "R\u00e9capitulatif de votre s\u00e9lection"
+            ],
+            "Copy the summary": [
+                "Copier le r\u00e9capitulatif"
+            ],
+            "Enter a whole number from 1 to %d.": [
+                "Saisissez un nombre entier de 1 \u00e0 %d."
+            ],
+            "The quantity is at least 1. Use \"Remove\" to take the product out of your selection.": [
+                "La quantit\u00e9 est d\u2019au moins 1. Utilisez \u00ab Retirer \u00bb pour enlever le produit de votre s\u00e9lection."
+            ],
+            "The quantity is at most %d.": [
+                "La quantit\u00e9 est d\u2019au plus %d."
+            ],
+            "%s removed from your selection.": [
+                "%s retir\u00e9 de votre s\u00e9lection."
+            ],
+            "WhatsApp opens with your message. Send it to start the conversation with the shop; your selection is kept here.": [
+                "WhatsApp s\u2019ouvre avec votre message. Envoyez-le pour commencer la conversation avec la boutique ; votre s\u00e9lection est conserv\u00e9e ici."
+            ],
+            "Your selection is too long for one WhatsApp message: the message lists the first products. The full summary was copied: paste it in the conversation to complete your request.": [
+                "Votre s\u00e9lection est trop longue pour un seul message WhatsApp : le message liste les premiers produits. Le r\u00e9capitulatif complet a \u00e9t\u00e9 copi\u00e9 : collez-le dans la conversation pour compl\u00e9ter votre demande."
+            ],
+            "Your selection is too long for one WhatsApp message: the message lists the first products. Copy the full summary below and paste it in the conversation to complete your request.": [
+                "Votre s\u00e9lection est trop longue pour un seul message WhatsApp : le message liste les premiers produits. Copiez le r\u00e9capitulatif complet ci-dessous et collez-le dans la conversation pour compl\u00e9ter votre demande."
+            ],
+            "Your summary was copied. Paste it in the conversation to send your request to the shop.": [
+                "Votre r\u00e9capitulatif a \u00e9t\u00e9 copi\u00e9. Collez-le dans la conversation pour envoyer votre demande \u00e0 la boutique."
+            ],
+            "The summary could not be copied automatically. Copy it below, then paste it in the conversation to send your request to the shop.": [
+                "Le r\u00e9capitulatif n\u2019a pas pu \u00eatre copi\u00e9 automatiquement. Copiez-le ci-dessous, puis collez-le dans la conversation pour envoyer votre demande \u00e0 la boutique."
+            ],
+            "Summary copied.": [
+                "R\u00e9capitulatif copi\u00e9."
+            ],
+            "The summary could not be copied. It is selected: copy it with your device, then paste it in the conversation.": [
+                "Le r\u00e9capitulatif n\u2019a pas pu \u00eatre copi\u00e9. Il est s\u00e9lectionn\u00e9 : copiez-le avec votre appareil, puis collez-le dans la conversation."
+            ]
+        }
+    }
+}

@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-10T09:13:21+00:00\n"
+"POT-Creation-Date: 2026-12-10T17:14:09+00:00\n"
 "Project-Id-Version: MadaCommerce 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/mada-commerce\n"
 "X-Domain: mada-commerce\n"
@@ -307,7 +307,7 @@ msgstr ""
 #. translators: %s: allowed values, separated by commas.
 #: includes/api/class-controller.php:279
 #: includes/api/class-products-controller.php:233
-#: includes/auth/class-session-service.php:595
+#: includes/auth/class-session-service.php:597
 #: includes/catalog/class-attribute-service.php:313
 #: includes/catalog/class-attribute-service.php:322
 #, php-format
@@ -368,7 +368,7 @@ msgstr ""
 msgid "This account has no access to the shop."
 msgstr ""
 
-#: includes/auth/class-session-service.php:601
+#: includes/auth/class-session-service.php:603
 #: includes/catalog/class-attribute-service.php:301
 #: includes/catalog/class-input.php:73
 #: includes/catalog/class-media-service.php:110
@@ -444,7 +444,7 @@ msgid "Send one image in the \"file\" field."
 msgstr ""
 
 #: includes/catalog/class-media-service.php:123
-#: includes/woocommerce/class-woocommerce-media-store.php:152
+#: includes/woocommerce/class-woocommerce-media-store.php:156
 msgid "The upload failed. Try again."
 msgstr ""
 
@@ -968,7 +968,7 @@ msgstr ""
 msgid "Online ordering is not available on this shop. Add products to your selection and send it to the seller."
 msgstr ""
 
-#: includes/woocommerce/class-woocommerce-product-store.php:557
+#: includes/woocommerce/class-woocommerce-product-store.php:663
 msgid "Invalid or duplicated SKU."
 msgstr ""
 

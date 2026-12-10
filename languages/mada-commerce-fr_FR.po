@@ -1,0 +1,2441 @@
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: fr_FR\n"
+"Language-Team: French\n"
+"Last-Translator: MadaCommerce contributors\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: 2026-12-10T17:11:57+00:00\n"
+"POT-Creation-Date: 2026-12-10T17:11:57+00:00\n"
+"Plural-Forms: nplurals=2; plural=n > 1;\n"
+"Project-Id-Version: MadaCommerce 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/NampoinaRal/mada-commerce/issues\n"
+"X-Domain: mada-commerce\n"
+
+#. Plugin Name of the plugin
+#: mada-commerce.php:3
+#: admin/class-admin-app.php:106
+#: admin/class-admin-app.php:107
+#: admin/class-admin-app.php:172
+#: admin/class-product-compatibility-column.php:64
+#: admin/class-setup-screen.php:103
+#: admin/js/build/index.js:43
+msgid "MadaCommerce"
+msgstr "MadaCommerce"
+
+#. Description of the plugin
+#: mada-commerce.php:4
+msgid "Product catalogue and contact cart for Malagasy merchants: buyers send their selection to the seller via WhatsApp or Messenger, without checkout or online payment."
+msgstr "Catalogue de produits et panier de contact pour les commerçants malgaches : les acheteurs envoient leur sélection au vendeur par WhatsApp ou Messenger, sans commande ni paiement en ligne."
+
+#. Author of the plugin
+#: mada-commerce.php:9
+msgid "MadaCommerce contributors"
+msgstr "Contributeurs de MadaCommerce"
+
+#: admin/class-admin-app.php:77
+msgid "Overview"
+msgstr "Vue d’ensemble"
+
+#: admin/class-admin-app.php:82
+#: admin/js/build/index.js:8
+msgid "Catalogue"
+msgstr "Catalogue"
+
+#: admin/class-admin-app.php:87
+#: admin/js/build/index.js:3
+#: admin/js/build/index.js:44
+msgid "Settings"
+msgstr "Paramètres"
+
+#: admin/class-admin-app.php:92
+#: admin/js/build/index.js:44
+msgid "Members"
+msgstr "Membres"
+
+#: admin/class-admin-app.php:170
+msgid "The MadaCommerce screens need JavaScript."
+msgstr "Les écrans de MadaCommerce nécessitent JavaScript."
+
+#: admin/class-admin-app.php:173
+msgid "The MadaCommerce screens are missing from this copy of the plugin. Install the plugin from its release archive, or run \"npm run build\" in a development copy."
+msgstr "Les écrans de MadaCommerce manquent dans cette copie de l’extension. Installez l’extension depuis son archive de version, ou lancez « npm run build » dans une copie de développement."
+
+#: admin/class-admin-notices.php:67
+msgid "MadaCommerce is not fully configured yet."
+msgstr "MadaCommerce n’est pas encore entièrement configuré."
+
+#: admin/class-admin-notices.php:69
+msgid "Open the MadaCommerce setup"
+msgstr "Ouvrir la configuration de MadaCommerce"
+
+#. translators: %d: number of variations.
+#: admin/class-product-compatibility-column.php:102
+#, php-format
+msgid "%d variation breaks the catalogue rules"
+msgid_plural "%d variations break the catalogue rules"
+msgstr[0] "%d variation ne respecte pas les règles du catalogue"
+msgstr[1] "%d variations ne respectent pas les règles du catalogue"
+
+#: admin/class-product-compatibility-column.php:106
+msgid "Compatible"
+msgstr "Compatible"
+
+#: admin/class-product-compatibility-column.php:109
+msgid "Compatible, with warnings"
+msgstr "Compatible, avec des avertissements"
+
+#: admin/class-product-compatibility-column.php:109
+msgid "Incompatible"
+msgstr "Incompatible"
+
+#: admin/class-product-compatibility-column.php:127
+msgid "Only simple and variable products are supported"
+msgstr "Seuls les produits simples et variables sont pris en charge"
+
+#: admin/class-product-compatibility-column.php:129
+msgid "The fixed price must be a whole number of ariary greater than zero"
+msgstr "Le prix fixe doit être un nombre entier d’ariary supérieur à zéro"
+
+#: admin/class-product-compatibility-column.php:131
+msgid "A product on request must not have a price"
+msgstr "Un produit sur demande ne doit pas avoir de prix"
+
+#: admin/class-product-compatibility-column.php:133
+msgid "Sale prices are not supported"
+msgstr "Les prix promotionnels ne sont pas pris en charge"
+
+#: admin/class-product-compatibility-column.php:135
+msgid "A variable product must not have its own price"
+msgstr "Un produit variable ne doit pas avoir son propre prix"
+
+#: admin/class-product-compatibility-column.php:137
+msgid "The variation attributes do not match the product"
+msgstr "Les attributs de la variation ne correspondent pas au produit"
+
+#: admin/class-product-compatibility-column.php:139
+msgid "A published variable product needs at least one valid variation"
+msgstr "Un produit variable publié a besoin d’au moins une variation valide"
+
+#: admin/class-setup-screen.php:102
+#: admin/class-setup-screen.php:179
+msgid "MadaCommerce setup"
+msgstr "Configuration de MadaCommerce"
+
+#: admin/class-setup-screen.php:117
+msgid "You are not allowed to designate shop Owners."
+msgstr "Vous n’êtes pas autorisé à désigner les Owners de la boutique."
+
+#: admin/class-setup-screen.php:143
+msgid "You are not allowed to change this option."
+msgstr "Vous n’êtes pas autorisé à modifier cette option."
+
+#: admin/class-setup-screen.php:160
+msgid "You are not allowed to create pages here."
+msgstr "Vous n’êtes pas autorisé à créer des pages ici."
+
+#: admin/class-setup-screen.php:200
+msgid "The Owner has been designated."
+msgstr "L’Owner a été désigné."
+
+#: admin/class-setup-screen.php:201
+msgid "The option has been saved."
+msgstr "L’option a été enregistrée."
+
+#: admin/class-setup-screen.php:202
+msgid "The contact cart page is published."
+msgstr "La page du panier de contact est publiée."
+
+#: admin/class-setup-screen.php:203
+msgid "The contact cart page could not be created. Try again, or create a page with the \"My selection\" block."
+msgstr "La page du panier de contact n’a pas pu être créée. Réessayez, ou créez une page avec le bloc « Ma sélection »."
+
+#: admin/class-setup-screen.php:204
+msgid "Select a user and confirm the operation."
+msgstr "Sélectionnez un utilisateur et confirmez l’opération."
+
+#: admin/class-setup-screen.php:205
+#: includes/users/class-ownership-service.php:57
+msgid "The first Owner has already been designated."
+msgstr "Le premier Owner a déjà été désigné."
+
+#: admin/class-setup-screen.php:206
+#: includes/users/class-ownership-service.php:74
+msgid "This user is already an active Owner."
+msgstr "Cet utilisateur est déjà un Owner actif."
+
+#: admin/class-setup-screen.php:207
+#: includes/users/class-ownership-service.php:91
+msgid "The selected user does not exist."
+msgstr "L’utilisateur sélectionné n’existe pas."
+
+#: admin/class-setup-screen.php:227
+msgid "Configuration"
+msgstr "Configuration"
+
+#: admin/class-setup-screen.php:228
+msgid "MadaCommerce never changes these settings automatically. Fix any failed check in WooCommerce or below."
+msgstr "MadaCommerce ne modifie jamais ces réglages automatiquement. Corrigez toute vérification en échec dans WooCommerce ou ci-dessous."
+
+#: admin/class-setup-screen.php:239
+msgid "Contact cart page"
+msgstr "Page du panier de contact"
+
+#: admin/class-setup-screen.php:245
+msgid "Buyers review and send their selection on this page."
+msgstr "Les acheteurs relisent et envoient leur sélection sur cette page."
+
+#: admin/class-setup-screen.php:247
+#: admin/js/build/index.js:25
+msgid "View"
+msgstr "Voir"
+
+#: admin/class-setup-screen.php:249
+#: admin/js/build/index.js:3
+#: admin/js/build/index.js:11
+#: admin/js/build/index.js:19
+#: admin/js/build/index.js:25
+msgid "Edit"
+msgstr "Modifier"
+
+#: admin/class-setup-screen.php:254
+msgid "The contact cart page is missing: buyers cannot review or send their selection, and the WooCommerce cart pages lead to the shop instead. Create it again: the new page holds the \"My selection\" block, which you can move or style like any block."
+msgstr "La page du panier de contact est manquante : les acheteurs ne peuvent ni relire ni envoyer leur sélection, et les pages du panier WooCommerce mènent à la boutique. Créez-la à nouveau : la nouvelle page contient le bloc « Ma sélection », que vous pouvez déplacer ou mettre en forme comme tout bloc."
+
+#: admin/class-setup-screen.php:258
+msgid "Create the contact cart page"
+msgstr "Créer la page du panier de contact"
+
+#: admin/class-setup-screen.php:270
+msgid "Shop Owners"
+msgstr "Owners de la boutique"
+
+#: admin/class-setup-screen.php:273
+msgid "Designate the first Owner of the shop. The Owner manages the catalogue, the shop settings and the members. You do not become Owner unless you select yourself."
+msgstr "Désignez le premier Owner de la boutique. L’Owner gère le catalogue, les paramètres de la boutique et les membres. Vous ne devenez pas Owner, sauf si vous vous sélectionnez vous-même."
+
+#: admin/class-setup-screen.php:276
+msgid "Ownership recovery: if the Owners lost access or are unavailable, designate an existing user as an additional Owner. This gives no extra WordPress privilege."
+msgstr "Récupération de la boutique : si les Owners ont perdu leur accès ou ne sont pas disponibles, désignez un utilisateur existant comme Owner supplémentaire. Cela ne donne aucun privilège WordPress supplémentaire."
+
+#: admin/class-setup-screen.php:283
+msgid "User"
+msgstr "Utilisateur"
+
+#: admin/class-setup-screen.php:288
+msgid "— Select a user —"
+msgstr "— Sélectionnez un utilisateur —"
+
+#: admin/class-setup-screen.php:295
+msgid "I confirm that this user becomes an Owner of the shop."
+msgstr "Je confirme que cet utilisateur devient Owner de la boutique."
+
+#: admin/class-setup-screen.php:297
+msgid "Designate the first Owner"
+msgstr "Désigner le premier Owner"
+
+#: admin/class-setup-screen.php:297
+msgid "Designate as Owner"
+msgstr "Désigner comme Owner"
+
+#: admin/class-setup-screen.php:310
+msgid "There is no active Owner."
+msgstr "Il n’y a aucun Owner actif."
+
+#: admin/class-setup-screen.php:314
+msgid "Active Owners:"
+msgstr "Owners actifs :"
+
+#: admin/class-setup-screen.php:330
+msgid "Uninstallation"
+msgstr "Désinstallation"
+
+#: admin/class-setup-screen.php:336
+msgid "Delete all MadaCommerce data (settings, members, sessions, invitations) when the plugin is deleted."
+msgstr "Supprimer toutes les données de MadaCommerce (paramètres, membres, sessions, invitations) lorsque l’extension est supprimée."
+
+#: admin/class-setup-screen.php:337
+msgid "Products, variations, categories, attributes and media are never deleted: they belong to WooCommerce and to the site."
+msgstr "Les produits, variations, catégories, attributs et médias ne sont jamais supprimés : ils appartiennent à WooCommerce et au site."
+
+#: admin/class-setup-screen.php:339
+#: admin/js/build/index.js:1
+#: admin/js/build/index.js:3
+#: admin/js/build/index.js:11
+#: admin/js/build/index.js:19
+#: admin/js/build/index.js:21
+msgid "Save"
+msgstr "Enregistrer"
+
+#: admin/class-status-table.php:35
+#: admin/js/build/index.js:33
+msgid "OK"
+msgstr "OK"
+
+#: admin/class-status-table.php:35
+#: admin/js/build/index.js:33
+msgid "To fix"
+msgstr "À corriger"
+
+#: includes/api/class-auth-controller.php:93
+msgid "Send the access token of the session."
+msgstr "Envoyez le jeton d’accès de la session."
+
+#: includes/api/class-categories-controller.php:110
+msgid "The parent must be a category ID, or 0 for the top level."
+msgstr "Le parent doit être un ID de catégorie, ou 0 pour le premier niveau."
+
+#: includes/api/class-controller.php:129
+msgid "Authentication is required."
+msgstr "L’authentification est requise."
+
+#: includes/api/class-controller.php:135
+#: includes/core/class-business-error.php:176
+msgid "Your access to the shop is disabled."
+msgstr "Votre accès à la boutique est désactivé."
+
+#: includes/api/class-controller.php:139
+msgid "You are not allowed to do this."
+msgstr "Vous n’êtes pas autorisé à faire cela."
+
+#: includes/api/class-controller.php:145
+msgid "The shop is not configured correctly. Check the MadaCommerce status."
+msgstr "La boutique n’est pas configurée correctement. Vérifiez l’état de MadaCommerce."
+
+#. translators: %s: allowed values, separated by commas.
+#: includes/api/class-controller.php:279
+#: includes/api/class-products-controller.php:233
+#: includes/auth/class-session-service.php:597
+#: includes/catalog/class-attribute-service.php:313
+#: includes/catalog/class-attribute-service.php:322
+#, php-format
+msgid "Allowed values: %s."
+msgstr "Valeurs autorisées : %s."
+
+#: includes/api/class-controller.php:349
+msgid "The request is invalid."
+msgstr "La requête n’est pas valide."
+
+#: includes/api/class-controller.php:374
+msgid "The body must be a JSON object."
+msgstr "Le corps doit être un objet JSON."
+
+#: includes/api/class-controller.php:389
+msgid "The page must be a whole number from 1."
+msgstr "La page doit être un nombre entier à partir de 1."
+
+#. translators: %d: maximum page size.
+#: includes/api/class-controller.php:394
+#, php-format
+msgid "The page size must be a whole number from 1 to %d."
+msgstr "La taille de page doit être un nombre entier de 1 à %d."
+
+#: includes/api/class-controller.php:413
+msgid "Send the ETag of the resource in the If-Match header."
+msgstr "Envoyez l’ETag de la ressource dans l’en-tête If-Match."
+
+#: includes/api/class-controller.php:421
+msgid "The resource was changed in the meantime. Reload it and try again."
+msgstr "La ressource a été modifiée entre-temps. Rechargez-la et réessayez."
+
+#: includes/api/class-invitations-controller.php:131
+msgid "Log in with the invited account first."
+msgstr "Connectez-vous d’abord avec le compte invité."
+
+#: includes/api/class-media-controller.php:143
+msgid "Give media IDs separated by commas."
+msgstr "Donnez des ID de médias séparés par des virgules."
+
+#: includes/api/class-media-controller.php:151
+msgid "Give at most 100 media IDs."
+msgstr "Donnez au plus 100 ID de médias."
+
+#: includes/api/class-products-controller.php:242
+msgid "The category must be a category ID."
+msgstr "La catégorie doit être un ID de catégorie."
+
+#: includes/auth/class-session-service.php:123
+msgid "This field is required."
+msgstr "Ce champ est obligatoire."
+
+#: includes/auth/class-session-service.php:154
+msgid "Incorrect email or password."
+msgstr "E-mail ou mot de passe incorrect."
+
+#: includes/auth/class-session-service.php:161
+msgid "This account has no access to the shop."
+msgstr "Ce compte n’a pas accès à la boutique."
+
+#: includes/auth/class-session-service.php:603
+#: includes/catalog/class-attribute-service.php:301
+#: includes/catalog/class-input.php:73
+#: includes/catalog/class-media-service.php:110
+#: includes/catalog/class-product-service.php:472
+#: includes/catalog/class-product-service.php:515
+#: includes/users/class-member-service.php:265
+#: includes/users/class-member-service.php:282
+msgid "This field must be text."
+msgstr "Ce champ doit être du texte."
+
+#: includes/catalog/class-attribute-service.php:95
+#: includes/catalog/class-attribute-service.php:219
+#: includes/catalog/class-category-service.php:87
+#: includes/catalog/class-input.php:52
+#: includes/catalog/class-product-service.php:107
+#: includes/catalog/class-product-service.php:462
+#: includes/users/class-member-service.php:274
+msgid "The name is required."
+msgstr "Le nom est obligatoire."
+
+#: includes/catalog/class-attribute-service.php:131
+msgid "The slug cannot be empty."
+msgstr "L’identifiant ne peut pas être vide."
+
+#: includes/catalog/class-attribute-service.php:158
+msgid "Products or variations still use this attribute. Remove it from them before deleting it."
+msgstr "Des produits ou des variations utilisent encore cet attribut. Retirez-le-leur avant de le supprimer."
+
+#: includes/catalog/class-attribute-service.php:271
+msgid "Products or variations still use this value. Remove it from them before deleting it."
+msgstr "Des produits ou des variations utilisent encore cette valeur. Retirez-la-leur avant de la supprimer."
+
+#: includes/catalog/class-attribute-service.php:330
+#: includes/catalog/class-product-service.php:594
+#: includes/catalog/class-product-service.php:597
+#: includes/settings/class-settings-service.php:96
+msgid "This field must be true or false."
+msgstr "Ce champ doit valoir vrai ou faux."
+
+#: includes/catalog/class-attribute-service.php:352
+msgid "This attribute already has a value with this name."
+msgstr "Cet attribut a déjà une valeur de ce nom."
+
+#: includes/catalog/class-category-service.php:136
+msgid "This is the default category of the shop: products without category are placed in it. It cannot be deleted."
+msgstr "C’est la catégorie par défaut de la boutique : les produits sans catégorie y sont placés. Elle ne peut pas être supprimée."
+
+#: includes/catalog/class-category-service.php:143
+msgid "Move its products and sub-categories to another category before deleting it."
+msgstr "Déplacez ses produits et ses sous-catégories dans une autre catégorie avant de la supprimer."
+
+#: includes/catalog/class-category-service.php:175
+#: includes/catalog/class-product-service.php:493
+msgid "This category does not exist."
+msgstr "Cette catégorie n’existe pas."
+
+#: includes/catalog/class-category-service.php:177
+msgid "A category cannot be placed under itself or one of its sub-categories."
+msgstr "Une catégorie ne peut pas être placée sous elle-même ni sous l’une de ses sous-catégories."
+
+#: includes/catalog/class-category-service.php:187
+#: includes/catalog/class-product-service.php:489
+#: includes/catalog/class-product-service.php:525
+msgid "This image does not exist."
+msgstr "Cette image n’existe pas."
+
+#: includes/catalog/class-category-service.php:200
+msgid "Another category with this name already exists at this level."
+msgstr "Une autre catégorie porte déjà ce nom à ce niveau."
+
+#: includes/catalog/class-media-service.php:119
+msgid "Send one image in the \"file\" field."
+msgstr "Envoyez une image dans le champ « file »."
+
+#: includes/catalog/class-media-service.php:123
+#: includes/woocommerce/class-woocommerce-media-store.php:156
+msgid "The upload failed. Try again."
+msgstr "L’envoi a échoué. Réessayez."
+
+#: includes/catalog/class-media-service.php:139
+msgid "Only JPEG, PNG and WebP images are accepted."
+msgstr "Seules les images JPEG, PNG et WebP sont acceptées."
+
+#: includes/catalog/class-media-service.php:159
+msgid "This image is still used on the site. Remove it from the products, categories and pages that use it first."
+msgstr "Cette image est encore utilisée sur le site. Retirez-la d’abord des produits, catégories et pages qui l’utilisent."
+
+#. translators: %s: size limit, for example "10 MB".
+#: includes/catalog/class-media-service.php:176
+#, php-format
+msgid "The image is too large. The limit is %s."
+msgstr "L’image est trop lourde. La limite est de %s."
+
+#: includes/catalog/class-product-service.php:102
+msgid "The type must be \"simple\" or \"variable\"."
+msgstr "Le type doit être « simple » ou « variable »."
+
+#: includes/catalog/class-product-service.php:147
+msgid "The type of a product cannot be changed. Create a new product instead."
+msgstr "Le type d’un produit ne peut pas être modifié. Créez plutôt un nouveau produit."
+
+#: includes/catalog/class-product-service.php:314
+msgid "This is the last valid variation of a published product. Unpublish the product first."
+msgstr "C’est la dernière variation valide d’un produit publié. Dépubliez d’abord le produit."
+
+#: includes/catalog/class-product-service.php:404
+msgid "Variations can only be added to variable products."
+msgstr "Les variations ne peuvent être ajoutées qu’aux produits variables."
+
+#: includes/catalog/class-product-service.php:482
+msgid "The status must be \"draft\" or \"publish\"."
+msgstr "Le statut doit être « draft » ou « publish »."
+
+#: includes/catalog/class-product-service.php:546
+msgid "This field must be a list of IDs."
+msgstr "Ce champ doit être une liste d’ID."
+
+#: includes/catalog/class-product-service.php:575
+#: includes/catalog/class-product-service.php:743
+msgid "The attributes must be a list."
+msgstr "Les attributs doivent être une liste."
+
+#: includes/catalog/class-product-service.php:586
+msgid "Each attribute must be an object."
+msgstr "Chaque attribut doit être un objet."
+
+#: includes/catalog/class-product-service.php:599
+msgid "Only variable products use attributes for variations."
+msgstr "Seuls les produits variables utilisent des attributs pour les variations."
+
+#: includes/catalog/class-product-service.php:612
+#: includes/catalog/class-product-service.php:758
+msgid "This attribute is already in the list."
+msgstr "Cet attribut est déjà dans la liste."
+
+#: includes/catalog/class-product-service.php:638
+msgid "This attribute does not exist."
+msgstr "Cet attribut n’existe pas."
+
+#: includes/catalog/class-product-service.php:647
+msgid "This value does not belong to the attribute."
+msgstr "Cette valeur n’appartient pas à l’attribut."
+
+#: includes/catalog/class-product-service.php:652
+msgid "Choose at least one value."
+msgstr "Choisissez au moins une valeur."
+
+#: includes/catalog/class-product-service.php:674
+msgid "Give the attribute a name, or the ID of a global attribute."
+msgstr "Donnez un nom à l’attribut, ou l’ID d’un attribut global."
+
+#: includes/catalog/class-product-service.php:680
+msgid "Give at least one value."
+msgstr "Donnez au moins une valeur."
+
+#: includes/catalog/class-product-service.php:690
+msgid "Each value must be non-empty text."
+msgstr "Chaque valeur doit être un texte non vide."
+
+#: includes/catalog/class-product-service.php:738
+msgid "The product has no attribute used for variations."
+msgstr "Le produit n’a aucun attribut utilisé pour les variations."
+
+#: includes/catalog/class-product-service.php:754
+msgid "The product does not use this attribute for variations."
+msgstr "Le produit n’utilise pas cet attribut pour les variations."
+
+#: includes/catalog/class-product-service.php:800
+#: includes/catalog/class-product-service.php:818
+msgid "The product does not offer this value."
+msgstr "Le produit ne propose pas cette valeur."
+
+#: includes/catalog/class-product-service.php:843
+msgid "The price type must be \"fixed\" or \"on_request\"."
+msgstr "Le type de prix doit être « fixed » ou « on_request »."
+
+#: includes/catalog/class-product-service.php:849
+msgid "The price must be a whole number of ariary, written as text."
+msgstr "Le prix doit être un nombre entier d’ariary, écrit sous forme de texte."
+
+#: includes/catalog/class-product-service.php:859
+msgid "A product on request has no price: send null."
+msgstr "Un produit sur demande n’a pas de prix : envoyez null."
+
+#: includes/catalog/class-product-service.php:874
+msgid "A fixed price is required."
+msgstr "Un prix fixe est obligatoire."
+
+#: includes/catalog/class-product-service.php:879
+msgid "The price must be a whole number of ariary greater than zero."
+msgstr "Le prix doit être un nombre entier d’ariary supérieur à zéro."
+
+#: includes/catalog/class-product-service.php:899
+msgid "A variable product has no price of its own: set the price on each variation."
+msgstr "Un produit variable n’a pas de prix propre : indiquez le prix de chaque variation."
+
+#: includes/contact-cart/class-contact-cart-page.php:88
+#: public/class-public-components.php:116
+#: public/js/build/blocks/selection-count/index.js:1
+msgid "My selection"
+msgstr "Ma sélection"
+
+#: includes/contact-cart/class-contact-cart-page.php:89
+msgctxt "contact cart page slug"
+msgid "my-selection"
+msgstr "ma-selection"
+
+#: includes/contact-cart/class-contact-cart-page.php:115
+msgid "MadaCommerce contact cart page"
+msgstr "Page du panier de contact de MadaCommerce"
+
+#: includes/core/class-activator.php:38
+msgid "MadaCommerce cannot be activated"
+msgstr "MadaCommerce ne peut pas être activé"
+
+#: includes/core/class-activator.php:58
+msgid "MadaCommerce cannot be activated on this site:"
+msgstr "MadaCommerce ne peut pas être activé sur ce site :"
+
+#: includes/core/class-business-error.php:66
+msgid "The submitted data is invalid."
+msgstr "Les données envoyées ne sont pas valides."
+
+#: includes/core/class-business-error.php:76
+msgid "The requested resource does not exist."
+msgstr "La ressource demandée n’existe pas."
+
+#: includes/core/class-business-error.php:88
+msgid "This product was changed outside MadaCommerce and no longer follows the catalogue rules. Fix it in WooCommerce first."
+msgstr "Ce produit a été modifié en dehors de MadaCommerce et ne respecte plus les règles du catalogue. Corrigez-le d’abord dans WooCommerce."
+
+#: includes/core/class-business-error.php:102
+msgid "A variable product needs at least one valid variation before it can be published."
+msgstr "Un produit variable a besoin d’au moins une variation valide avant de pouvoir être publié."
+
+#: includes/core/class-business-error.php:136
+msgid "The token is invalid or expired."
+msgstr "Le jeton n’est pas valide ou a expiré."
+
+#: includes/core/class-business-error.php:145
+msgid "Your session has ended. Log in again."
+msgstr "Votre session a pris fin. Reconnectez-vous."
+
+#: includes/core/class-business-error.php:156
+msgid "This login was used from another place and has been closed for safety. Log in again."
+msgstr "Cette connexion a été utilisée depuis un autre endroit et a été fermée par sécurité. Reconnectez-vous."
+
+#: includes/core/class-business-error.php:167
+msgid "This account no longer has access to the shop."
+msgstr "Ce compte n’a plus accès à la boutique."
+
+#: includes/core/class-business-error.php:198
+msgid "Too many attempts. Wait a moment before trying again."
+msgstr "Trop de tentatives. Patientez un moment avant de réessayer."
+
+#. translators: %s: minimum PHP version.
+#: includes/core/class-requirements.php:113
+#, php-format
+msgid "MadaCommerce requires PHP %s or later."
+msgstr "MadaCommerce nécessite PHP %s ou une version ultérieure."
+
+#. translators: %s: minimum WordPress version.
+#: includes/core/class-requirements.php:116
+#, php-format
+msgid "MadaCommerce requires WordPress %s or later."
+msgstr "MadaCommerce nécessite WordPress %s ou une version ultérieure."
+
+#: includes/core/class-requirements.php:118
+msgid "MadaCommerce does not support WordPress Multisite: one WordPress installation corresponds to one shop."
+msgstr "MadaCommerce ne prend pas en charge WordPress Multisite : une installation WordPress correspond à une boutique."
+
+#: includes/core/class-requirements.php:120
+msgid "MadaCommerce requires WooCommerce to be installed and active."
+msgstr "MadaCommerce nécessite que WooCommerce soit installé et actif."
+
+#. translators: %s: minimum WooCommerce version.
+#: includes/core/class-requirements.php:123
+#, php-format
+msgid "MadaCommerce requires WooCommerce %s or later."
+msgstr "MadaCommerce nécessite WooCommerce %s ou une version ultérieure."
+
+#: includes/permissions/class-roles.php:57
+#: admin/js/build/index.js:33
+msgid "Owner"
+msgstr "Owner"
+
+#: includes/permissions/class-roles.php:59
+#: admin/js/build/index.js:33
+msgid "Collaborator"
+msgstr "Collaborator"
+
+#: includes/settings/class-settings-service.php:66
+msgid "The shop name is required."
+msgstr "Le nom de la boutique est obligatoire."
+
+#: includes/settings/class-settings-service.php:74
+#: includes/settings/class-settings-service.php:88
+msgid "This field must be an object."
+msgstr "Ce champ doit être un objet."
+
+#: includes/settings/class-settings-service.php:106
+msgid "Enter the number in international format, digits only, for example 261340000000."
+msgstr "Saisissez le numéro au format international, chiffres uniquement, par exemple 261340000000."
+
+#: includes/settings/class-settings-service.php:107
+msgid "Enter a Messenger link starting with https://m.me/, https://www.messenger.com/ or https://www.facebook.com/."
+msgstr "Saisissez un lien Messenger commençant par https://m.me/, https://www.messenger.com/ ou https://www.facebook.com/."
+
+#: includes/settings/class-settings-service.php:115
+msgid "Fill in this contact before enabling the channel."
+msgstr "Renseignez ce contact avant d’activer ce moyen."
+
+#: includes/system/class-system-status.php:119
+msgid "WooCommerce is installed and active"
+msgstr "WooCommerce est installé et actif"
+
+#. translators: %s: minimum WooCommerce version.
+#: includes/system/class-system-status.php:122
+#, php-format
+msgid "WooCommerce version is %s or later"
+msgstr "La version de WooCommerce est %s ou ultérieure"
+
+#: includes/system/class-system-status.php:124
+msgid "WooCommerce currency is Malagasy ariary (MGA)"
+msgstr "La devise de WooCommerce est l’ariary malgache (MGA)"
+
+#: includes/system/class-system-status.php:126
+msgid "WooCommerce prices use 0 decimals"
+msgstr "Les prix de WooCommerce ont 0 décimale"
+
+#: includes/system/class-system-status.php:128
+msgid "MadaCommerce settings are initialised"
+msgstr "Les paramètres de MadaCommerce sont initialisés"
+
+#: includes/system/class-system-status.php:130
+msgid "The first shop Owner is designated"
+msgstr "Le premier Owner de la boutique est désigné"
+
+#: includes/system/class-system-status.php:132
+msgid "The contact cart page is published"
+msgstr "La page du panier de contact est publiée"
+
+#. translators: %s: shop name.
+#: includes/users/class-invitation-mailer.php:55
+#, php-format
+msgid "You are invited to manage %s"
+msgstr "Vous êtes invité à gérer %s"
+
+#. translators: %s: shop name.
+#: includes/users/class-invitation-mailer.php:61
+#, php-format
+msgid "You are invited to join the team of %s as a Collaborator: you will be able to manage its products."
+msgstr "Vous êtes invité à rejoindre l’équipe de %s comme Collaborator : vous pourrez gérer ses produits."
+
+#: includes/users/class-invitation-mailer.php:62
+msgid "To accept, open this link:"
+msgstr "Pour accepter, ouvrez ce lien :"
+
+#. translators: %s: expiry date.
+#: includes/users/class-invitation-mailer.php:64
+#, php-format
+msgid "This invitation expires on %s."
+msgstr "Cette invitation expire le %s."
+
+#: includes/users/class-invitation-mailer.php:65
+msgid "If you do not know this shop, ignore this email."
+msgstr "Si vous ne connaissez pas cette boutique, ignorez cet e-mail."
+
+#: includes/users/class-invitation-page.php:149
+msgid "The page expired"
+msgstr "La page a expiré"
+
+#: includes/users/class-invitation-page.php:150
+msgid "Reload the page and try again."
+msgstr "Rechargez la page et réessayez."
+
+#: includes/users/class-invitation-page.php:151
+#: admin/js/build/index.js:1
+msgid "Reload"
+msgstr "Recharger"
+
+#: includes/users/class-invitation-page.php:214
+msgid "The account could not be created"
+msgstr "Le compte n’a pas pu être créé"
+
+#: includes/users/class-invitation-page.php:220
+msgid "Check your inbox"
+msgstr "Consultez votre boîte de réception"
+
+#. translators: %s: email address.
+#: includes/users/class-invitation-page.php:224
+#, php-format
+msgid "Your account was created. We sent a link to %s to choose your password."
+msgstr "Votre compte a été créé. Nous avons envoyé à %s un lien pour choisir votre mot de passe."
+
+#: includes/users/class-invitation-page.php:227
+msgid "Then open the invitation link from the first email again to join the shop."
+msgstr "Ouvrez ensuite à nouveau le lien d’invitation du premier e-mail pour rejoindre la boutique."
+
+#. translators: 1: shop name, 2: email address.
+#: includes/users/class-invitation-page.php:241
+#, php-format
+msgid "You are invited to manage %1$s. The invitation is for %2$s."
+msgstr "Vous êtes invité à gérer %1$s. L’invitation est destinée à %2$s."
+
+#: includes/users/class-invitation-page.php:249
+msgid "Log in to accept"
+msgstr "Connectez-vous pour accepter"
+
+#: includes/users/class-invitation-page.php:250
+msgid "An account already uses this address. Log in with it to continue."
+msgstr "Un compte utilise déjà cette adresse. Connectez-vous avec ce compte pour continuer."
+
+#: includes/users/class-invitation-page.php:251
+#: includes/users/class-invitation-page.php:266
+msgid "Log in"
+msgstr "Se connecter"
+
+#: includes/users/class-invitation-page.php:252
+msgid "Lost your password?"
+msgstr "Mot de passe oublié ?"
+
+#: includes/users/class-invitation-page.php:257
+msgid "Create your account"
+msgstr "Créez votre compte"
+
+#: includes/users/class-invitation-page.php:261
+msgid "First name"
+msgstr "Prénom"
+
+#: includes/users/class-invitation-page.php:262
+msgid "Last name"
+msgstr "Nom"
+
+#: includes/users/class-invitation-page.php:263
+msgid "You will receive an email to choose your password."
+msgstr "Vous recevrez un e-mail pour choisir votre mot de passe."
+
+#: includes/users/class-invitation-page.php:264
+msgid "Create my account"
+msgstr "Créer mon compte"
+
+#: includes/users/class-invitation-page.php:266
+msgid "Already have an account?"
+msgstr "Vous avez déjà un compte ?"
+
+#: includes/users/class-invitation-page.php:280
+msgid "Wrong account"
+msgstr "Mauvais compte"
+
+#. translators: 1: invited email address, 2: email of the current account.
+#: includes/users/class-invitation-page.php:284
+#, php-format
+msgid "This invitation is for %1$s, but you are logged in as %2$s."
+msgstr "Cette invitation est destinée à %1$s, mais vous êtes connecté en tant que %2$s."
+
+#: includes/users/class-invitation-page.php:289
+msgid "Log out and continue"
+msgstr "Se déconnecter et continuer"
+
+#: includes/users/class-invitation-page.php:296
+msgid "Already a member"
+msgstr "Déjà membre"
+
+#: includes/users/class-invitation-page.php:297
+msgid "Your account is already a member of the shop."
+msgstr "Votre compte est déjà membre de la boutique."
+
+#: includes/users/class-invitation-page.php:298
+msgid "Go to the shop"
+msgstr "Aller à la boutique"
+
+#: includes/users/class-invitation-page.php:303
+msgid "Join the shop"
+msgstr "Rejoindre la boutique"
+
+#. translators: %s: shop name.
+#: includes/users/class-invitation-page.php:307
+#, php-format
+msgid "You are invited to manage %s as a Collaborator: you will be able to manage its products, categories and images."
+msgstr "Vous êtes invité à gérer %s comme Collaborator : vous pourrez gérer ses produits, catégories et images."
+
+#: includes/users/class-invitation-page.php:314
+msgid "Accept the invitation"
+msgstr "Accepter l’invitation"
+
+#: includes/users/class-invitation-page.php:327
+msgid "Invitation unavailable"
+msgstr "Invitation indisponible"
+
+#: includes/users/class-invitation-service.php:113
+#: includes/users/class-member-service.php:302
+msgid "The email address is not valid."
+msgstr "L’adresse e-mail n’est pas valide."
+
+#: includes/users/class-invitation-service.php:177
+msgid "This invitation link is not valid. It may have been replaced by a newer one: use the latest email you received."
+msgstr "Ce lien d’invitation n’est pas valide. Il a peut-être été remplacé par un plus récent : utilisez le dernier e-mail reçu."
+
+#: includes/users/class-invitation-service.php:184
+msgid "This invitation has already been accepted."
+msgstr "Cette invitation a déjà été acceptée."
+
+#: includes/users/class-invitation-service.php:186
+msgid "This invitation was cancelled. Ask the shop for a new one."
+msgstr "Cette invitation a été annulée. Demandez-en une nouvelle à la boutique."
+
+#: includes/users/class-invitation-service.php:188
+msgid "This invitation has expired. Ask the shop to send it again."
+msgstr "Cette invitation a expiré. Demandez à la boutique de la renvoyer."
+
+#. translators: %s: invited email address.
+#: includes/users/class-invitation-service.php:210
+#, php-format
+msgid "This invitation is for %s. Log in with the account that uses this address."
+msgstr "Cette invitation est destinée à %s. Connectez-vous avec le compte qui utilise cette adresse."
+
+#: includes/users/class-invitation-service.php:215
+msgid "This account is already a member of the shop."
+msgstr "Ce compte est déjà membre de la boutique."
+
+#: includes/users/class-invitation-service.php:281
+msgid "The account with this address is already a member of the shop."
+msgstr "Le compte qui utilise cette adresse est déjà membre de la boutique."
+
+#: includes/users/class-invitation-service.php:299
+msgid "An invitation is already waiting for this address. Send it again instead."
+msgstr "Une invitation attend déjà cette adresse. Renvoyez-la plutôt."
+
+#: includes/users/class-invitation-service.php:316
+msgid "This invitation was already accepted or cancelled. Create a new invitation if needed."
+msgstr "Cette invitation a déjà été acceptée ou annulée. Créez-en une nouvelle si besoin."
+
+#: includes/users/class-member-service.php:148
+msgid "The role must be \"owner\" or \"collaborator\"."
+msgstr "Le rôle doit être « owner » ou « collaborator »."
+
+#: includes/users/class-member-service.php:175
+msgid "The status must be \"active\" or \"inactive\"."
+msgstr "Le statut doit être « active » ou « inactive »."
+
+#: includes/users/class-member-service.php:293
+msgid "This language is not installed on the site. Use an empty value for the site language."
+msgstr "Cette langue n’est pas installée sur le site. Utilisez une valeur vide pour la langue du site."
+
+#: includes/users/class-member-service.php:306
+msgid "This email address is already used by another account."
+msgstr "Cette adresse e-mail est déjà utilisée par un autre compte."
+
+#: includes/users/class-member-service.php:384
+msgid "You cannot change your own role, status or access. Ask another Owner."
+msgstr "Vous ne pouvez pas modifier votre propre rôle, statut ou accès. Demandez à un autre Owner."
+
+#: includes/users/class-member-service.php:400
+msgid "The shop needs at least one active Owner. Make another member Owner first."
+msgstr "La boutique a besoin d’au moins un Owner actif. Nommez d’abord un autre membre Owner."
+
+#. translators: Do not translate USERNAME, ADMIN_URL, EMAIL, SITENAME, SITEURL: those are placeholders.
+#: includes/users/class-member-service.php:444
+msgid ""
+"Hello ###USERNAME###,\n"
+"\n"
+"You asked to change the email address of your account.\n"
+"\n"
+"To confirm, open this link while logged in:\n"
+"###ADMIN_URL###\n"
+"\n"
+"If you did not ask for this change, ignore this email: your address stays the same.\n"
+"\n"
+"This email was sent to ###EMAIL###\n"
+"\n"
+"###SITENAME###\n"
+"###SITEURL###"
+msgstr ""
+"Bonjour ###USERNAME###,\n"
+"\n"
+"Vous avez demandé à changer l’adresse e-mail de votre compte.\n"
+"\n"
+"Pour confirmer, ouvrez ce lien en étant connecté :\n"
+"###ADMIN_URL###\n"
+"\n"
+"Si vous n’avez pas demandé ce changement, ignorez cet e-mail : votre adresse reste la même.\n"
+"\n"
+"Cet e-mail a été envoyé à ###EMAIL###\n"
+"\n"
+"###SITENAME###\n"
+"###SITEURL###"
+
+#. translators: %s: site title.
+#: includes/users/class-member-service.php:470
+#, php-format
+msgid "[%s] Email change request"
+msgstr "[%s] Demande de changement d’adresse e-mail"
+
+#: includes/woocommerce/class-customer-accounts.php:57
+msgid "Customer accounts are not available on this shop."
+msgstr "Les comptes clients ne sont pas disponibles sur cette boutique."
+
+#. translators: 1: lowest price, 2: highest price.
+#: includes/woocommerce/class-price-display.php:139
+#, php-format
+msgid "%1$s – %2$s"
+msgstr "%1$s – %2$s"
+
+#: includes/woocommerce/class-public-price-data.php:180
+msgid "Displayed price mode: fixed or on_request. Null for a variable product, whose variations each have their own mode. A product on request has no price, even though the prices fields show 0."
+msgstr "Mode de prix affiché : fixed ou on_request. Null pour un produit variable, dont chaque variation a son propre mode. Un produit sur demande n’a pas de prix, même si les champs de prix affichent 0."
+
+#: includes/woocommerce/class-purchase-blocker.php:179
+msgid "Online ordering is not available on this shop. Add products to your selection and send it to the seller."
+msgstr "La commande en ligne n’est pas disponible sur cette boutique. Ajoutez des produits à votre sélection et envoyez-la au vendeur."
+
+#: includes/woocommerce/class-woocommerce-product-store.php:663
+msgid "Invalid or duplicated SKU."
+msgstr "Référence (UGS) non valide ou en double."
+
+#. translators: 1: required PHP version, 2: current PHP version.
+#: mada-commerce.php:40
+#, php-format
+msgid "MadaCommerce requires PHP %1$s or later. This site runs PHP %2$s."
+msgstr "MadaCommerce nécessite PHP %1$s ou une version ultérieure. Ce site utilise PHP %2$s."
+
+#: mada-commerce.php:59
+msgid "MadaCommerce is incomplete: the vendor/autoload.php file is missing. Install a release archive, or run \"composer install\" in the plugin folder."
+msgstr "MadaCommerce est incomplet : le fichier vendor/autoload.php est manquant. Installez une archive de version, ou lancez « composer install » dans le dossier de l’extension."
+
+#: public/class-add-to-selection.php:114
+msgid "Choose options"
+msgstr "Choisir les options"
+
+#. translators: %s: product name.
+#: public/class-add-to-selection.php:130
+#, php-format
+msgid "Choose options: %s"
+msgstr "Choisir les options : %s"
+
+#: public/class-add-to-selection.php:223
+#, php-format
+msgid "Add to my selection: %s"
+msgstr "Ajouter à ma sélection : %s"
+
+#: public/class-add-to-selection.php:225
+#: public/js/build/blocks/add-to-selection/index.js:1
+msgid "Add to my selection"
+msgstr "Ajouter à ma sélection"
+
+#: public/class-add-to-selection.php:231
+#: public/js/build/blocks/add-to-selection/index.js:1
+#: public/js/build/selection.js:13
+msgid "Quantity"
+msgstr "Quantité"
+
+#: public/class-public-components.php:137
+msgid "Your selection is kept in your browser. Enable JavaScript to see it and send it to the shop."
+msgstr "Votre sélection est conservée dans votre navigateur. Activez JavaScript pour la voir et l’envoyer à la boutique."
+
+#. translators: %s: shop name.
+#: public/class-public-components.php:197
+#, php-format
+msgid "Hello, I would like information about these products from %s:"
+msgstr "Bonjour, je souhaite des informations sur ces produits de %s :"
+
+#: admin/js/build/index.js:1
+msgid "The server could not be reached. Check your connection and try again."
+msgstr "Le serveur est injoignable. Vérifiez votre connexion et réessayez."
+
+#: admin/js/build/index.js:1
+msgid "The server returned an unexpected error. Try again in a moment."
+msgstr "Le serveur a renvoyé une erreur inattendue. Réessayez dans un instant."
+
+#: admin/js/build/index.js:1
+msgid "Someone changed this item since you opened it. Reload it to see the latest version, then make your changes again."
+msgstr "Quelqu’un a modifié cet élément depuis que vous l’avez ouvert. Rechargez-le pour voir la dernière version, puis refaites vos modifications."
+
+#: admin/js/build/index.js:1
+msgid "Ask the site administrator to fix the configuration shown on the MadaCommerce overview."
+msgstr "Demandez à l’administrateur du site de corriger la configuration indiquée dans la vue d’ensemble de MadaCommerce."
+
+#: admin/js/build/index.js:1
+msgid "Try again"
+msgstr "Réessayer"
+
+#: admin/js/build/index.js:1
+#: admin/js/build/index.js:9
+#: admin/js/build/index.js:11
+#: admin/js/build/index.js:19
+#: admin/js/build/index.js:30
+#: admin/js/build/index.js:33
+msgid "Cancel"
+msgstr "Annuler"
+
+#: admin/js/build/index.js:1
+msgid "Loading…"
+msgstr "Chargement…"
+
+#: admin/js/build/index.js:1
+msgid "Custom order"
+msgstr "Ordre personnalisé"
+
+#: admin/js/build/index.js:1
+#: admin/js/build/index.js:8
+#: admin/js/build/index.js:11
+#: admin/js/build/index.js:16
+#: admin/js/build/index.js:20
+#: admin/js/build/index.js:25
+#: admin/js/build/index.js:43
+msgid "Name"
+msgstr "Nom"
+
+#: admin/js/build/index.js:1
+msgid "Name (numbers in order)"
+msgstr "Nom (nombres dans l’ordre)"
+
+#: admin/js/build/index.js:1
+msgid "Creation order"
+msgstr "Ordre de création"
+
+#: admin/js/build/index.js:1
+msgid "For example Colour or Size."
+msgstr "Par exemple Couleur ou Taille."
+
+#: admin/js/build/index.js:1
+#: admin/js/build/index.js:8
+msgid "Identifier"
+msgstr "Identifiant"
+
+#: admin/js/build/index.js:1
+msgid "Optional: made from the name when left empty."
+msgstr "Facultatif : formé à partir du nom s’il est vide."
+
+#: admin/js/build/index.js:1
+msgid "Used in the shop’s filter addresses. Products follow a change."
+msgstr "Utilisé dans les adresses des filtres de la boutique. Les produits suivent la modification."
+
+#: admin/js/build/index.js:1
+msgid "Order of the values on the shop"
+msgstr "Ordre des valeurs sur la boutique"
+
+#: admin/js/build/index.js:1
+msgid "A shop page for each value"
+msgstr "Une page de la boutique pour chaque valeur"
+
+#: admin/js/build/index.js:1
+msgid "Lets visitors open, for example, every red product."
+msgstr "Permet aux visiteurs d’ouvrir, par exemple, tous les produits rouges."
+
+#: admin/js/build/index.js:1
+msgid "Edit the value"
+msgstr "Modifier la valeur"
+
+#: admin/js/build/index.js:1
+#: admin/js/build/index.js:3
+msgid "Value"
+msgstr "Valeur"
+
+#: admin/js/build/index.js:1
+#: admin/js/build/index.js:3
+#: admin/js/build/index.js:11
+#: admin/js/build/index.js:20
+msgid "Description"
+msgstr "Description"
+
+#: admin/js/build/index.js:1
+msgid "Renaming a value does not change its identifier, so existing variations keep it."
+msgstr "Renommer une valeur ne change pas son identifiant : les variations existantes la conservent."
+
+#. translators: %s: attribute name.
+#: admin/js/build/index.js:2
+#, js-format
+msgid "Attribute: %s"
+msgstr "Attribut : %s"
+
+#: admin/js/build/index.js:2
+msgid "← All attributes"
+msgstr "← Tous les attributs"
+
+#: admin/js/build/index.js:2
+#: admin/js/build/index.js:16
+msgid "Values"
+msgstr "Valeurs"
+
+#. translators: %s: attribute value, such as Red.
+#: admin/js/build/index.js:3
+#, js-format
+msgid "Value “%s” added."
+msgstr "Valeur « %s » ajoutée."
+
+#: admin/js/build/index.js:3
+msgid "New value"
+msgstr "Nouvelle valeur"
+
+#: admin/js/build/index.js:3
+#: admin/js/build/index.js:16
+msgid "Add"
+msgstr "Ajouter"
+
+#: admin/js/build/index.js:3
+msgid "No values yet."
+msgstr "Aucune valeur pour l’instant."
+
+#: admin/js/build/index.js:3
+#: admin/js/build/index.js:6
+#: admin/js/build/index.js:11
+#: admin/js/build/index.js:14
+#: admin/js/build/index.js:19
+#: admin/js/build/index.js:20
+#: admin/js/build/index.js:21
+#: admin/js/build/index.js:22
+#: admin/js/build/index.js:25
+#: admin/js/build/index.js:26
+msgid "Delete"
+msgstr "Supprimer"
+
+#: admin/js/build/index.js:3
+msgid "Attribute saved."
+msgstr "Attribut enregistré."
+
+#: admin/js/build/index.js:3
+msgid "Delete the attribute"
+msgstr "Supprimer l’attribut"
+
+#. translators: %s: attribute value.
+#: admin/js/build/index.js:4
+#, js-format
+msgid "Value “%s” saved."
+msgstr "Valeur « %s » enregistrée."
+
+#. translators: %s: attribute name.
+#: admin/js/build/index.js:5
+#, js-format
+msgid "Delete the attribute “%s”?"
+msgstr "Supprimer l’attribut « %s » ?"
+
+#. translators: %s: attribute value.
+#: admin/js/build/index.js:6
+#, js-format
+msgid "Delete the value “%s”?"
+msgstr "Supprimer la valeur « %s » ?"
+
+#: admin/js/build/index.js:6
+msgid "Only what no product or variation uses can be deleted. Deletion is permanent."
+msgstr "Seul ce qu’aucun produit ni aucune variation n’utilise peut être supprimé. La suppression est définitive."
+
+#. translators: %s: attribute name.
+#: admin/js/build/index.js:7
+#, js-format
+msgid "Attribute “%s” deleted."
+msgstr "Attribut « %s » supprimé."
+
+#. translators: %s: attribute value.
+#: admin/js/build/index.js:8
+#, js-format
+msgid "Value “%s” deleted."
+msgstr "Valeur « %s » supprimée."
+
+#: admin/js/build/index.js:8
+msgid "Attribute"
+msgstr "Attribut"
+
+#: admin/js/build/index.js:8
+msgid "Back to the attributes"
+msgstr "Retour aux attributs"
+
+#: admin/js/build/index.js:8
+#: admin/js/build/index.js:11
+#: admin/js/build/index.js:25
+msgid "Products"
+msgstr "Produits"
+
+#: admin/js/build/index.js:8
+#: admin/js/build/index.js:11
+#: admin/js/build/index.js:16
+#: admin/js/build/index.js:21
+#: admin/js/build/index.js:25
+msgid "Categories"
+msgstr "Catégories"
+
+#: admin/js/build/index.js:8
+#: admin/js/build/index.js:16
+msgid "Attributes"
+msgstr "Attributs"
+
+#: admin/js/build/index.js:8
+#: admin/js/build/index.js:16
+msgid "Add an attribute"
+msgstr "Ajouter un attribut"
+
+#: admin/js/build/index.js:8
+msgid "Attributes such as Colour or Size are shared by all products. Each product chooses its values, and variable products use them to build their variations."
+msgstr "Les attributs comme Couleur ou Taille sont partagés par tous les produits. Chaque produit choisit ses valeurs, et les produits variables s’en servent pour créer leurs variations."
+
+#: admin/js/build/index.js:8
+msgid "No attributes yet."
+msgstr "Aucun attribut pour l’instant."
+
+#: admin/js/build/index.js:8
+msgid "Order of the values"
+msgstr "Ordre des valeurs"
+
+#: admin/js/build/index.js:8
+msgid "Add the attribute"
+msgstr "Ajouter l’attribut"
+
+#: admin/js/build/index.js:8
+msgid "Attribute added. Now add its values."
+msgstr "Attribut ajouté. Ajoutez maintenant ses valeurs."
+
+#: admin/js/build/index.js:8
+msgid "Description of the next image (optional)"
+msgstr "Description de la prochaine image (facultatif)"
+
+#: admin/js/build/index.js:8
+msgid "Read aloud to visitors who cannot see the image."
+msgstr "Lue à voix haute aux visiteurs qui ne peuvent pas voir l’image."
+
+#: admin/js/build/index.js:8
+msgid "Uploading…"
+msgstr "Envoi en cours…"
+
+#: admin/js/build/index.js:8
+msgid "Upload an image"
+msgstr "Envoyer une image"
+
+#: admin/js/build/index.js:8
+msgid "JPEG, PNG or WebP."
+msgstr "JPEG, PNG ou WebP."
+
+#: admin/js/build/index.js:8
+msgid "No images yet. Upload the first one."
+msgstr "Aucune image pour l’instant. Envoyez la première."
+
+#. translators: %d: image ID.
+#: admin/js/build/index.js:9
+#: admin/js/build/index.js:11
+#, js-format
+msgid "Image %d"
+msgstr "Image %d"
+
+#: admin/js/build/index.js:9
+msgid "Show more images"
+msgstr "Afficher plus d’images"
+
+#. translators: %d: number of images.
+#: admin/js/build/index.js:10
+#, js-format
+msgid "Use %d image"
+msgid_plural "Use %d images"
+msgstr[0] "Utiliser %d image"
+msgstr[1] "Utiliser %d images"
+
+#: admin/js/build/index.js:10
+msgid "Use this image"
+msgstr "Utiliser cette image"
+
+#: admin/js/build/index.js:11
+msgid "No image."
+msgstr "Aucune image."
+
+#: admin/js/build/index.js:11
+msgid "Replace"
+msgstr "Remplacer"
+
+#: admin/js/build/index.js:11
+msgid "Choose an image"
+msgstr "Choisir une image"
+
+#: admin/js/build/index.js:11
+#: admin/js/build/index.js:16
+#: public/js/build/selection.js:13
+msgid "Remove"
+msgstr "Retirer"
+
+#: admin/js/build/index.js:11
+#: admin/js/build/index.js:21
+msgid "Product image"
+msgstr "Image du produit"
+
+#: admin/js/build/index.js:11
+msgid "No additional images."
+msgstr "Aucune image supplémentaire."
+
+#: admin/js/build/index.js:11
+msgid "Move earlier"
+msgstr "Déplacer vers l’avant"
+
+#: admin/js/build/index.js:11
+msgid "Move later"
+msgstr "Déplacer vers l’arrière"
+
+#: admin/js/build/index.js:11
+msgid "Remove from the gallery"
+msgstr "Retirer de la galerie"
+
+#: admin/js/build/index.js:11
+msgid "Add images"
+msgstr "Ajouter des images"
+
+#: admin/js/build/index.js:11
+msgid "Gallery images"
+msgstr "Images de la galerie"
+
+#: admin/js/build/index.js:11
+msgid "Add a category"
+msgstr "Ajouter une catégorie"
+
+#: admin/js/build/index.js:11
+msgid "Edit the category"
+msgstr "Modifier la catégorie"
+
+#: admin/js/build/index.js:11
+msgid "Parent category"
+msgstr "Catégorie parente"
+
+#: admin/js/build/index.js:11
+msgid "None (top level)"
+msgstr "Aucune (premier niveau)"
+
+#: admin/js/build/index.js:11
+#: admin/js/build/index.js:19
+#: admin/js/build/index.js:25
+msgid "Image"
+msgstr "Image"
+
+#: admin/js/build/index.js:11
+msgid "Category image"
+msgstr "Image de la catégorie"
+
+#: admin/js/build/index.js:11
+msgid "Add the category"
+msgstr "Ajouter la catégorie"
+
+#: admin/js/build/index.js:11
+msgid "Search categories"
+msgstr "Rechercher des catégories"
+
+#: admin/js/build/index.js:11
+msgid "No categories match this search."
+msgstr "Aucune catégorie ne correspond à cette recherche."
+
+#: admin/js/build/index.js:11
+#: admin/js/build/index.js:16
+msgid "No categories yet."
+msgstr "Aucune catégorie pour l’instant."
+
+#. translators: %s: category name.
+#: admin/js/build/index.js:12
+#, js-format
+msgid "Category “%s” added."
+msgstr "Catégorie « %s » ajoutée."
+
+#. translators: %s: category name.
+#: admin/js/build/index.js:13
+#, js-format
+msgid "Category “%s” saved."
+msgstr "Catégorie « %s » enregistrée."
+
+#. translators: %s: category name.
+#: admin/js/build/index.js:14
+#, js-format
+msgid "Delete the category “%s”?"
+msgstr "Supprimer la catégorie « %s » ?"
+
+#: admin/js/build/index.js:14
+msgid "Only a category without products or sub-categories can be deleted. Deletion is permanent."
+msgstr "Seule une catégorie sans produits ni sous-catégories peut être supprimée. La suppression est définitive."
+
+#. translators: %s: category name.
+#: admin/js/build/index.js:15
+#, js-format
+msgid "Category “%s” deleted."
+msgstr "Catégorie « %s » supprimée."
+
+#: admin/js/build/index.js:15
+msgid "Published"
+msgstr "Publié"
+
+#: admin/js/build/index.js:15
+msgid "Draft"
+msgstr "Brouillon"
+
+#: admin/js/build/index.js:15
+msgid "Variable product"
+msgstr "Produit variable"
+
+#: admin/js/build/index.js:15
+msgid "Simple product"
+msgstr "Produit simple"
+
+#: admin/js/build/index.js:15
+msgid "Price per variation"
+msgstr "Prix par variation"
+
+#: admin/js/build/index.js:15
+#: admin/js/build/index.js:18
+#: admin/js/build/index.js:25
+msgid "Price on request"
+msgstr "Prix sur demande"
+
+#: admin/js/build/index.js:15
+msgid "This type of product is not managed by MadaCommerce."
+msgstr "Ce type de produit n’est pas géré par MadaCommerce."
+
+#: admin/js/build/index.js:15
+msgid "The price is not a whole number of ariary."
+msgstr "Le prix n’est pas un nombre entier d’ariary."
+
+#: admin/js/build/index.js:15
+msgid "The product is on request but still has a price."
+msgstr "Le produit est sur demande mais a encore un prix."
+
+#: admin/js/build/index.js:15
+msgid "The product has a sale price, which MadaCommerce does not use."
+msgstr "Le produit a un prix promotionnel, que MadaCommerce n’utilise pas."
+
+#: admin/js/build/index.js:15
+msgid "The variable product has its own price; prices belong to its variations."
+msgstr "Le produit variable a son propre prix ; les prix appartiennent à ses variations."
+
+#: admin/js/build/index.js:15
+msgid "A variation does not match the attributes of the product."
+msgstr "Une variation ne correspond pas aux attributs du produit."
+
+#: admin/js/build/index.js:15
+msgid "The product is published without any valid variation."
+msgstr "Le produit est publié sans aucune variation valide."
+
+#. translators: %s: attribute name.
+#: admin/js/build/index.js:16
+#, js-format
+msgid "Values of %s"
+msgstr "Valeurs de %s"
+
+#: admin/js/build/index.js:16
+msgid "This attribute has no values yet."
+msgstr "Cet attribut n’a pas encore de valeur."
+
+#: admin/js/build/index.js:16
+msgid "Manage the values (new tab)"
+msgstr "Gérer les valeurs (nouvel onglet)"
+
+#: admin/js/build/index.js:16
+msgid "Refresh the values"
+msgstr "Actualiser les valeurs"
+
+#: admin/js/build/index.js:16
+msgid "Choose the attributes and values of this product. Those used for variations let you create one variation per combination, each with its own price."
+msgstr "Choisissez les attributs et les valeurs de ce produit. Ceux utilisés pour les variations permettent de créer une variation par combinaison, chacune avec son propre prix."
+
+#: admin/js/build/index.js:16
+msgid "Characteristics shown on the product page, such as the material."
+msgstr "Caractéristiques affichées sur la page du produit, comme la matière."
+
+#: admin/js/build/index.js:16
+msgid "Custom attribute"
+msgstr "Attribut personnalisé"
+
+#: admin/js/build/index.js:16
+msgid "Shown on the product page"
+msgstr "Affiché sur la page du produit"
+
+#: admin/js/build/index.js:16
+msgid "Used for variations"
+msgstr "Utilisé pour les variations"
+
+#: admin/js/build/index.js:16
+msgid "Choose…"
+msgstr "Choisir…"
+
+#: admin/js/build/index.js:16
+msgid "Custom attribute (this product only)"
+msgstr "Attribut personnalisé (ce produit seulement)"
+
+#: admin/js/build/index.js:16
+msgid "any"
+msgstr "au choix"
+
+#. translators: 1: attribute name, 2: value.
+#. translators: 1: attribute name, 2: chosen value.
+#: admin/js/build/index.js:17
+#: public/js/build/selection.js:2
+#, js-format
+msgid "%1$s: %2$s"
+msgstr "%1$s : %2$s"
+
+#: admin/js/build/index.js:17
+#: admin/js/build/index.js:19
+msgid "Add a variation"
+msgstr "Ajouter une variation"
+
+#: admin/js/build/index.js:17
+msgid "Edit the variation"
+msgstr "Modifier la variation"
+
+#: admin/js/build/index.js:17
+msgid "Variation added."
+msgstr "Variation ajoutée."
+
+#: admin/js/build/index.js:17
+msgid "Variation saved."
+msgstr "Variation enregistrée."
+
+#. translators: %s: attribute name.
+#: admin/js/build/index.js:18
+#, js-format
+msgid "Any %s"
+msgstr "%s : au choix"
+
+#: admin/js/build/index.js:18
+#: admin/js/build/index.js:20
+msgid "Price mode"
+msgstr "Mode de prix"
+
+#: admin/js/build/index.js:18
+#: admin/js/build/index.js:20
+#: admin/js/build/index.js:25
+msgid "Fixed price"
+msgstr "Prix fixe"
+
+#: admin/js/build/index.js:18
+#: admin/js/build/index.js:20
+msgid "Price in ariary"
+msgstr "Prix en ariary"
+
+#. translators: %s: formatted price, such as 35 000 Ar.
+#: admin/js/build/index.js:19
+#: admin/js/build/index.js:21
+#, js-format
+msgid "Shown as %s."
+msgstr "Affiché ainsi : %s."
+
+#: admin/js/build/index.js:19
+#: admin/js/build/index.js:21
+msgid "A whole number, without decimals."
+msgstr "Un nombre entier, sans décimales."
+
+#: admin/js/build/index.js:19
+#: admin/js/build/index.js:21
+msgid "Reference (SKU)"
+msgstr "Référence (UGS)"
+
+#: admin/js/build/index.js:19
+msgid "Variation image"
+msgstr "Image de la variation"
+
+#: admin/js/build/index.js:19
+msgid "Add the variation"
+msgstr "Ajouter la variation"
+
+#: admin/js/build/index.js:19
+msgid "Variations"
+msgstr "Variations"
+
+#: admin/js/build/index.js:19
+msgid "Save the product to use the changed attributes in its variations."
+msgstr "Enregistrez le produit pour utiliser les attributs modifiés dans ses variations."
+
+#: admin/js/build/index.js:19
+msgid "Mark at least one attribute as used for variations, then save the product, to add variations."
+msgstr "Pour ajouter des variations, marquez au moins un attribut comme utilisé pour les variations, puis enregistrez le produit."
+
+#: admin/js/build/index.js:19
+msgid "No variations yet. A variable product needs at least one valid variation to be visible in the shop."
+msgstr "Aucune variation pour l’instant. Un produit variable a besoin d’au moins une variation valide pour être visible sur la boutique."
+
+#: admin/js/build/index.js:19
+msgid "Variation"
+msgstr "Variation"
+
+#: admin/js/build/index.js:19
+#: admin/js/build/index.js:20
+#: admin/js/build/index.js:25
+msgid "Price"
+msgstr "Prix"
+
+#: admin/js/build/index.js:19
+#: admin/js/build/index.js:21
+msgid "Reference"
+msgstr "Référence"
+
+#. translators: %s: variation description, such as "Colour: Red".
+#: admin/js/build/index.js:20
+#, js-format
+msgid "Delete the variation “%s”?"
+msgstr "Supprimer la variation « %s » ?"
+
+#: admin/js/build/index.js:20
+msgid "Deleting a variation is permanent."
+msgstr "La suppression d’une variation est définitive."
+
+#: admin/js/build/index.js:20
+msgid "Variation deleted."
+msgstr "Variation supprimée."
+
+#: admin/js/build/index.js:20
+msgid "The changes to this product are not saved. Leave anyway?"
+msgstr "Les modifications de ce produit ne sont pas enregistrées. Quitter quand même ?"
+
+#: admin/js/build/index.js:20
+msgid "Edit product"
+msgstr "Modifier le produit"
+
+#: admin/js/build/index.js:20
+msgid "Back to the products"
+msgstr "Retour aux produits"
+
+#: admin/js/build/index.js:20
+#: admin/js/build/index.js:25
+msgid "Add a product"
+msgstr "Ajouter un produit"
+
+#: admin/js/build/index.js:20
+msgid "← All products"
+msgstr "← Tous les produits"
+
+#: admin/js/build/index.js:20
+msgid "This product was changed in WooCommerce in a way MadaCommerce does not support, so it cannot be edited here. Fix it in WooCommerce, or delete it."
+msgstr "Ce produit a été modifié dans WooCommerce d’une manière que MadaCommerce ne prend pas en charge : il ne peut donc pas être modifié ici. Corrigez-le dans WooCommerce, ou supprimez-le."
+
+#: admin/js/build/index.js:20
+msgid "Product created."
+msgstr "Produit créé."
+
+#: admin/js/build/index.js:20
+msgid "Product saved."
+msgstr "Produit enregistré."
+
+#: admin/js/build/index.js:20
+msgid "Short description"
+msgstr "Description courte"
+
+#: admin/js/build/index.js:20
+msgid "Shown next to the price on the product page."
+msgstr "Affichée à côté du prix sur la page du produit."
+
+#: admin/js/build/index.js:20
+msgid "Each variation of this product has its own price. Choose the attributes below, create the product, then add its variations."
+msgstr "Chaque variation de ce produit a son propre prix. Choisissez les attributs ci-dessous, créez le produit, puis ajoutez ses variations."
+
+#: admin/js/build/index.js:20
+msgid "Each variation of this product has its own price: see the variations below."
+msgstr "Chaque variation de ce produit a son propre prix : voir les variations ci-dessous."
+
+#: admin/js/build/index.js:20
+msgid "Price on request: no price is shown, buyers ask for it"
+msgstr "Prix sur demande : aucun prix n’est affiché, les acheteurs le demandent"
+
+#: admin/js/build/index.js:21
+msgid "Optional. Must be unique in the shop."
+msgstr "Facultatif. Doit être unique dans la boutique."
+
+#: admin/js/build/index.js:21
+msgid "Publication"
+msgstr "Publication"
+
+#: admin/js/build/index.js:21
+msgid "Type of product"
+msgstr "Type de produit"
+
+#: admin/js/build/index.js:21
+msgid "Variable product: several versions, such as sizes or colours, each with its own price"
+msgstr "Produit variable : plusieurs versions, comme des tailles ou des couleurs, chacune avec son propre prix"
+
+#: admin/js/build/index.js:21
+msgid "The type cannot change after creation."
+msgstr "Le type ne peut plus changer après la création."
+
+#: admin/js/build/index.js:21
+msgid "Visible in the shop"
+msgstr "Visible sur la boutique"
+
+#: admin/js/build/index.js:21
+msgid "Visitors can see this product."
+msgstr "Les visiteurs peuvent voir ce produit."
+
+#: admin/js/build/index.js:21
+msgid "Draft: only shop members can see it."
+msgstr "Brouillon : seuls les membres de la boutique peuvent le voir."
+
+#: admin/js/build/index.js:21
+msgid "View in the shop"
+msgstr "Voir sur la boutique"
+
+#: admin/js/build/index.js:21
+msgid "Create the product"
+msgstr "Créer le produit"
+
+#: admin/js/build/index.js:21
+msgid "Without a category, WooCommerce puts the product in the default category of the shop."
+msgstr "Sans catégorie, WooCommerce place le produit dans la catégorie par défaut de la boutique."
+
+#: admin/js/build/index.js:21
+msgid "Gallery"
+msgstr "Galerie"
+
+#. translators: %s: product name.
+#: admin/js/build/index.js:22
+#: admin/js/build/index.js:26
+#, js-format
+msgid "Delete “%s”?"
+msgstr "Supprimer « %s » ?"
+
+#: admin/js/build/index.js:22
+#: admin/js/build/index.js:26
+msgid "The product is moved to the trash and disappears from the shop. A site administrator can restore it from WooCommerce."
+msgstr "Le produit est mis à la corbeille et disparaît de la boutique. Un administrateur du site peut le restaurer depuis WooCommerce."
+
+#. translators: %s: product name.
+#: admin/js/build/index.js:23
+#: admin/js/build/index.js:27
+#, js-format
+msgid "“%s” was moved to the trash."
+msgstr "« %s » a été mis à la corbeille."
+
+#. translators: %d: number of items.
+#: admin/js/build/index.js:24
+#, js-format
+msgid "%d item"
+msgid_plural "%d items"
+msgstr[0] "%d élément"
+msgstr[1] "%d éléments"
+
+#: admin/js/build/index.js:24
+msgid "Previous page"
+msgstr "Page précédente"
+
+#. translators: 1: current page, 2: number of pages.
+#: admin/js/build/index.js:25
+#, js-format
+msgid "Page %1$d of %2$d"
+msgstr "Page %1$d sur %2$d"
+
+#: admin/js/build/index.js:25
+msgid "Next page"
+msgstr "Page suivante"
+
+#: admin/js/build/index.js:25
+msgid "Search products"
+msgstr "Rechercher des produits"
+
+#: admin/js/build/index.js:25
+msgid "Name, description or reference"
+msgstr "Nom, description ou référence"
+
+#: admin/js/build/index.js:25
+#: admin/js/build/index.js:30
+#: admin/js/build/index.js:43
+msgid "Status"
+msgstr "Statut"
+
+#: admin/js/build/index.js:25
+#: admin/js/build/index.js:30
+#: admin/js/build/index.js:43
+msgid "All"
+msgstr "Tous"
+
+#: admin/js/build/index.js:25
+msgid "Type"
+msgstr "Type"
+
+#: admin/js/build/index.js:25
+msgid "Category"
+msgstr "Catégorie"
+
+#: admin/js/build/index.js:25
+msgid "No products match these filters."
+msgstr "Aucun produit ne correspond à ces filtres."
+
+#: admin/js/build/index.js:25
+msgid "Clear the filters"
+msgstr "Effacer les filtres"
+
+#: admin/js/build/index.js:25
+msgid "No products yet."
+msgstr "Aucun produit pour l’instant."
+
+#: admin/js/build/index.js:25
+msgid "Add your first product"
+msgstr "Ajouter votre premier produit"
+
+#: admin/js/build/index.js:25
+msgid "Last modified"
+msgstr "Dernière modification"
+
+#: admin/js/build/index.js:25
+msgid "(no name)"
+msgstr "(sans nom)"
+
+#: admin/js/build/index.js:25
+msgid "To fix in WooCommerce"
+msgstr "À corriger dans WooCommerce"
+
+#: admin/js/build/index.js:27
+msgid "Active"
+msgstr "Actif"
+
+#: admin/js/build/index.js:27
+msgid "Deactivated"
+msgstr "Désactivé"
+
+#: admin/js/build/index.js:27
+msgid "Waiting for an answer"
+msgstr "En attente de réponse"
+
+#: admin/js/build/index.js:27
+msgid "Accepted"
+msgstr "Acceptée"
+
+#: admin/js/build/index.js:27
+msgid "Expired"
+msgstr "Expirée"
+
+#: admin/js/build/index.js:27
+msgid "Cancelled"
+msgstr "Annulée"
+
+#. translators: %s: email address.
+#: admin/js/build/index.js:28
+#, js-format
+msgid "Invitation sent again to %s. The previous link no longer works."
+msgstr "Invitation renvoyée à %s. Le lien précédent ne fonctionne plus."
+
+#. translators: %s: email address.
+#: admin/js/build/index.js:29
+#, js-format
+msgid "Invitation sent to %s."
+msgstr "Invitation envoyée à %s."
+
+#. translators: %s: email address.
+#: admin/js/build/index.js:30
+#, js-format
+msgid "The invitation to %s is saved, but the email could not be sent. Check that the site can send emails, then resend it."
+msgstr "L’invitation à %s est enregistrée, mais l’e-mail n’a pas pu être envoyé. Vérifiez que le site peut envoyer des e-mails, puis renvoyez-la."
+
+#: admin/js/build/index.js:30
+msgid "No invitation has this status."
+msgstr "Aucune invitation n’a ce statut."
+
+#: admin/js/build/index.js:30
+msgid "No invitation yet. Invite a collaborator to manage the catalogue with you."
+msgstr "Aucune invitation pour l’instant. Invitez un collaborateur à gérer le catalogue avec vous."
+
+#: admin/js/build/index.js:30
+#: admin/js/build/index.js:43
+msgid "Email"
+msgstr "E-mail"
+
+#: admin/js/build/index.js:30
+msgid "Sent"
+msgstr "Envoyée"
+
+#: admin/js/build/index.js:30
+msgid "Invited by"
+msgstr "Invité par"
+
+#: admin/js/build/index.js:30
+msgid "Resend"
+msgstr "Renvoyer"
+
+#. translators: %s: date.
+#: admin/js/build/index.js:31
+#, js-format
+msgid "Valid until %s"
+msgstr "Valable jusqu’au %s"
+
+#. translators: %s: email address.
+#: admin/js/build/index.js:32
+#, js-format
+msgid "Cancel the invitation to %s?"
+msgstr "Annuler l’invitation à %s ?"
+
+#: admin/js/build/index.js:32
+msgid "The link in the email will no longer work. You can invite this address again later."
+msgstr "Le lien de l’e-mail ne fonctionnera plus. Vous pourrez inviter cette adresse à nouveau plus tard."
+
+#: admin/js/build/index.js:32
+msgid "Cancel the invitation"
+msgstr "Annuler l’invitation"
+
+#. translators: %s: email address.
+#: admin/js/build/index.js:33
+#, js-format
+msgid "Invitation to %s cancelled. Its link no longer works."
+msgstr "Invitation à %s annulée. Son lien ne fonctionne plus."
+
+#: admin/js/build/index.js:33
+#: admin/js/build/index.js:44
+msgid "Invite a collaborator"
+msgstr "Inviter un collaborateur"
+
+#: admin/js/build/index.js:33
+msgid "The person receives an email with a link valid for seven days. They join as a Collaborator: they manage the catalogue, not the settings or the members."
+msgstr "La personne reçoit un e-mail avec un lien valable sept jours. Elle rejoint la boutique comme Collaborator : elle gère le catalogue, pas les paramètres ni les membres."
+
+#: admin/js/build/index.js:33
+msgid "Email address"
+msgstr "Adresse e-mail"
+
+#: admin/js/build/index.js:33
+msgid "Send the invitation"
+msgstr "Envoyer l’invitation"
+
+#. translators: %s: member name.
+#: admin/js/build/index.js:34
+#, js-format
+msgid "Make %s an Owner?"
+msgstr "Nommer %s Owner ?"
+
+#: admin/js/build/index.js:34
+msgid "Owners manage the settings and the members, including the other Owners."
+msgstr "Les Owners gèrent les paramètres et les membres, y compris les autres Owners."
+
+#: admin/js/build/index.js:34
+#: admin/js/build/index.js:43
+msgid "Make Owner"
+msgstr "Nommer Owner"
+
+#. translators: %s: member name.
+#: admin/js/build/index.js:35
+#, js-format
+msgid "%s is now an Owner."
+msgstr "%s est maintenant Owner."
+
+#. translators: %s: member name.
+#: admin/js/build/index.js:36
+#, js-format
+msgid "Make %s a Collaborator?"
+msgstr "Nommer %s Collaborator ?"
+
+#: admin/js/build/index.js:36
+msgid "Collaborators keep the catalogue, but no longer manage the settings or the members."
+msgstr "Les Collaborators gardent le catalogue, mais ne gèrent plus les paramètres ni les membres."
+
+#: admin/js/build/index.js:36
+#: admin/js/build/index.js:43
+msgid "Make Collaborator"
+msgstr "Nommer Collaborator"
+
+#. translators: %s: member name.
+#: admin/js/build/index.js:37
+#, js-format
+msgid "%s is now a Collaborator."
+msgstr "%s est maintenant Collaborator."
+
+#. translators: %s: member name.
+#: admin/js/build/index.js:38
+#, js-format
+msgid "Deactivate %s?"
+msgstr "Désactiver %s ?"
+
+#: admin/js/build/index.js:38
+msgid "They can no longer use MadaCommerce, on this site or in the app, until you reactivate them. They are logged out of the app now."
+msgstr "Ce membre ne peut plus utiliser MadaCommerce, sur ce site ou dans l’application, jusqu’à ce que vous le réactiviez. Il est déconnecté de l’application dès maintenant."
+
+#: admin/js/build/index.js:38
+#: admin/js/build/index.js:43
+msgid "Deactivate"
+msgstr "Désactiver"
+
+#. translators: %s: member name.
+#: admin/js/build/index.js:39
+#, js-format
+msgid "%s is deactivated."
+msgstr "%s est désactivé."
+
+#. translators: %s: member name.
+#: admin/js/build/index.js:40
+#, js-format
+msgid "Reactivate %s?"
+msgstr "Réactiver %s ?"
+
+#: admin/js/build/index.js:40
+msgid "They get back the access of their role."
+msgstr "Ce membre retrouve l’accès de son rôle."
+
+#: admin/js/build/index.js:40
+#: admin/js/build/index.js:43
+msgid "Reactivate"
+msgstr "Réactiver"
+
+#. translators: %s: member name.
+#: admin/js/build/index.js:41
+#, js-format
+msgid "%s is reactivated."
+msgstr "%s est réactivé."
+
+#. translators: %s: member name.
+#: admin/js/build/index.js:42
+#, js-format
+msgid "Revoke the access of %s?"
+msgstr "Retirer l’accès de %s ?"
+
+#: admin/js/build/index.js:42
+msgid "They leave the shop and are logged out of the app. Their WordPress account and the products they created are kept. To give them access again, invite them."
+msgstr "Ce membre quitte la boutique et est déconnecté de l’application. Son compte WordPress et les produits qu’il a créés sont conservés. Pour lui redonner accès, invitez-le."
+
+#: admin/js/build/index.js:42
+#: admin/js/build/index.js:43
+msgid "Revoke the access"
+msgstr "Retirer l’accès"
+
+#. translators: %s: member name.
+#: admin/js/build/index.js:43
+#, js-format
+msgid "%s no longer has access to the shop."
+msgstr "%s n’a plus accès à la boutique."
+
+#: admin/js/build/index.js:43
+msgid "Search members"
+msgstr "Rechercher des membres"
+
+#: admin/js/build/index.js:43
+msgid "Name or email"
+msgstr "Nom ou e-mail"
+
+#: admin/js/build/index.js:43
+msgid "Role"
+msgstr "Rôle"
+
+#: admin/js/build/index.js:43
+msgid "No member matches these filters."
+msgstr "Aucun membre ne correspond à ces filtres."
+
+#: admin/js/build/index.js:43
+msgid "No member yet."
+msgstr "Aucun membre pour l’instant."
+
+#: admin/js/build/index.js:43
+msgid "You"
+msgstr "Vous"
+
+#. translators: 1: member name, 2: role, such as Owner.
+#: admin/js/build/index.js:44
+#, js-format
+msgid "Hello %1$s. You are connected as %2$s."
+msgstr "Bonjour %1$s. Vous êtes connecté en tant que %2$s."
+
+#: admin/js/build/index.js:44
+msgid "Configuration status"
+msgstr "État de la configuration"
+
+#: admin/js/build/index.js:44
+msgid "The catalogue is unavailable until the site administrator fixes the configuration below."
+msgstr "Le catalogue est indisponible tant que l’administrateur du site n’a pas corrigé la configuration ci-dessous."
+
+#: admin/js/build/index.js:44
+msgid "The settings are not saved. Leave anyway?"
+msgstr "Les paramètres ne sont pas enregistrés. Quitter quand même ?"
+
+#: admin/js/build/index.js:44
+msgid "No contact channel is enabled: buyers cannot send their selection. Enable WhatsApp or Messenger below."
+msgstr "Aucun moyen de contact n’est activé : les acheteurs ne peuvent pas envoyer leur sélection. Activez WhatsApp ou Messenger ci-dessous."
+
+#: admin/js/build/index.js:44
+msgid "Settings saved."
+msgstr "Paramètres enregistrés."
+
+#: admin/js/build/index.js:44
+msgid "Shop"
+msgstr "Boutique"
+
+#: admin/js/build/index.js:44
+msgid "Shop name"
+msgstr "Nom de la boutique"
+
+#: admin/js/build/index.js:44
+msgid "Shown to buyers in the message that sends their selection."
+msgstr "Affiché aux acheteurs dans le message qui envoie leur sélection."
+
+#: admin/js/build/index.js:44
+msgid "WhatsApp"
+msgstr "WhatsApp"
+
+#: admin/js/build/index.js:44
+msgid "Buyers can send their selection on WhatsApp"
+msgstr "Les acheteurs peuvent envoyer leur sélection sur WhatsApp"
+
+#: admin/js/build/index.js:44
+msgid "WhatsApp number"
+msgstr "Numéro WhatsApp"
+
+#: admin/js/build/index.js:44
+msgid "International format, with the country code: for example 261 34 00 000 00."
+msgstr "Format international, avec l’indicatif du pays : par exemple 261 34 00 000 00."
+
+#: admin/js/build/index.js:44
+msgid "Try the saved number"
+msgstr "Essayer le numéro enregistré"
+
+#: admin/js/build/index.js:44
+msgid "Messenger"
+msgstr "Messenger"
+
+#: admin/js/build/index.js:44
+msgid "Buyers can send their selection on Messenger"
+msgstr "Les acheteurs peuvent envoyer leur sélection sur Messenger"
+
+#: admin/js/build/index.js:44
+msgid "Messenger link"
+msgstr "Lien Messenger"
+
+#: admin/js/build/index.js:44
+msgid "The link of your Facebook page on Messenger, for example https://m.me/your-page."
+msgstr "Le lien de votre page Facebook sur Messenger, par exemple https://m.me/votre-page."
+
+#: admin/js/build/index.js:44
+msgid "Try the saved link"
+msgstr "Essayer le lien enregistré"
+
+#: admin/js/build/index.js:44
+msgid "Save the settings"
+msgstr "Enregistrer les paramètres"
+
+#: admin/js/build/index.js:44
+msgid "Invitations"
+msgstr "Invitations"
+
+#: admin/js/build/index.js:44
+msgid "This screen is not available. Reload the page."
+msgstr "Cet écran n’est pas disponible. Rechargez la page."
+
+#: public/js/build/blocks/contact-cart/index.js:1
+msgid "Contact cart"
+msgstr "Panier de contact"
+
+#: public/js/build/blocks/contact-cart/index.js:1
+msgid "Buyers see their selection here, and send it to the shop."
+msgstr "Les acheteurs voient leur sélection ici et l’envoient à la boutique."
+
+#: public/js/build/selection.js:2
+msgid "See my selection"
+msgstr "Voir ma sélection"
+
+#: public/js/build/selection.js:2
+msgid "Choose the options of the product first."
+msgstr "Choisissez d’abord les options du produit."
+
+#. translators: 1: quantity, 2: product name, with the chosen options.
+#: public/js/build/selection.js:3
+#, js-format
+msgid "%1$d × %2$s added to your selection."
+msgstr "%1$d × %2$s ajouté à votre sélection."
+
+#: public/js/build/selection.js:3
+msgid "Your browser does not keep it: it will be lost when you leave this page."
+msgstr "Votre navigateur ne la conserve pas : elle sera perdue quand vous quitterez cette page."
+
+#. translators: %d: quantity.
+#: public/js/build/selection.js:4
+#, js-format
+msgid "Quantity: %d"
+msgstr "Quantité : %d"
+
+#. translators: %s: price, such as "15 000 Ar".
+#: public/js/build/selection.js:5
+#: public/js/build/selection.js:9
+#, js-format
+msgid "Unit price: %s"
+msgstr "Prix unitaire : %s"
+
+#. translators: %s: price, such as "30 000 Ar".
+#: public/js/build/selection.js:6
+#: public/js/build/selection.js:10
+#, js-format
+msgid "Subtotal: %s"
+msgstr "Sous-total : %s"
+
+#. translators: %s: price, such as "45 000 Ar".
+#: public/js/build/selection.js:7
+#: public/js/build/selection.js:13
+#, js-format
+msgid "Total: %s"
+msgstr "Total : %s"
+
+#: public/js/build/selection.js:7
+msgid "Prices as shown when the products were selected."
+msgstr "Prix tels qu’affichés lors de la sélection des produits."
+
+#. translators: %d: number of products left out of the message.
+#: public/js/build/selection.js:8
+#, js-format
+msgid "… and %d other product."
+msgid_plural "… and %d other products."
+msgstr[0] "… et %d autre produit."
+msgstr[1] "… et %d autres produits."
+
+#: public/js/build/selection.js:8
+msgid "Send on WhatsApp"
+msgstr "Envoyer sur WhatsApp"
+
+#: public/js/build/selection.js:8
+msgid "Send on Messenger"
+msgstr "Envoyer sur Messenger"
+
+#. translators: %s: product name, with its variation.
+#: public/js/build/selection.js:11
+#, js-format
+msgid "Quantity: %s"
+msgstr "Quantité : %s"
+
+#. translators: %s: product name, with its variation.
+#: public/js/build/selection.js:12
+#, js-format
+msgid "Remove: %s"
+msgstr "Retirer : %s"
+
+#: public/js/build/selection.js:13
+msgid "Prices are indicative, as they were when you selected the products."
+msgstr "Les prix sont indicatifs, tels qu’ils étaient lorsque vous avez sélectionné les produits."
+
+#: public/js/build/selection.js:13
+msgid "Your previous selection could not be read, so it was emptied. Add the products again."
+msgstr "Votre sélection précédente n’a pas pu être lue : elle a donc été vidée. Ajoutez à nouveau les produits."
+
+#: public/js/build/selection.js:13
+msgid "Your selection is empty."
+msgstr "Votre sélection est vide."
+
+#: public/js/build/selection.js:13
+msgid "Browse the products"
+msgstr "Parcourir les produits"
+
+#: public/js/build/selection.js:13
+msgid "(opens in a new tab)"
+msgstr "(s’ouvre dans un nouvel onglet)"
+
+#: public/js/build/selection.js:13
+msgid "Send my selection"
+msgstr "Envoyer ma sélection"
+
+#. translators: %d: number of articles.
+#: public/js/build/selection.js:14
+#, js-format
+msgid "My selection, %d article"
+msgid_plural "My selection, %d articles"
+msgstr[0] "Ma sélection, %d article"
+msgstr[1] "Ma sélection, %d articles"
+
+#: public/js/build/selection.js:14
+msgid "Send your selection to the shop, then continue the conversation with the seller. Nothing is ordered or paid here."
+msgstr "Envoyez votre sélection à la boutique, puis poursuivez la conversation avec le vendeur. Rien n’est commandé ni payé ici."
+
+#: public/js/build/selection.js:14
+msgid "The shop has not set up a way to contact it yet. Your selection is kept in this browser: come back later to send it."
+msgstr "La boutique n’a pas encore indiqué comment la contacter. Votre sélection est conservée dans ce navigateur : revenez plus tard pour l’envoyer."
+
+#: public/js/build/selection.js:14
+msgid "Summary of your selection"
+msgstr "Récapitulatif de votre sélection"
+
+#: public/js/build/selection.js:14
+msgid "Copy the summary"
+msgstr "Copier le récapitulatif"
+
+#. translators: %d: largest quantity.
+#: public/js/build/selection.js:15
+#, js-format
+msgid "Enter a whole number from 1 to %d."
+msgstr "Saisissez un nombre entier de 1 à %d."
+
+#: public/js/build/selection.js:15
+msgid "The quantity is at least 1. Use \"Remove\" to take the product out of your selection."
+msgstr "La quantité est d’au moins 1. Utilisez « Retirer » pour enlever le produit de votre sélection."
+
+#. translators: %d: largest quantity.
+#: public/js/build/selection.js:16
+#, js-format
+msgid "The quantity is at most %d."
+msgstr "La quantité est d’au plus %d."
+
+#. translators: %s: product name, with its variation.
+#: public/js/build/selection.js:17
+#, js-format
+msgid "%s removed from your selection."
+msgstr "%s retiré de votre sélection."
+
+#: public/js/build/selection.js:17
+msgid "WhatsApp opens with your message. Send it to start the conversation with the shop; your selection is kept here."
+msgstr "WhatsApp s’ouvre avec votre message. Envoyez-le pour commencer la conversation avec la boutique ; votre sélection est conservée ici."
+
+#: public/js/build/selection.js:17
+msgid "Your selection is too long for one WhatsApp message: the message lists the first products. The full summary was copied: paste it in the conversation to complete your request."
+msgstr "Votre sélection est trop longue pour un seul message WhatsApp : le message liste les premiers produits. Le récapitulatif complet a été copié : collez-le dans la conversation pour compléter votre demande."
+
+#: public/js/build/selection.js:17
+msgid "Your selection is too long for one WhatsApp message: the message lists the first products. Copy the full summary below and paste it in the conversation to complete your request."
+msgstr "Votre sélection est trop longue pour un seul message WhatsApp : le message liste les premiers produits. Copiez le récapitulatif complet ci-dessous et collez-le dans la conversation pour compléter votre demande."
+
+#: public/js/build/selection.js:17
+msgid "Your summary was copied. Paste it in the conversation to send your request to the shop."
+msgstr "Votre récapitulatif a été copié. Collez-le dans la conversation pour envoyer votre demande à la boutique."
+
+#: public/js/build/selection.js:17
+msgid "The summary could not be copied automatically. Copy it below, then paste it in the conversation to send your request to the shop."
+msgstr "Le récapitulatif n’a pas pu être copié automatiquement. Copiez-le ci-dessous, puis collez-le dans la conversation pour envoyer votre demande à la boutique."
+
+#: public/js/build/selection.js:17
+msgid "Summary copied."
+msgstr "Récapitulatif copié."
+
+#: public/js/build/selection.js:17
+msgid "The summary could not be copied. It is selected: copy it with your device, then paste it in the conversation."
+msgstr "Le récapitulatif n’a pas pu être copié. Il est sélectionné : copiez-le avec votre appareil, puis collez-le dans la conversation."
+
+#: public/js/build/blocks/add-to-selection/block.json
+msgctxt "block title"
+msgid "Add to my selection"
+msgstr "Ajouter à ma sélection"
+
+#: public/js/build/blocks/add-to-selection/block.json
+msgctxt "block description"
+msgid "Button that adds the product to the buyer's selection, with a quantity field. On a variable product, it comes with the choice of options. MadaCommerce already places it on product pages; use this block for other templates."
+msgstr "Bouton qui ajoute le produit à la sélection de l’acheteur, avec un champ de quantité. Sur un produit variable, il est accompagné du choix des options. MadaCommerce le place déjà sur les pages produits ; utilisez ce bloc pour les autres modèles."
+
+#: public/js/build/blocks/add-to-selection/block.json
+#: public/js/build/blocks/contact-cart/block.json
+#: public/js/build/blocks/selection-count/block.json
+msgctxt "block keyword"
+msgid "cart"
+msgstr "panier"
+
+#: public/js/build/blocks/add-to-selection/block.json
+#: public/js/build/blocks/contact-cart/block.json
+#: public/js/build/blocks/selection-count/block.json
+msgctxt "block keyword"
+msgid "selection"
+msgstr "sélection"
+
+#: public/js/build/blocks/add-to-selection/block.json
+msgctxt "block keyword"
+msgid "button"
+msgstr "bouton"
+
+#: public/js/build/blocks/add-to-selection/block.json
+msgctxt "block keyword"
+msgid "product"
+msgstr "produit"
+
+#: public/js/build/blocks/contact-cart/block.json
+msgctxt "block title"
+msgid "Contact cart"
+msgstr "Panier de contact"
+
+#: public/js/build/blocks/contact-cart/block.json
+msgctxt "block description"
+msgid "The buyer's selection, to review and send to the shop. MadaCommerce puts it on the contact cart page."
+msgstr "La sélection de l’acheteur, à relire et à envoyer à la boutique. MadaCommerce la place sur la page du panier de contact."
+
+#: public/js/build/blocks/contact-cart/block.json
+msgctxt "block keyword"
+msgid "whatsapp"
+msgstr "whatsapp"
+
+#: public/js/build/blocks/contact-cart/block.json
+msgctxt "block keyword"
+msgid "messenger"
+msgstr "messenger"
+
+#: public/js/build/blocks/selection-count/block.json
+msgctxt "block title"
+msgid "My selection"
+msgstr "Ma sélection"
+
+#: public/js/build/blocks/selection-count/block.json
+msgctxt "block description"
+msgid "Link to the contact cart page, with the number of articles the buyer selected. For the header of the site."
+msgstr "Lien vers la page du panier de contact, avec le nombre d’articles sélectionnés par l’acheteur. Pour l’en-tête du site."
+
+#: public/js/build/blocks/selection-count/block.json
+msgctxt "block keyword"
+msgid "basket"
+msgstr "panier"

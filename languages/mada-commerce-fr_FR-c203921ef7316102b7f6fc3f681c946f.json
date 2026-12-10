@@ -1,0 +1,21 @@
+{
+    "translation-revision-date": "2026-12-10T17:11:57+00:00",
+    "generator": "WP-CLI\/3.0.1",
+    "source": "public\/js\/build\/blocks\/contact-cart\/index.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "fr_FR",
+                "plural-forms": "nplurals=2; plural=n > 1;"
+            },
+            "Contact cart": [
+                "Panier de contact"
+            ],
+            "Buyers see their selection here, and send it to the shop.": [
+                "Les acheteurs voient leur s\u00e9lection ici et l\u2019envoient \u00e0 la boutique."
+            ]
+        }
+    }
+}

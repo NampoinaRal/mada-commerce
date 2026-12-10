@@ -22,7 +22,9 @@
 		"env:reset": "wp-env clean all",
 		"test:integration": "wp-env run tests-cli --env-cwd=wp-content/plugins/mada-commerce vendor/bin/phpunit --testsuite integration",
 		"test:e2e": "wp-scripts test-playwright",
-		"i18n:pot": "npm run build && wp-env run cli --env-cwd=wp-content/plugins/mada-commerce wp i18n make-pot . languages/mada-commerce.pot --exclude=vendor,node_modules,tests,admin/js/src,public/js/src"
+		"i18n:pot": "npm run build && wp-env run cli --env-cwd=wp-content/plugins/mada-commerce wp i18n make-pot . languages/mada-commerce.pot --exclude=vendor,node_modules,tests,dist,dev,bin,artifacts,admin/js/src,public/js/src",
+		"i18n:update": "wp-env run cli --env-cwd=wp-content/plugins/mada-commerce wp i18n update-po languages/mada-commerce.pot languages/",
+		"i18n:compile": "wp-env run cli --env-cwd=wp-content/plugins/mada-commerce wp i18n make-mo languages/ && wp-env run cli --env-cwd=wp-content/plugins/mada-commerce wp i18n make-json languages/ --pretty-print"
 	},
 	"devDependencies": {
 		"@playwright/test": "^1.65.2",
