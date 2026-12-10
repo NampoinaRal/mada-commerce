@@ -8,7 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
-- Development: Mailpit catches the emails of the wp-env sites (`npm run mail:start`, inbox at http://localhost:8025), and an end-to-end test follows an invitation through its emails, from the invitation link to an active Collaborator.
+- Development: Mailpit catches the emails of the wp-env sites (`npm run mail:start`, inbox at http://localhost:8025), and end-to-end tests open the links of the emails: an invitation through to an active Collaborator, a resent invitation whose old link stops working, and the confirmation of a new email address.
 - Lifecycle tests: first activation, reactivation, network activation refused, deactivation, upgrade from version 0.1, and uninstallation with and without "Delete all data".
 - `bin/build-archive.sh` builds the release archive, and `bin/check-archive.sh` installs it on a new site and checks it. Both run in CI.
 - Security tests of the API: every route is called as a visitor, a WordPress administrator without a shop role, a deactivated member, a Collaborator and an Owner, and a new route fails the tests until its access is declared. Scripts and markup in text fields, SQL in filters, values of the wrong type, bodies that are not objects, files disguised as images, and secrets in responses are covered too.

@@ -42,6 +42,38 @@ async function waitForEmail( to, subject ) {
 }
 
 /**
+ * Waits for a number of emails sent to an address whose subject contains a text.
+ *
+ * @param {string} to      Recipient.
+ * @param {string} subject Part of the subject.
+ * @param {number} count   Number of emails.
+ * @return {Promise<Array<{Subject: string, Text: string}>>} The emails, newest first.
+ */
+async function emailsTo( to, subject, count ) {
+	const query = encodeURIComponent( `to:"${ to }" subject:"${ subject }"` );
+	for ( let attempt = 0; attempt < 20; attempt++ ) {
+		const found = await (
+			await fetch( `${ MAILPIT }/api/v1/search?query=${ query }` )
+		).json();
+		if ( found.messages.length >= count ) {
+			return Promise.all(
+				found.messages.map( async ( message ) =>
+					(
+						await fetch(
+							`${ MAILPIT }/api/v1/message/${ message.ID }`
+						)
+					).json()
+				)
+			);
+		}
+		await new Promise( ( resolve ) => setTimeout( resolve, 500 ) );
+	}
+	throw new Error(
+		`Fewer than ${ count } emails "${ subject }" for ${ to }.`
+	);
+}
+
+/**
  * The first link of a plain-text email that matches a pattern.
  *
  * @param {{Text: string}} email   Email.
@@ -58,4 +90,4 @@ function linkIn( email, pattern ) {
 	return link;
 }
 
-module.exports = { linkIn, mailpitRuns, waitForEmail };
+module.exports = { emailsTo, linkIn, mailpitRuns, waitForEmail };
