@@ -81,6 +81,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- Fewer database queries. The product, variation, category and media lists of the API read their items together instead of one by one, so a page of 100 items costs the same as a page of 5. For example, 50 products went from 328 queries to 23. Shop pages take the price ranges of variable products from WooCommerce's cached price list instead of loading every variation: 50 products went from 204 queries to 60. Each authenticated request reads its session once instead of twice.
+- Tests check the number of queries of each list, of the shop pages and of authentication.
 - The WooCommerce Cart and Checkout pages are left out of automatic page lists, and the WooCommerce cart fragments script is no longer loaded.
 - The WooCommerce "Coming soon" mode is turned off, and its "Site visibility" settings tab is hidden: WooCommerce enables it on new installs, and visitors then saw a holding page instead of the catalogue, which shop members could neither get past nor turn off. The stored WooCommerce setting is kept.
 - The prices WooCommerce gives to themes, blocks, the Store API and the structured data follow the MadaCommerce display: the regular price of a valid fixed price, nothing otherwise, never a sale; variations on request are left out of the price lists; amounts are formatted "35 000 Ar". Stored values are not changed.

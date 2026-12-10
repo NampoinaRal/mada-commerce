@@ -70,8 +70,11 @@ final class WooCommerce_Category_Store implements Category_Store {
 		);
 		$total = wp_count_terms( $args );
 
+		$terms  = is_array( $terms ) ? $terms : array();
+		$counts = $this->product_counts( array_map( fn( WP_Term $term ) => (int) $term->term_taxonomy_id, $terms ) );
+
 		return array(
-			'items' => is_array( $terms ) ? array_map( array( $this, 'record' ), $terms ) : array(),
+			'items' => array_map( fn( WP_Term $term ) => $this->record( $term, $counts[ (int) $term->term_taxonomy_id ] ?? 0 ), $terms ),
 			'total' => is_numeric( $total ) ? (int) $total : 0,
 		);
 	}
@@ -202,10 +205,11 @@ final class WooCommerce_Category_Store implements Category_Store {
 	/**
 	 * Converts a term to a category record.
 	 *
-	 * @param WP_Term $term Term.
+	 * @param WP_Term  $term          Term.
+	 * @param int|null $product_count Number of products, when already counted with other categories.
 	 * @return array<string, mixed>
 	 */
-	public function record( WP_Term $term ): array {
+	public function record( WP_Term $term, ?int $product_count = null ): array {
 		$image_id = (int) get_term_meta( $term->term_id, self::IMAGE_META, true );
 
 		return array(
@@ -215,29 +219,44 @@ final class WooCommerce_Category_Store implements Category_Store {
 			'description'   => $term->description,
 			'parent'        => $term->parent > 0 ? (int) $term->parent : null,
 			'image_id'      => $image_id > 0 ? $image_id : null,
-			'product_count' => $this->product_count( (int) $term->term_taxonomy_id ),
+			'product_count' => $product_count ?? ( $this->product_counts( array( (int) $term->term_taxonomy_id ) )[ (int) $term->term_taxonomy_id ] ?? 0 ),
 		);
 	}
 
 	/**
-	 * Counts the products of a category in any status except the trash. WordPress's own count only covers published
-	 * products.
+	 * Counts the products of categories in any status except the trash, in one query. WordPress's own count only covers
+	 * published products.
 	 *
-	 * @param int $term_taxonomy_id Term taxonomy ID.
-	 * @return int
+	 * @param int[] $term_taxonomy_ids Term taxonomy IDs.
+	 * @return array<int, int> Term taxonomy ID => number of products. Categories without products are left out.
 	 */
-	private function product_count( int $term_taxonomy_id ): int {
+	private function product_counts( array $term_taxonomy_ids ): array {
 		global $wpdb;
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- The count must be exact at the time of the request.
-		return (int) $wpdb->get_var(
+		if ( array() === $term_taxonomy_ids ) {
+			return array();
+		}
+
+		$placeholders = implode( ', ', array_fill( 0, count( $term_taxonomy_ids ), '%d' ) );
+
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- The counts must be exact at the time of the request; the placeholders are built above.
+		$rows = $wpdb->get_results(
 			$wpdb->prepare(
-				"SELECT COUNT(DISTINCT p.ID) FROM {$wpdb->term_relationships} tr
+				"SELECT tr.term_taxonomy_id, COUNT(DISTINCT p.ID) AS products FROM {$wpdb->term_relationships} tr
 				INNER JOIN {$wpdb->posts} p ON p.ID = tr.object_id
-				WHERE tr.term_taxonomy_id = %d AND p.post_type = 'product' AND p.post_status NOT IN ('trash', 'auto-draft')",
-				$term_taxonomy_id
+				WHERE tr.term_taxonomy_id IN ($placeholders) AND p.post_type = 'product' AND p.post_status NOT IN ('trash', 'auto-draft')
+				GROUP BY tr.term_taxonomy_id",
+				$term_taxonomy_ids
 			)
 		);
+		// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+
+		$counts = array();
+		foreach ( (array) $rows as $row ) {
+			$counts[ (int) $row->term_taxonomy_id ] = (int) $row->products;
+		}
+
+		return $counts;
 	}
 
 	/**

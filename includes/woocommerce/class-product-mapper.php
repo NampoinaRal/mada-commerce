@@ -56,21 +56,13 @@ final class Product_Mapper {
 	 * @return int[]
 	 */
 	public function displayable_variation_amounts( \WC_Product_Variable $product ): array {
-		$children = $product->get_visible_children();
-		if ( array() !== $children ) {
-			_prime_post_caches( $children );
-		}
+		// WooCommerce's price list of the visible variations goes through Public_Price_Data::variation_list_price(),
+		// which gives each variation its displayable amount or an empty price, and WooCommerce leaves empty prices out.
+		// The list is kept in a transient that WooCommerce clears when a product changes: shop pages do not load every
+		// variation of every product.
+		$prices = $product->get_variation_prices( false );
 
-		$amounts = array();
-		foreach ( $children as $child_id ) {
-			$variation = wc_get_product( $child_id );
-			$amount    = $variation instanceof \WC_Product_Variation ? $this->displayable_amount( $variation ) : null;
-			if ( null !== $amount ) {
-				$amounts[] = $amount;
-			}
-		}
-
-		return $amounts;
+		return array_values( array_map( 'intval', (array) ( $prices['price'] ?? array() ) ) );
 	}
 
 	/**
@@ -100,7 +92,7 @@ final class Product_Mapper {
 
 		$children = $product->get_children();
 		if ( array() !== $children ) {
-			_prime_post_caches( $children );
+			WooCommerce_Product_Store::prime( array_map( 'intval', $children ) );
 		}
 
 		foreach ( $children as $child_id ) {

@@ -81,8 +81,12 @@ final class WooCommerce_Media_Store implements Media_Store {
 			)
 		);
 
+		$page_ids = array_map( 'intval', $query->posts );
+		// One query for the posts and one for the metadata of the page, instead of two per image.
+		_prime_post_caches( $page_ids, false, true );
+
 		return array(
-			'items' => array_map( array( $this, 'record' ), array_map( 'intval', $query->posts ) ),
+			'items' => array_map( array( $this, 'record' ), $page_ids ),
 			'total' => (int) $query->found_posts,
 		);
 	}
