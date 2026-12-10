@@ -82,3 +82,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - The WooCommerce "Coming soon" mode is turned off, and its "Site visibility" settings tab is hidden: WooCommerce enables it on new installs, and visitors then saw a holding page instead of the catalogue, which shop members could neither get past nor turn off. The stored WooCommerce setting is kept.
 - The prices WooCommerce gives to themes, blocks, the Store API and the structured data follow the MadaCommerce display: the regular price of a valid fixed price, nothing otherwise, never a sale; variations on request are left out of the price lists; amounts are formatted "35 000 Ar". Stored values are not changed.
 - MadaCommerce data migrations run on `init` instead of `plugins_loaded`, so that they can create pages.
+
+### Fixed
+
+- Creating a product whose reference (SKU) another creation takes at the same moment, such as a double tap or a retried request, returns the error of the `sku` field instead of a server error.

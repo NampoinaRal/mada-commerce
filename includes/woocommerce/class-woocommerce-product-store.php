@@ -538,8 +538,11 @@ final class WooCommerce_Product_Store implements Product_Store {
 	 * @param array<string, mixed> $changes Validated fields.
 	 * @return int Saved ID.
 	 * @throws Business_Error When WooCommerce refuses a value.
+	 * @throws \Exception When WooCommerce fails for another reason.
 	 */
 	private function save( \WC_Product $product, array $changes ): int {
+		$is_new = 0 === $product->get_id();
+
 		try {
 			$this->apply( $product, $changes );
 
@@ -548,7 +551,33 @@ final class WooCommerce_Product_Store implements Product_Store {
 			$field = 'product_invalid_sku' === $exception->getErrorCode() ? 'sku' : 'product';
 
 			throw Business_Error::validation( array( $field => array( $exception->getMessage() ) ) );
+		} catch ( \Exception $exception ) {
+			if ( $is_new && $this->lost_sku_lock( $product, $exception ) ) {
+				throw Business_Error::validation(
+					array( 'sku' => array( __( 'Invalid or duplicated SKU.', 'mada-commerce' ) ) )
+				);
+			}
+
+			throw $exception;
 		}
+	}
+
+	/**
+	 * Whether WooCommerce refused to create a product because another request took its SKU meanwhile.
+	 *
+	 * On a REST request, WooCommerce locks the SKU of a new product after inserting it. When two
+	 * requests create a product with the same SKU at the same time, the one that does not get the lock
+	 * deletes its product and throws a plain `Exception`, which is not a `WC_Data_Exception`. The
+	 * product has no ID any more: it was not created.
+	 *
+	 * @param \WC_Product $product   Product being created.
+	 * @param \Exception  $exception Exception thrown by WooCommerce.
+	 * @return bool Whether the exception is the lost SKU lock.
+	 */
+	private function lost_sku_lock( \WC_Product $product, \Exception $exception ): bool {
+		return \Exception::class === get_class( $exception )
+			&& 0 === $product->get_id()
+			&& '' !== $product->get_sku( 'edit' );
 	}
 
 	/**
