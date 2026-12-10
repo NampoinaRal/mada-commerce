@@ -209,4 +209,109 @@ final class MediaApiTest extends WP_UnitTestCase {
 
 		$this->assertApiError( 403, 'forbidden', $this->upload( 'canola.jpg' ) );
 	}
+
+	/**
+	 * Sends a file made of the given bytes, under a given name.
+	 *
+	 * @param string $bytes Content of the file.
+	 * @param string $name  Name the client gives.
+	 * @return WP_REST_Response
+	 */
+	private function upload_bytes( string $bytes, string $name ): WP_REST_Response {
+		$tmp = wp_tempnam( 'upload' );
+		file_put_contents( $tmp, $bytes ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
+
+		$request = new WP_REST_Request( 'POST', '/madacommerce/v1/media' );
+		$request->set_file_params(
+			array(
+				'file' => array(
+					'name'     => $name,
+					'type'     => 'image/jpeg',
+					'tmp_name' => $tmp,
+					'error'    => UPLOAD_ERR_OK,
+					'size'     => strlen( $bytes ),
+				),
+			)
+		);
+
+		return rest_ensure_response( rest_get_server()->dispatch( $request ) );
+	}
+
+	/**
+	 * Files that hide a script or a page: whatever is accepted is stored as the image it is, inside the uploads, under a
+	 * name the server will not run.
+	 *
+	 * @return array<string, array{string, string, bool}>
+	 */
+	public static function disguised_files(): array {
+		$jpeg = (string) file_get_contents( DIR_TESTDATA . '/images/canola.jpg' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+		$png  = (string) file_get_contents( DIR_TESTDATA . '/images/test-image.png' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+		$svg  = '<svg xmlns="http://www.w3.org/2000/svg" onload="alert(1)"><script>alert(2)</script></svg>';
+		$html = '<html><script>alert(1)</script></html>';
+
+		return array(
+			'jpeg named as php'                => array( $jpeg, 'shell.php', false ),
+			'jpeg named as phtml'              => array( $jpeg, 'shell.phtml', false ),
+			'jpeg with a php extension inside' => array( $jpeg, 'shell.php.jpg', true ),
+			'jpeg followed by php code'        => array( $jpeg . '<?php echo "x"; ?>', 'photo.jpg', true ),
+			'png named as jpeg'                => array( $png, 'photo.jpg', true ),
+			'svg with scripts'                 => array( $svg, 'logo.svg', false ),
+			'svg named as jpeg'                => array( $svg, 'logo.jpg', false ),
+			'html named as jpeg'               => array( $html, 'page.jpg', false ),
+			'jpeg named htaccess'              => array( $jpeg, '.htaccess', false ),
+			'jpeg with a path in its name'     => array( $jpeg, '../../../evil.jpg', true ),
+		);
+	}
+
+	/**
+	 * @dataProvider disguised_files
+	 *
+	 * @param string $bytes    Content.
+	 * @param string $name     Name the client gives.
+	 * @param bool   $accepted Whether the image may be kept.
+	 */
+	public function test_disguised_files_are_refused_or_made_harmless( string $bytes, string $name, bool $accepted ): void {
+		$response = $this->upload_bytes( $bytes, $name );
+
+		if ( ! $accepted ) {
+			$this->assertSame( 422, $response->get_status(), wp_json_encode( $response->get_data() ) );
+			$this->assertSame( 0, $this->madacommerce_media_count() );
+			return;
+		}
+
+		$this->assertSame( 201, $response->get_status(), wp_json_encode( $response->get_data() ) );
+		$media = $this->data( $response );
+		$file  = (string) get_attached_file( $media['id'] );
+		$type  = wp_get_image_mime( $file );
+
+		$this->assertStringStartsWith( wp_normalize_path( wp_get_upload_dir()['basedir'] ) . '/', wp_normalize_path( $file ) );
+		$this->assertDoesNotMatchRegularExpression( '/\.(php\d?|phtml|phar)(\.|$)/i', basename( $file ), 'No name the server runs.' );
+		$this->assertSame( $type, $media['mime_type'] );
+		$this->assertSame(
+			array(
+				'image/jpeg' => 'jpg',
+				'image/png'  => 'png',
+			)[ $type ],
+			strtolower( pathinfo( $file, PATHINFO_EXTENSION ) ) === 'jpeg' ? 'jpg' : strtolower( pathinfo( $file, PATHINFO_EXTENSION ) ),
+			'The extension tells the real type: browsers do not take it for something else.'
+		);
+	}
+
+	/**
+	 * Images MadaCommerce stored.
+	 */
+	private function madacommerce_media_count(): int {
+		return count(
+			get_posts(
+				array(
+					'post_type'   => 'attachment',
+					'post_status' => 'inherit',
+					'fields'      => 'ids',
+					'numberposts' => -1,
+					// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- A handful of test images.
+					'meta_key'    => WooCommerce_Media_Store::ORIGIN_META,
+				)
+			)
+		);
+	}
 }
