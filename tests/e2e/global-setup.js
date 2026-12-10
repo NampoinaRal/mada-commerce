@@ -1,19 +1,11 @@
 /**
- * Prepares the tests site: active plugins, MGA currency, permalinks, the shop pages, the administrator session for REST requests, and the test catalogue.
+ * Prepares the tests site: active plugins, MGA currency, permalinks, the shop pages, the shop settings with both
+ * contact channels, the administrator session for REST requests, and the test catalogue.
  */
-const { execSync } = require( 'child_process' );
 const { request } = require( '@playwright/test' );
 const { RequestUtils } = require( '@wordpress/e2e-test-utils-playwright' );
 const { createCatalog } = require( './catalog' );
-
-/**
- * Runs WP-CLI on the tests site.
- *
- * @param {string} command WP-CLI command, without `wp`.
- */
-function wp( command ) {
-	execSync( `npx wp-env run tests-cli wp ${ command }`, { stdio: 'pipe' } );
-}
+const { saveShopSettings, wp } = require( './wp-cli' );
 
 /**
  * @param {import('@playwright/test').FullConfig} config Configuration.
@@ -29,6 +21,7 @@ module.exports = async function globalSetup( config ) {
 	// WordPress 7.2.
 	wp( `eval 'WC_Install::create_pages();'` );
 	wp( `eval '\\MadaCommerce\\Contact_Cart\\Contact_Cart_Page::ensure();'` );
+	saveShopSettings();
 
 	const { storageState, baseURL } = config.projects[ 0 ].use;
 	const requestContext = await request.newContext( { baseURL } );

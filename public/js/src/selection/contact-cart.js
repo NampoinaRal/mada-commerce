@@ -7,6 +7,7 @@ import { __, sprintf } from '@wordpress/i18n';
  * Internal dependencies
  */
 import { formatPrice } from './price';
+import { createSendArea, initSendArea, updateSendArea } from './send';
 import { MAX_QUANTITY, lineKey, lineSubtotal, selectionTotal } from './store';
 
 /**
@@ -215,7 +216,25 @@ export function renderContactCart( container, { selection, problem }, config ) {
 	const content =
 		container.querySelector( '[data-madacommerce-cart-content]' ) ??
 		container;
+	renderContent( content, { selection, problem }, config );
 
+	const send = container.querySelector( '.madacommerce-contact-cart__send' );
+	if ( send ) {
+		updateSendArea( send, selection, config );
+	}
+}
+
+/**
+ * Shows the lines and the summary of the selection.
+ *
+ * @param {HTMLElement} content          Content of the contact cart.
+ * @param {Object}      state
+ * @param {Object}      state.selection  Selection.
+ * @param {string|null} state.problem    Problem met while reading the stored selection.
+ * @param {Object}      config
+ * @param {string}      [config.shopUrl] Address of the shop page.
+ */
+function renderContent( content, { selection, problem }, config ) {
 	const list = content.querySelector( '.madacommerce-contact-cart__items' );
 	const shown = list
 		? [ ...list.children ].map( ( line ) => line.dataset.key )
@@ -309,7 +328,8 @@ function typedQuantity( value ) {
 }
 
 /**
- * Starts a contact cart: its quantity fields, its "Remove" buttons, and the messages announced after them.
+ * Starts a contact cart: its quantity fields, its "Remove" buttons, its sending area, and the messages announced
+ * after them.
  *
  * @param {HTMLElement} container Contact cart.
  * @param {Object}      store     Selection store.
@@ -323,10 +343,12 @@ function initContactCart( container, store, config ) {
 		container.prepend( content );
 	}
 
-	// Outside the content drawn again, so that screen readers announce only the message.
+	// Outside the content drawn again, so that screen readers announce only the message, and the buyer keeps
+	// the focus on the channel chosen.
+	const send = createSendArea( config );
 	const status = element( 'p', 'madacommerce-contact-cart__status' );
 	status.setAttribute( 'role', 'status' );
-	content.after( status );
+	content.after( send, status );
 	const announce = ( message ) => {
 		status.textContent = message;
 	};
@@ -421,6 +443,7 @@ function initContactCart( container, store, config ) {
 		target?.focus();
 	} );
 
+	initSendArea( send, store, config, announce );
 	renderContactCart( container, store.read(), config );
 }
 
