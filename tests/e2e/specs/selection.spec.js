@@ -4,6 +4,8 @@
 const { test, expect, expectNoHorizontalScroll } = require( '../fixtures' );
 
 const feedbackOf = ( scope ) => scope.getByRole( 'status' );
+const quantityOf = ( page, name ) =>
+	page.getByRole( 'spinbutton', { name: `Quantity: ${ name }` } );
 // The button of the product shown, not those of the related products.
 const productForm = ( page ) =>
 	page.locator( '.madacommerce-add-to-selection.is-single' );
@@ -51,11 +53,9 @@ test.describe( 'Selection', () => {
 		await feedbackOf( simple )
 			.getByRole( 'link', { name: 'See my selection' } )
 			.click();
-		await expect(
-			page
-				.getByRole( 'listitem' )
-				.filter( { hasText: catalog.simple.name } )
-		).toContainText( 'Quantity: 1' );
+		await expect( quantityOf( page, catalog.simple.name ) ).toHaveValue(
+			'1'
+		);
 	} );
 
 	test( 'a product page adds the chosen quantity', async ( {
@@ -85,7 +85,9 @@ test.describe( 'Selection', () => {
 			.click();
 		const lines = page.locator( '.madacommerce-contact-cart__item' );
 		await expect( lines ).toHaveCount( 1 );
-		await expect( lines ).toContainText( 'Quantity: 5' );
+		await expect( quantityOf( page, catalog.simple.name ) ).toHaveValue(
+			'5'
+		);
 	} );
 
 	test( 'a variable product adds the chosen variation', async ( {
@@ -150,9 +152,70 @@ test.describe( 'Selection', () => {
 
 		await counter.click();
 		await expect( page ).toHaveURL( /\/my-selection\/$/ );
+		await expect( quantityOf( page, catalog.simple.name ) ).toHaveValue(
+			'4'
+		);
+	} );
+
+	test( 'the contact cart changes quantities, removes lines and adds up prices', async ( {
+		page,
+		catalog,
+		productCard,
+	} ) => {
+		await page.goto( '/shop/' );
+		for ( const name of [ catalog.simple.name, catalog.onRequest.name ] ) {
+			const card = productCard( name );
+			await card
+				.getByRole( 'button', {
+					name: `Add to my selection: ${ name }`,
+				} )
+				.click();
+			await expect( feedbackOf( card ) ).toContainText( 'added' );
+		}
+
+		await page.goto( '/my-selection/' );
+		const cart = page.locator( '.madacommerce-contact-cart' );
+		const lines = cart.locator( '.madacommerce-contact-cart__item' );
+		await expect( lines ).toHaveCount( 2 );
+		await expect( lines.nth( 0 ) ).toContainText( 'Unit price: 15 000 Ar' );
+		await expect( lines.nth( 1 ) ).not.toContainText( 'Ar' );
+		// A line without a fixed price: no total.
+		await expect( cart ).not.toContainText( 'Total' );
+		await expectNoHorizontalScroll( page );
+
+		const quantity = quantityOf( page, catalog.simple.name );
+		await quantity.fill( '3' );
+		await quantity.press( 'Enter' );
+		await expect( lines.nth( 0 ) ).toContainText( 'Subtotal: 45 000 Ar' );
+		await expect( quantity ).toBeFocused();
+
+		const remove = cart.getByRole( 'button', {
+			name: `Remove: ${ catalog.onRequest.name }`,
+		} );
+		await remove.click();
+		await expect( cart.getByRole( 'status' ) ).toHaveText(
+			`${ catalog.onRequest.name } removed from your selection.`
+		);
+		await expect( lines ).toHaveCount( 1 );
+		await expect( cart ).toContainText( 'Total: 45 000 Ar' );
+		await expect( cart ).toContainText( 'Prices are indicative' );
+		await expectNoHorizontalScroll( page );
+
+		// Kept after a reload, and in the header counter.
+		await page.reload();
+		await expect( quantity ).toHaveValue( '3' );
 		await expect(
-			page.locator( '.madacommerce-contact-cart__item' )
-		).toContainText( 'Quantity: 4' );
+			page
+				.locator( '[data-madacommerce-selection-count]:visible' )
+				.first()
+		).toHaveAccessibleName( 'My selection, 3 articles' );
+
+		await cart
+			.getByRole( 'button', { name: `Remove: ${ catalog.simple.name }` } )
+			.click();
+		await expect(
+			page.getByText( 'Your selection is empty.' )
+		).toBeFocused();
 	} );
 
 	test( 'the pages of the WooCommerce cart are not offered', async ( {

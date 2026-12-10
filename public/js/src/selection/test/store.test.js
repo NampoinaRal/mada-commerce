@@ -13,7 +13,12 @@ import {
 	createSelectionStore,
 	emptySelection,
 	itemCount,
+	lineKey,
+	lineSubtotal,
 	parseSelection,
+	removeItem,
+	selectionTotal,
+	setItemQuantity,
 } from '../store';
 
 const SHOP = 'https://tsena.example/';
@@ -151,6 +156,113 @@ describe( 'addItem', () => {
 	} );
 } );
 
+describe( 'setItemQuantity', () => {
+	const later = new Date( '2026-12-10T08:00:00Z' );
+	const selection = () =>
+		addItem(
+			addItem( emptySelection( SHOP ), shirt(), NOW ),
+			shirt( { variation_id: 457, variation_label: 'Size: S' } ),
+			NOW
+		);
+
+	it( 'changes the quantity of one line only', () => {
+		const next = setItemQuantity( selection(), '123:457', 5, later );
+
+		expect( next.items.map( ( item ) => item.quantity ) ).toEqual( [
+			2, 5,
+		] );
+		expect( next.updated_at ).toBe( later.toISOString() );
+	} );
+
+	it( 'keeps the quantity within 1 and the maximum, and never removes the line', () => {
+		expect(
+			setItemQuantity( selection(), '123:456', 0, later ).items[ 0 ]
+				.quantity
+		).toBe( 1 );
+		expect(
+			setItemQuantity( selection(), '123:456', 5000, later ).items[ 0 ]
+				.quantity
+		).toBe( MAX_QUANTITY );
+	} );
+
+	it( 'returns the same selection when nothing changes', () => {
+		const current = selection();
+
+		expect( setItemQuantity( current, '123:456', 2, later ) ).toBe(
+			current
+		);
+		expect( setItemQuantity( current, '999', 3, later ) ).toBe( current );
+		expect( () =>
+			setItemQuantity( current, '123:456', 1.5, later )
+		).toThrow( TypeError );
+	} );
+} );
+
+describe( 'removeItem', () => {
+	it( 'removes the line of a product or of a variation', () => {
+		const later = new Date( '2026-12-10T08:00:00Z' );
+		const current = addItem(
+			addItem(
+				emptySelection( SHOP ),
+				shirt( { product_id: 7, variation_id: null } ),
+				NOW
+			),
+			shirt(),
+			NOW
+		);
+
+		expect( lineKey( current.items[ 0 ] ) ).toBe( '7' );
+		expect( lineKey( current.items[ 1 ] ) ).toBe( '123:456' );
+
+		const next = removeItem( current, '7', later );
+		expect( next.items ).toEqual( [ current.items[ 1 ] ] );
+		expect( next.updated_at ).toBe( later.toISOString() );
+		expect( removeItem( next, '7', later ) ).toBe( next );
+	} );
+} );
+
+describe( 'totals', () => {
+	it( 'gives the subtotal of a line with a fixed price only', () => {
+		expect( lineSubtotal( shirt() ) ).toBe( 30000n );
+		expect(
+			lineSubtotal(
+				shirt( { price_type: 'on_request', unit_price: null } )
+			)
+		).toBeNull();
+	} );
+
+	it( 'gives the total only when every line has a fixed price', () => {
+		const fixed = addItem(
+			addItem( emptySelection( SHOP ), shirt(), NOW ),
+			shirt( { variation_id: 457, unit_price: '5000', quantity: 3 } ),
+			NOW
+		);
+		expect( selectionTotal( fixed ) ).toBe( 45000n );
+
+		const mixed = addItem(
+			fixed,
+			shirt( {
+				product_id: 9,
+				variation_id: null,
+				price_type: 'on_request',
+				unit_price: null,
+			} ),
+			NOW
+		);
+		expect( selectionTotal( mixed ) ).toBeNull();
+		expect( selectionTotal( emptySelection( SHOP ) ) ).toBeNull();
+	} );
+
+	it( 'never rounds large amounts', () => {
+		const line = shirt( {
+			unit_price: '999999999999999',
+			quantity: MAX_QUANTITY,
+		} );
+
+		expect( lineSubtotal( line ) ).toBe( 998999999999999001n );
+	} );
+} );
+
 describe( 'createSelectionStore', () => {
 	it( 'keeps the selection in localStorage and tells the listeners', () => {
 		const store = createSelectionStore( { shop: SHOP, now: () => NOW } );
@@ -236,5 +348,47 @@ describe( 'createSelectionStore', () => {
 			selection: emptySelection( SHOP ),
 			problem: null,
 		} );
+	} );
+
+	it( 'changes quantities and removes lines, and tells the listeners', () => {
+		const store = createSelectionStore( { shop: SHOP, now: () => NOW } );
+		const listener = vi.fn();
+		store.add( shirt() );
+		store.subscribe( listener );
+
+		store.setQuantity( '123:456', 4 );
+		expect( listener ).toHaveBeenLastCalledWith(
+			expect.objectContaining( {
+				items: [ expect.objectContaining( { quantity: 4 } ) ],
+			} )
+		);
+
+		// Unchanged: nothing is written, nobody is told.
+		store.setQuantity( '123:456', 4 );
+		expect( listener ).toHaveBeenCalledTimes( 1 );
+
+		store.remove( '123:456' );
+		expect( listener ).toHaveBeenCalledTimes( 2 );
+		expect(
+			JSON.parse( window.localStorage.getItem( STORAGE_KEY ) ).items
+		).toEqual( [] );
+	} );
+
+	it( 'changes the selection as another tab left it', () => {
+		const store = createSelectionStore( { shop: SHOP, now: () => NOW } );
+		store.add( shirt() );
+		// Another tab adds a line meanwhile.
+		window.localStorage.setItem(
+			STORAGE_KEY,
+			stored( [
+				shirt(),
+				shirt( { product_id: 9, variation_id: null } ),
+			] )
+		);
+
+		store.setQuantity( '123:456', 7 );
+
+		expect( store.read().selection.items ).toHaveLength( 2 );
+		expect( store.read().selection.items[ 0 ].quantity ).toBe( 7 );
 	} );
 } );

@@ -26,14 +26,74 @@
 .madacommerce-contact-cart__item {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 0.25em 1em;
+	gap: 0.5em 1em;
+	align-items: flex-end;
 	padding: 0.75em 0;
 	border-bottom: 1px solid rgba(0, 0, 0, 0.1);
 }
 
+.madacommerce-contact-cart__details {
+	display: flex;
+	flex: 1 1 14em;
+	flex-direction: column;
+	gap: 0.25em;
+	align-self: center;
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
 .madacommerce-contact-cart__name {
-	flex: 1 1 12em;
 	font-weight: 600;
+}
+
+.madacommerce-contact-cart__variation,
+.madacommerce-contact-cart__unit-price {
+	font-size: 0.9em;
+}
+
+.madacommerce-contact-cart__controls {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75em;
+	align-items: flex-end;
+}
+
+.madacommerce-contact-cart__quantity {
+	display: inline-flex;
+	flex-direction: column;
+	gap: 0.25em;
+
+	input {
+		width: 5em;
+	}
+}
+
+// Same width on every line, empty without a fixed price,
+// so that the controls of the lines stay aligned.
+.madacommerce-contact-cart__subtotal {
+	flex: 0 1 12em;
+	margin-inline-start: auto;
+	font-weight: 600;
+	text-align: end;
+	overflow-wrap: anywhere;
+}
+
+.madacommerce-contact-cart__summary {
+	margin: 0 0 1.5em;
+	text-align: end;
+}
+
+.madacommerce-contact-cart__total {
+	font-size: 1.15em;
+	font-weight: 600;
+}
+
+.madacommerce-contact-cart__note {
+	font-size: 0.85em;
+}
+
+.madacommerce-contact-cart__status:empty {
+	margin: 0;
 }
 
 .madacommerce-add-to-selection {
