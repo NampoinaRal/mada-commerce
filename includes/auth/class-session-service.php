@@ -256,7 +256,7 @@ final class Session_Service {
 		}
 
 		$this->assert_member_or_revoke( $user_id, $id );
-		$this->touch( $user_id, $id );
+		$this->touch( $user_id, $id, (int) $session['last_activity'] );
 
 		return array( $user_id, $id );
 	}
@@ -560,15 +560,17 @@ final class Session_Service {
 	 * Records the activity of a session, at most every five minutes. Skipped when a refresh holds the session: the
 	 * activity is then recorded by the refresh itself.
 	 *
-	 * @param int    $user_id User ID.
-	 * @param string $id      Session ID.
+	 * @param int    $user_id       User ID.
+	 * @param string $id            Session ID.
+	 * @param int    $last_activity Last activity of the session just read: most requests stop here, without a query.
 	 * @return void
 	 */
-	private function touch( int $user_id, string $id ): void {
-		$found = $this->sessions->find( $id );
-		if ( null === $found || time() - $found[1]['last_activity'] < self::ACTIVITY_INTERVAL || ! $this->sessions->lock( $id, 0 ) ) {
+	private function touch( int $user_id, string $id, int $last_activity ): void {
+		if ( time() - $last_activity < self::ACTIVITY_INTERVAL || ! $this->sessions->lock( $id, 0 ) ) {
 			return;
 		}
+
+		// Read again under the lock: a refresh may have changed the session since.
 
 		try {
 			$found = $this->sessions->find( $id );

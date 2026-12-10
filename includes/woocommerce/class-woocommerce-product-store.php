@@ -107,6 +107,7 @@ final class WooCommerce_Product_Store implements Product_Store {
 			'paginate' => true,
 			'orderby'  => self::ORDERBY[ $filters['orderby'] ?? 'date' ] ?? 'date',
 			'order'    => 'asc' === ( $filters['order'] ?? 'desc' ) ? 'ASC' : 'DESC',
+			'return'   => 'ids',
 		);
 
 		if ( isset( $filters['category'] ) ) {
@@ -141,9 +142,98 @@ final class WooCommerce_Product_Store implements Product_Store {
 		remove_filter( 'woocommerce_product_data_store_cpt_get_products_query', array( $this, 'add_price_type_query' ), 10 );
 
 		return array(
-			'items' => array_map( array( $this, 'product_record' ), $result->products ),
+			'items' => array_map( array( $this, 'product_record' ), $this->load_products( array_map( 'intval', $result->products ) ) ),
 			'total' => (int) $result->total,
 		);
+	}
+
+	/**
+	 * Loads products and their variations with a fixed number of queries, whatever their number.
+	 *
+	 * WordPress and WooCommerce would otherwise read the metadata, the terms and the variation lists of each product
+	 * one by one. Everything is read here at once and kept in the object cache, where they find it.
+	 *
+	 * @param int[] $ids Product IDs, in the order to return.
+	 * @return \WC_Product[]
+	 */
+	public function load_products( array $ids ): array {
+		if ( array() === $ids ) {
+			return array();
+		}
+
+		self::prime( $ids );
+		// WooCommerce reads these transients of each product as it loads it: variation lists and prices.
+		$transients = array();
+		foreach ( $ids as $id ) {
+			foreach ( array( 'wc_var_prices_', 'wc_product_children_', 'wc_child_has_weight_', 'wc_child_has_dimensions_', 'wc_related_' ) as $prefix ) {
+				$transients[] = '_transient_' . $prefix . $id;
+				$transients[] = '_transient_timeout_' . $prefix . $id;
+			}
+		}
+		wp_prime_option_caches( $transients );
+
+		$products   = array();
+		$variations = array();
+		foreach ( $ids as $id ) {
+			$product = wc_get_product( $id );
+			if ( ! $product instanceof \WC_Product ) {
+				continue;
+			}
+			$products[] = $product;
+			if ( $product instanceof \WC_Product_Variable ) {
+				array_push( $variations, ...array_map( 'intval', $product->get_children() ) );
+			}
+		}
+
+		if ( array() !== $variations ) {
+			self::prime( $variations );
+		}
+
+		return $products;
+	}
+
+	/**
+	 * Reads posts, terms and metadata of products or variations into the caches of WordPress and WooCommerce. What is
+	 * already in the caches is not read again.
+	 *
+	 * @param int[] $ids Post IDs.
+	 * @return void
+	 */
+	public static function prime( array $ids ): void {
+		global $wpdb;
+
+		_prime_post_caches( $ids, true, true );
+
+		// WooCommerce keeps its own copy of the metadata, with the meta IDs that WordPress's cache leaves out.
+		$ids = array_values(
+			array_filter(
+				$ids,
+				fn( int $id ) => false === wp_cache_get( \WC_Data::generate_meta_cache_key( $id, 'products' ), 'products' )
+			)
+		);
+		if ( array() === $ids ) {
+			return;
+		}
+
+		$placeholders = implode( ', ', array_fill( 0, count( $ids ), '%d' ) );
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Fills the cache WooCommerce reads, with the query it would run for each product; the placeholders are built above.
+		$rows = $wpdb->get_results(
+			$wpdb->prepare(
+				"SELECT meta_id, post_id, meta_key, meta_value FROM {$wpdb->postmeta} WHERE post_id IN ($placeholders) ORDER BY meta_id",
+				$ids
+			)
+		);
+		// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+
+		$meta = array_fill_keys( $ids, array() );
+		foreach ( (array) $rows as $row ) {
+			$meta[ (int) $row->post_id ][] = (object) array(
+				'meta_id'    => $row->meta_id,
+				'meta_key'   => $row->meta_key, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Not a query.
+				'meta_value' => $row->meta_value, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- Not a query.
+			);
+		}
+		\WC_Data::prime_raw_meta_data_cache( $meta, 'products' );
 	}
 
 	/**
@@ -262,6 +352,22 @@ final class WooCommerce_Product_Store implements Product_Store {
 		$variation = wc_get_product( $id );
 
 		return $variation instanceof \WC_Product_Variation ? $this->variation_record( $variation ) : null;
+	}
+
+	/**
+	 * {@inheritDoc}
+	 *
+	 * @param int[] $ids Variation IDs, in the order to return.
+	 * @return array<int, array<string, mixed>>
+	 */
+	public function get_variations( array $ids ): array {
+		if ( array() === $ids ) {
+			return array();
+		}
+
+		self::prime( $ids );
+
+		return array_values( array_filter( array_map( array( $this, 'get_variation' ), $ids ) ) );
 	}
 
 	/**

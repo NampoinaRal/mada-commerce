@@ -368,7 +368,7 @@ final class Product_Service {
 	 * @return array<int, array<string, mixed>>
 	 */
 	private function variation_records( array $product ): array {
-		return array_values( array_filter( array_map( array( $this->store, 'get_variation' ), $product['variation_ids'] ) ) );
+		return $this->store->get_variations( $product['variation_ids'] );
 	}
 
 	/**

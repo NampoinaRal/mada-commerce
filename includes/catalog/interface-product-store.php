@@ -87,6 +87,14 @@ interface Product_Store {
 	public function get_variation( int $id ): ?array;
 
 	/**
+	 * Finds variations, read together. Missing ones are left out.
+	 *
+	 * @param int[] $ids Variation IDs, in the order to return.
+	 * @return array<int, array<string, mixed>>
+	 */
+	public function get_variations( array $ids ): array;
+
+	/**
 	 * Creates an enabled variation.
 	 *
 	 * @param int                  $parent_id Variable product ID.
