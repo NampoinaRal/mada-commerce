@@ -4,6 +4,12 @@
 /.github
 /node_modules
 /tests
+/bin
+/dist
+/admin/js/src/test
+/admin/js/src/**/test
+/public/js/src/test
+/public/js/src/**/test
 /coverage
 .distignore
 .editorconfig
@@ -11,6 +17,7 @@
 .wp-env.json
 .wp-env.override.json
 .phpunit.result.cache
+.phpcs-cache
 composer.json
 composer.lock
 package.json

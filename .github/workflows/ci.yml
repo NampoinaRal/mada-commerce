@@ -124,3 +124,24 @@ jobs:
           path: artifacts/test-results
           retention-days: 7
           if-no-files-found: ignore
+
+  archive:
+    name: Release archive (contents, clean installation)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          tools: composer
+          coverage: none
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: echo "ARCHIVE=$(bin/build-archive.sh)" >> "$GITHUB_ENV"
+      # A new WordPress site with WooCommerce and nothing else: activation, sign-in, a product, the public page,
+      # deactivation and uninstallation.
+      - run: bin/check-archive.sh "$ARCHIVE"

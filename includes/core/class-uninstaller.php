@@ -25,8 +25,9 @@ final class Uninstaller {
 	 * @return void
 	 */
 	public static function uninstall(): void {
-		// Scheduled tasks are always removed: they cannot run without the plugin.
+		// Scheduled tasks and transients are always removed: they are temporary, and useless without the plugin.
 		Deactivator::clear_scheduled_events();
+		self::delete_transients();
 
 		if ( ! Options::delete_data_on_uninstall() ) {
 			return;
@@ -38,26 +39,44 @@ final class Uninstaller {
 	}
 
 	/**
-	 * Deletes options and transients whose name starts with the plugin prefix.
+	 * Deletes the transients whose name starts with the plugin prefix, such as the sign-in attempt counters.
+	 *
+	 * @return void
+	 */
+	private static function delete_transients(): void {
+		foreach ( self::option_names( '_transient_madacommerce_' ) as $name ) {
+			delete_transient( substr( $name, strlen( '_transient_' ) ) );
+		}
+		// Timeouts left without their transient.
+		foreach ( self::option_names( '_transient_timeout_madacommerce_' ) as $name ) {
+			delete_option( $name );
+		}
+	}
+
+	/**
+	 * Deletes the options whose name starts with the plugin prefix.
 	 *
 	 * @return void
 	 */
 	private static function delete_options(): void {
+		foreach ( self::option_names( 'madacommerce_' ) as $name ) {
+			delete_option( $name );
+		}
+	}
+
+	/**
+	 * Names of the options that start with a prefix.
+	 *
+	 * @param string $prefix Prefix.
+	 * @return string[]
+	 */
+	private static function option_names( string $prefix ): array {
 		global $wpdb;
 
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- One-off cleanup of the plugin's own options on uninstall.
-		$names = $wpdb->get_col(
-			$wpdb->prepare(
-				"SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s OR option_name LIKE %s",
-				$wpdb->esc_like( 'madacommerce_' ) . '%',
-				$wpdb->esc_like( '_transient_madacommerce_' ) . '%',
-				$wpdb->esc_like( '_transient_timeout_madacommerce_' ) . '%'
-			)
+		return $wpdb->get_col(
+			$wpdb->prepare( "SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE %s", $wpdb->esc_like( $prefix ) . '%' )
 		);
-
-		foreach ( $names as $name ) {
-			delete_option( $name );
-		}
 	}
 
 	/**
