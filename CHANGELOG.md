@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- The contact cart changes the quantity of each line (1 to 999) and removes lines, saved at once in the browser and followed by the other tabs and the counter. A quantity out of range is brought back within the limits with an explanation; a line is only removed with its "Remove" button, after which the focus moves to the next line and screen readers hear which product was removed.
+- The contact cart shows the unit price and subtotal of each line with a fixed price, the total only when every line has a fixed price, and a note that prices are those of the time of selection. Lines without a fixed price show no price at all. Amounts are added up without rounding.
 - The "My selection" counter replaces the WooCommerce cart indicators of themes, which always showed an empty cart: the "Mini-Cart" block of block themes (keeping its typography), and the header cart and phone bar cart of Storefront.
 - Theme integration guide (`docs/theme-integration.md`).
 - End-to-end tests of the buyer's path with Playwright (`npm run test:e2e`), with Twenty Twenty-Five and Storefront at desktop and phone sizes, run in CI after the integration tests.
@@ -16,7 +18,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - The variation data given to the product page includes the amount added to the selection (`unit_price`).
 - Contact cart page "My selection", created when MadaCommerce installs its data (also on sites already using it), marked in the list of pages; the diagnostic reports it when it is missing and the setup screen creates it again.
 - Public components as blocks and shortcodes: "My selection" (`madacommerce/selection-count`, `[madacommerce_selection_count]`), a link to the contact cart with the number of articles, and "Contact cart" (`madacommerce/contact-cart`, `[madacommerce_contact_cart]`), which lists the selection for now. They use the theme's fonts and colours and accept block styles.
-- Selection kept in the browser (`localStorage`, key `madacommerce_cart`, version 1): one line per product or variation, quantities added up, lines checked when read, tabs kept in step, an unreadable selection reported then emptied, and a fallback within the page when the browser refuses to store. The public script is 5.5 KB and uses no framework.
+- Selection kept in the browser (`localStorage`, key `madacommerce_cart`, version 1): one line per product or variation, quantities added up, lines checked when read, tabs kept in step, an unreadable selection reported then emptied, and a fallback within the page when the browser refuses to store. The public script is 4.7 KB compressed and uses no framework.
 - Store API products tell their displayed price mode (`extensions.madacommerce.price_type`).
 - Catalogue screen in WordPress Admin (`madacommerce_manage_catalog`): product list with search, status, type, category and price filters, pages kept in the URL, thumbnails, prices as on the public site, and deletion to the trash.
 - Simple product form: name, descriptions, fixed price or price on request, reference, categories, visibility, main image and ordered gallery. Only changed fields are sent; unsaved changes are protected; server errors are shown next to their fields; a conflict offers to reload; products changed outside MadaCommerce are read-only with their reasons and can still be deleted.

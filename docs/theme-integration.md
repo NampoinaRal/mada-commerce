@@ -67,8 +67,13 @@ The components use few rules of their own: layout and spacing only. Their classe
 | `.madacommerce-add-to-selection__button` | Button |
 | `.madacommerce-add-to-selection__feedback` | Message shown after adding; `.is-error` when the options are missing |
 | `.madacommerce-contact-cart`, `.madacommerce-contact-cart__item` | Contact cart and its lines |
+| `.madacommerce-contact-cart__details`, `.madacommerce-contact-cart__name`, `.madacommerce-contact-cart__variation`, `.madacommerce-contact-cart__unit-price` | Product of a line: name, variation and unit price |
+| `.madacommerce-contact-cart__quantity`, `.madacommerce-contact-cart__remove` | Quantity field of a line, with its label, and its "Remove" button |
+| `.madacommerce-contact-cart__subtotal` | Subtotal of a line, empty when the line has no fixed price |
+| `.madacommerce-contact-cart__summary`, `.madacommerce-contact-cart__total`, `.madacommerce-contact-cart__note` | Total, shown only when every line has a fixed price, and the note on indicative prices |
+| `.madacommerce-contact-cart__status` | Message shown after a change, such as a removed line |
 
-Keep the message area visible: screen readers announce what it says after each addition.
+Keep the message areas visible: screen readers announce what they say after each addition, removal or refused quantity.
 
 ## JavaScript
 

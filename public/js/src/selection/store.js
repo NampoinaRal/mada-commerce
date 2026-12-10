@@ -161,6 +161,101 @@ export function addItem( selection, item, now ) {
 }
 
 /**
+ * Key of a line: its product and its variation.
+ *
+ * @param {Object} item Line.
+ * @return {string} Key, such as `5` or `5:8`.
+ */
+export function lineKey( item ) {
+	return item.variation_id === null
+		? String( item.product_id )
+		: `${ item.product_id }:${ item.variation_id }`;
+}
+
+/**
+ * Changes the quantity of a line. A quantity out of range is brought back to 1 or to the maximum: a line is only
+ * removed on request.
+ *
+ * @param {Object} selection Selection.
+ * @param {string} key       Key of the line.
+ * @param {number} quantity  New quantity, a whole number.
+ * @param {Date}   now       Current time.
+ * @return {Object} New selection, the same one when nothing changes.
+ */
+export function setItemQuantity( selection, key, quantity, now ) {
+	if ( ! Number.isInteger( quantity ) ) {
+		throw new TypeError( 'Invalid quantity.' );
+	}
+
+	const next = Math.min( Math.max( quantity, 1 ), MAX_QUANTITY );
+	const line = selection.items.find( ( item ) => lineKey( item ) === key );
+	if ( ! line || line.quantity === next ) {
+		return selection;
+	}
+
+	return {
+		...selection,
+		updated_at: now.toISOString(),
+		items: selection.items.map( ( item ) =>
+			item === line ? { ...item, quantity: next } : item
+		),
+	};
+}
+
+/**
+ * Removes a line.
+ *
+ * @param {Object} selection Selection.
+ * @param {string} key       Key of the line.
+ * @param {Date}   now       Current time.
+ * @return {Object} New selection, the same one when the line is not there.
+ */
+export function removeItem( selection, key, now ) {
+	const items = selection.items.filter( ( item ) => lineKey( item ) !== key );
+	if ( items.length === selection.items.length ) {
+		return selection;
+	}
+
+	return { ...selection, updated_at: now.toISOString(), items };
+}
+
+/**
+ * Subtotal of a line in ariary, or null when it has no fixed price.
+ *
+ * Amounts are whole numbers kept as text: they are added up as `BigInt`, so that no amount is ever rounded.
+ *
+ * @param {Object} item Line.
+ * @return {bigint|null} Subtotal.
+ */
+export function lineSubtotal( item ) {
+	return item.price_type === 'fixed' && item.unit_price !== null
+		? BigInt( item.unit_price ) * BigInt( item.quantity )
+		: null;
+}
+
+/**
+ * Total of the selection in ariary, only when every line has a fixed price.
+ *
+ * @param {Object} selection Selection.
+ * @return {bigint|null} Total, or null when the selection is empty or a line has no fixed price.
+ */
+export function selectionTotal( selection ) {
+	if ( selection.items.length === 0 ) {
+		return null;
+	}
+
+	let total = 0n;
+	for ( const item of selection.items ) {
+		const subtotal = lineSubtotal( item );
+		if ( subtotal === null ) {
+			return null;
+		}
+		total += subtotal;
+	}
+	return total;
+}
+
+/**
  * Number of articles: the sum of the quantities.
  *
  * @param {Object} selection Selection.
@@ -232,6 +327,17 @@ export function createSelectionStore( {
 		listeners.forEach( ( listener ) => listener( selection ) );
 	};
 
+	// Applies a change to the selection as stored now: another tab may have changed it.
+	const update = ( change ) => {
+		const current = parseSelection( readRaw(), shop ).selection;
+		const next = change( current );
+		if ( next !== current ) {
+			writeRaw( JSON.stringify( next ) );
+			notify();
+		}
+		return next;
+	};
+
 	target.addEventListener( 'storage', ( event ) => {
 		if ( event.key === STORAGE_KEY || event.key === null ) {
 			notify();
@@ -252,17 +358,29 @@ export function createSelectionStore( {
 		 * @param {Object} item Line.
 		 * @return {Object} New selection.
 		 */
-		add( item ) {
-			// Read again: another tab may have changed the selection.
-			const next = addItem(
-				parseSelection( readRaw(), shop ).selection,
-				item,
-				now()
-			);
-			writeRaw( JSON.stringify( next ) );
-			notify();
-			return next;
-		},
+		add: ( item ) =>
+			update( ( selection ) => addItem( selection, item, now() ) ),
+
+		/**
+		 * Changes the quantity of a line and tells every component.
+		 *
+		 * @param {string} key      Key of the line.
+		 * @param {number} quantity New quantity.
+		 * @return {Object} New selection.
+		 */
+		setQuantity: ( key, quantity ) =>
+			update( ( selection ) =>
+				setItemQuantity( selection, key, quantity, now() )
+			),
+
+		/**
+		 * Removes a line and tells every component.
+		 *
+		 * @param {string} key Key of the line.
+		 * @return {Object} New selection.
+		 */
+		remove: ( key ) =>
+			update( ( selection ) => removeItem( selection, key, now() ) ),
 
 		/**
 		 * Replaces a selection that could not be read with an empty one.

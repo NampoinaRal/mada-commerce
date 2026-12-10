@@ -16,7 +16,8 @@ defined( 'ABSPATH' ) || exit;
  *
  * - "My selection" (`madacommerce/selection-count`, `[madacommerce_selection_count]`): a link to the contact cart
  *   page with the number of articles selected, for the header of the theme.
- * - "Contact cart" (`madacommerce/contact-cart`, `[madacommerce_contact_cart]`): the buyer's selection.
+ * - "Contact cart" (`madacommerce/contact-cart`, `[madacommerce_contact_cart]`): the buyer's selection, where the
+ *   quantities change and lines are removed, with prices, subtotals and the total when every line has a fixed price.
  *
  * The selection lives in the buyer's browser: the server renders the components, and a light script without a
  * framework fills them. It never calls the MadaCommerce API. The theme keeps the presentation: the components use its
@@ -129,7 +130,7 @@ final class Public_Components {
 		self::enqueue();
 
 		return '<div ' . $wrapper_attributes . ' data-madacommerce-contact-cart>'
-			. '<div class="madacommerce-contact-cart__content" data-madacommerce-cart-content aria-live="polite"></div>'
+			. '<div class="madacommerce-contact-cart__content" data-madacommerce-cart-content></div>'
 			. '<noscript><p>' . esc_html__( 'Your selection is kept in your browser. Enable JavaScript to see it and send it to the shop.', 'mada-commerce' ) . '</p></noscript>'
 			. '</div>';
 	}
