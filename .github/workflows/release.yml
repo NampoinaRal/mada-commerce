@@ -27,9 +27,6 @@ jobs:
           grep -q "define( 'MADACOMMERCE_VERSION', '${VERSION}' );" mada-commerce.php
           grep -q "^Stable tag: ${VERSION}$" readme.txt
 
-      - name: Install production dependencies
-        run: composer install --no-dev --no-interaction --no-progress --optimize-autoloader
-
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -39,14 +36,10 @@ jobs:
         run: |
           npm ci
           npm run build
-          test -f admin/js/build/index.asset.php
-          test -f public/js/build/selection.asset.php
 
       - name: Build the archive
         run: |
-          mkdir -p dist/mada-commerce
-          rsync -a --exclude-from=.distignore --exclude=dist ./ dist/mada-commerce/
-          cd dist && zip -qr "mada-commerce-${GITHUB_REF_NAME#v}.zip" mada-commerce
+          test "$(bin/build-archive.sh)" = "dist/mada-commerce-${GITHUB_REF_NAME#v}.zip"
 
       - name: Publish the GitHub release
         env:

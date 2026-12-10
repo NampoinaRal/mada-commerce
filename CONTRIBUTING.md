@@ -61,6 +61,16 @@ The end-to-end tests run against the wp-env tests site (port 8889) with Twenty T
 
 A failing critical test (permissions, authentication, sessions, prices, catalogue, deletions) blocks the merge.
 
+## Release archive
+
+```bash
+npm run build
+bin/build-archive.sh                                # dist/mada-commerce-<version>.zip
+bin/check-archive.sh dist/mada-commerce-<version>.zip
+```
+
+The archive holds the plugin without its development files, with the production Composer dependencies only. `.distignore` lists what is left out. The check looks at the contents, then installs the archive on a new WordPress site with WooCommerce (a separate wp-env environment on port 8890, destroyed at the end). It activates the plugin, signs in through the API, creates a product, opens its public page, then deactivates and uninstalls the plugin. CI runs both scripts on every pull request, and the release workflow publishes the archive the first script builds.
+
 ## Changelog
 
 Add a line to the `Unreleased` section of [CHANGELOG.md](CHANGELOG.md) for every user-visible change.

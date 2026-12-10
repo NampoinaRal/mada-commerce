@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- Lifecycle tests: first activation, reactivation, network activation refused, deactivation, upgrade from version 0.1, and uninstallation with and without "Delete all data".
+- `bin/build-archive.sh` builds the release archive, and `bin/check-archive.sh` installs it on a new site and checks it. Both run in CI.
 - Security tests of the API: every route is called as a visitor, a WordPress administrator without a shop role, a deactivated member, a Collaborator and an Owner, and a new route fails the tests until its access is declared. Scripts and markup in text fields, SQL in filters, values of the wrong type, bodies that are not objects, files disguised as images, and secrets in responses are covered too.
 - The buyer sends the selection from the contact cart through the channels the Owner enabled with a valid contact. "Send on WhatsApp" opens a conversation with the shop's number and the summary pre-filled. "Send on Messenger" copies the summary to the clipboard, opens the shop's Messenger link and invites the buyer to paste it. When the copy fails, the summary is shown to copy by hand. The selection is never emptied after sending.
 - Summary sent to the shop, in plain text: an introduction naming the shop, the numbered products with their variation, quantity, link and, when they have a fixed price, unit price and subtotal, the total when every product has a fixed price, and a note on prices. Products without a fixed price show no price.
@@ -86,4 +88,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Fixed
 
+- Uninstalling the plugin now always deletes its temporary data (sign-in attempt counters), as it already did for its scheduled tasks. Before, this happened only with "Delete all data".
+- The release archive no longer contains the tests of the admin and public scripts.
 - Creating a product whose reference (SKU) another creation takes at the same moment, such as a double tap or a retried request, returns the error of the `sku` field instead of a server error.
