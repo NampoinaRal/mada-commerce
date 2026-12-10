@@ -7,6 +7,9 @@
 
 namespace MadaCommerce;
 
+// Before the imports: Plugin Check looks for this guard at the start of the file.
+defined( 'ABSPATH' ) || exit;
+
 use MadaCommerce\Admin\Admin_App;
 use MadaCommerce\Admin\Admin_Notices;
 use MadaCommerce\Admin\Product_Compatibility_Column;
@@ -61,7 +64,6 @@ use MadaCommerce\WooCommerce\WooCommerce_Category_Store;
 use MadaCommerce\WooCommerce\WooCommerce_Media_Store;
 use MadaCommerce\WooCommerce\WooCommerce_Product_Store;
 
-defined( 'ABSPATH' ) || exit;
 
 /**
  * Wires the plugin services and registers their hooks.

@@ -69,7 +69,7 @@ bin/build-archive.sh                                # dist/mada-commerce-<versio
 bin/check-archive.sh dist/mada-commerce-<version>.zip
 ```
 
-The archive holds the plugin without its development files, with the production Composer dependencies only. `.distignore` lists what is left out. The check looks at the contents, then installs the archive on a new WordPress site with WooCommerce (a separate wp-env environment on port 8890, destroyed at the end). It activates the plugin, signs in through the API, creates a product, opens its public page, then deactivates and uninstalls the plugin. CI runs both scripts on every pull request, and the release workflow publishes the archive the first script builds.
+The archive holds the plugin without its development files, with the production Composer dependencies only. `.distignore` lists what is left out. The check looks at the contents, then installs the archive on a new WordPress site with WooCommerce (a separate wp-env environment on port 8890, destroyed at the end unless `KEEP_SITE=1` is set). It activates the plugin and runs [Plugin Check](https://wordpress.org/plugins/plugin-check/), the checks of the WordPress.org review, experimental and low-severity ones included: any error or warning fails, except the advice against `load_plugin_textdomain()`, which only applies to plugins hosted on WordPress.org. Then it signs in through the API, creates a product, opens its public page, then deactivates and uninstalls the plugin. CI runs both scripts on every pull request, and the release workflow publishes the archive the first script builds.
 
 ## Changelog
 

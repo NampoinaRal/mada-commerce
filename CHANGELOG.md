@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- The release archive check runs Plugin Check, the checks of the WordPress.org review: any error or warning fails the check.
 - Development: Mailpit catches the emails of the wp-env sites (`npm run mail:start`, inbox at http://localhost:8025), and end-to-end tests open the links of the emails: an invitation through to an active Collaborator, a resent invitation whose old link stops working, and the confirmation of a new email address.
 - Lifecycle tests: first activation, reactivation, network activation refused, deactivation, upgrade from version 0.1, and uninstallation with and without "Delete all data".
 - `bin/build-archive.sh` builds the release archive, and `bin/check-archive.sh` installs it on a new site and checks it. Both run in CI.
@@ -82,6 +83,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- `readme.txt` describes the plugin as it is now: features for buyers and merchants, installation and setup, frequently asked questions, the external services the buyer's browser opens (WhatsApp, Messenger), and the personal data stored.
+- The release archive includes `composer.json`, which tells where its `vendor/` folder comes from, as WordPress.org asks.
 - Fewer database queries. The product, variation, category and media lists of the API read their items together instead of one by one, so a page of 100 items costs the same as a page of 5. For example, 50 products went from 328 queries to 23. Shop pages take the price ranges of variable products from WooCommerce's cached price list instead of loading every variation: 50 products went from 204 queries to 60. Each authenticated request reads its session once instead of twice.
 - Tests check the number of queries of each list, of the shop pages and of authentication.
 - The WooCommerce Cart and Checkout pages are left out of automatic page lists, and the WooCommerce cart fragments script is no longer loaded.
