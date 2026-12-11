@@ -1,0 +1,806 @@
+{
+    "translation-revision-date": "2026-12-10T17:11:57+00:00",
+    "generator": "WP-CLI\/3.0.1",
+    "source": "admin\/js\/build\/index.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "fr_FR",
+                "plural-forms": "nplurals=2; plural=n > 1;"
+            },
+            "MadaCommerce": [
+                "MadaCommerce"
+            ],
+            "Catalogue": [
+                "Catalogue"
+            ],
+            "Settings": [
+                "Param\u00e8tres"
+            ],
+            "Members": [
+                "Membres"
+            ],
+            "View": [
+                "Voir"
+            ],
+            "Edit": [
+                "Modifier"
+            ],
+            "Save": [
+                "Enregistrer"
+            ],
+            "OK": [
+                "OK"
+            ],
+            "To fix": [
+                "\u00c0 corriger"
+            ],
+            "Owner": [
+                "Owner"
+            ],
+            "Collaborator": [
+                "Collaborator"
+            ],
+            "Reload": [
+                "Recharger"
+            ],
+            "The server could not be reached. Check your connection and try again.": [
+                "Le serveur est injoignable. V\u00e9rifiez votre connexion et r\u00e9essayez."
+            ],
+            "The server returned an unexpected error. Try again in a moment.": [
+                "Le serveur a renvoy\u00e9 une erreur inattendue. R\u00e9essayez dans un instant."
+            ],
+            "Someone changed this item since you opened it. Reload it to see the latest version, then make your changes again.": [
+                "Quelqu\u2019un a modifi\u00e9 cet \u00e9l\u00e9ment depuis que vous l\u2019avez ouvert. Rechargez-le pour voir la derni\u00e8re version, puis refaites vos modifications."
+            ],
+            "Ask the site administrator to fix the configuration shown on the MadaCommerce overview.": [
+                "Demandez \u00e0 l\u2019administrateur du site de corriger la configuration indiqu\u00e9e dans la vue d\u2019ensemble de MadaCommerce."
+            ],
+            "Try again": [
+                "R\u00e9essayer"
+            ],
+            "Cancel": [
+                "Annuler"
+            ],
+            "Loading\u2026": [
+                "Chargement\u2026"
+            ],
+            "Custom order": [
+                "Ordre personnalis\u00e9"
+            ],
+            "Name": [
+                "Nom"
+            ],
+            "Name (numbers in order)": [
+                "Nom (nombres dans l\u2019ordre)"
+            ],
+            "Creation order": [
+                "Ordre de cr\u00e9ation"
+            ],
+            "For example Colour or Size.": [
+                "Par exemple Couleur ou Taille."
+            ],
+            "Identifier": [
+                "Identifiant"
+            ],
+            "Optional: made from the name when left empty.": [
+                "Facultatif : form\u00e9 \u00e0 partir du nom s\u2019il est vide."
+            ],
+            "Used in the shop\u2019s filter addresses. Products follow a change.": [
+                "Utilis\u00e9 dans les adresses des filtres de la boutique. Les produits suivent la modification."
+            ],
+            "Order of the values on the shop": [
+                "Ordre des valeurs sur la boutique"
+            ],
+            "A shop page for each value": [
+                "Une page de la boutique pour chaque valeur"
+            ],
+            "Lets visitors open, for example, every red product.": [
+                "Permet aux visiteurs d\u2019ouvrir, par exemple, tous les produits rouges."
+            ],
+            "Edit the value": [
+                "Modifier la valeur"
+            ],
+            "Value": [
+                "Valeur"
+            ],
+            "Description": [
+                "Description"
+            ],
+            "Renaming a value does not change its identifier, so existing variations keep it.": [
+                "Renommer une valeur ne change pas son identifiant : les variations existantes la conservent."
+            ],
+            "Attribute: %s": [
+                "Attribut : %s"
+            ],
+            "\u2190 All attributes": [
+                "\u2190 Tous les attributs"
+            ],
+            "Values": [
+                "Valeurs"
+            ],
+            "Value \u201c%s\u201d added.": [
+                "Valeur \u00ab %s \u00bb ajout\u00e9e."
+            ],
+            "New value": [
+                "Nouvelle valeur"
+            ],
+            "Add": [
+                "Ajouter"
+            ],
+            "No values yet.": [
+                "Aucune valeur pour l\u2019instant."
+            ],
+            "Delete": [
+                "Supprimer"
+            ],
+            "Attribute saved.": [
+                "Attribut enregistr\u00e9."
+            ],
+            "Delete the attribute": [
+                "Supprimer l\u2019attribut"
+            ],
+            "Value \u201c%s\u201d saved.": [
+                "Valeur \u00ab %s \u00bb enregistr\u00e9e."
+            ],
+            "Delete the attribute \u201c%s\u201d?": [
+                "Supprimer l\u2019attribut \u00ab %s \u00bb ?"
+            ],
+            "Delete the value \u201c%s\u201d?": [
+                "Supprimer la valeur \u00ab %s \u00bb ?"
+            ],
+            "Only what no product or variation uses can be deleted. Deletion is permanent.": [
+                "Seul ce qu\u2019aucun produit ni aucune variation n\u2019utilise peut \u00eatre supprim\u00e9. La suppression est d\u00e9finitive."
+            ],
+            "Attribute \u201c%s\u201d deleted.": [
+                "Attribut \u00ab %s \u00bb supprim\u00e9."
+            ],
+            "Value \u201c%s\u201d deleted.": [
+                "Valeur \u00ab %s \u00bb supprim\u00e9e."
+            ],
+            "Attribute": [
+                "Attribut"
+            ],
+            "Back to the attributes": [
+                "Retour aux attributs"
+            ],
+            "Products": [
+                "Produits"
+            ],
+            "Categories": [
+                "Cat\u00e9gories"
+            ],
+            "Attributes": [
+                "Attributs"
+            ],
+            "Add an attribute": [
+                "Ajouter un attribut"
+            ],
+            "Attributes such as Colour or Size are shared by all products. Each product chooses its values, and variable products use them to build their variations.": [
+                "Les attributs comme Couleur ou Taille sont partag\u00e9s par tous les produits. Chaque produit choisit ses valeurs, et les produits variables s\u2019en servent pour cr\u00e9er leurs variations."
+            ],
+            "No attributes yet.": [
+                "Aucun attribut pour l\u2019instant."
+            ],
+            "Order of the values": [
+                "Ordre des valeurs"
+            ],
+            "Add the attribute": [
+                "Ajouter l\u2019attribut"
+            ],
+            "Attribute added. Now add its values.": [
+                "Attribut ajout\u00e9. Ajoutez maintenant ses valeurs."
+            ],
+            "Description of the next image (optional)": [
+                "Description de la prochaine image (facultatif)"
+            ],
+            "Read aloud to visitors who cannot see the image.": [
+                "Lue \u00e0 voix haute aux visiteurs qui ne peuvent pas voir l\u2019image."
+            ],
+            "Uploading\u2026": [
+                "Envoi en cours\u2026"
+            ],
+            "Upload an image": [
+                "Envoyer une image"
+            ],
+            "JPEG, PNG or WebP.": [
+                "JPEG, PNG ou WebP."
+            ],
+            "No images yet. Upload the first one.": [
+                "Aucune image pour l\u2019instant. Envoyez la premi\u00e8re."
+            ],
+            "Image %d": [
+                "Image %d"
+            ],
+            "Show more images": [
+                "Afficher plus d\u2019images"
+            ],
+            "Use %d image": [
+                "Utiliser %d image",
+                "Utiliser %d images"
+            ],
+            "Use this image": [
+                "Utiliser cette image"
+            ],
+            "No image.": [
+                "Aucune image."
+            ],
+            "Replace": [
+                "Remplacer"
+            ],
+            "Choose an image": [
+                "Choisir une image"
+            ],
+            "Remove": [
+                "Retirer"
+            ],
+            "Product image": [
+                "Image du produit"
+            ],
+            "No additional images.": [
+                "Aucune image suppl\u00e9mentaire."
+            ],
+            "Move earlier": [
+                "D\u00e9placer vers l\u2019avant"
+            ],
+            "Move later": [
+                "D\u00e9placer vers l\u2019arri\u00e8re"
+            ],
+            "Remove from the gallery": [
+                "Retirer de la galerie"
+            ],
+            "Add images": [
+                "Ajouter des images"
+            ],
+            "Gallery images": [
+                "Images de la galerie"
+            ],
+            "Add a category": [
+                "Ajouter une cat\u00e9gorie"
+            ],
+            "Edit the category": [
+                "Modifier la cat\u00e9gorie"
+            ],
+            "Parent category": [
+                "Cat\u00e9gorie parente"
+            ],
+            "None (top level)": [
+                "Aucune (premier niveau)"
+            ],
+            "Image": [
+                "Image"
+            ],
+            "Category image": [
+                "Image de la cat\u00e9gorie"
+            ],
+            "Add the category": [
+                "Ajouter la cat\u00e9gorie"
+            ],
+            "Search categories": [
+                "Rechercher des cat\u00e9gories"
+            ],
+            "No categories match this search.": [
+                "Aucune cat\u00e9gorie ne correspond \u00e0 cette recherche."
+            ],
+            "No categories yet.": [
+                "Aucune cat\u00e9gorie pour l\u2019instant."
+            ],
+            "Category \u201c%s\u201d added.": [
+                "Cat\u00e9gorie \u00ab %s \u00bb ajout\u00e9e."
+            ],
+            "Category \u201c%s\u201d saved.": [
+                "Cat\u00e9gorie \u00ab %s \u00bb enregistr\u00e9e."
+            ],
+            "Delete the category \u201c%s\u201d?": [
+                "Supprimer la cat\u00e9gorie \u00ab %s \u00bb ?"
+            ],
+            "Only a category without products or sub-categories can be deleted. Deletion is permanent.": [
+                "Seule une cat\u00e9gorie sans produits ni sous-cat\u00e9gories peut \u00eatre supprim\u00e9e. La suppression est d\u00e9finitive."
+            ],
+            "Category \u201c%s\u201d deleted.": [
+                "Cat\u00e9gorie \u00ab %s \u00bb supprim\u00e9e."
+            ],
+            "Published": [
+                "Publi\u00e9"
+            ],
+            "Draft": [
+                "Brouillon"
+            ],
+            "Variable product": [
+                "Produit variable"
+            ],
+            "Simple product": [
+                "Produit simple"
+            ],
+            "Price per variation": [
+                "Prix par variation"
+            ],
+            "Price on request": [
+                "Prix sur demande"
+            ],
+            "This type of product is not managed by MadaCommerce.": [
+                "Ce type de produit n\u2019est pas g\u00e9r\u00e9 par MadaCommerce."
+            ],
+            "The price is not a whole number of ariary.": [
+                "Le prix n\u2019est pas un nombre entier d\u2019ariary."
+            ],
+            "The product is on request but still has a price.": [
+                "Le produit est sur demande mais a encore un prix."
+            ],
+            "The product has a sale price, which MadaCommerce does not use.": [
+                "Le produit a un prix promotionnel, que MadaCommerce n\u2019utilise pas."
+            ],
+            "The variable product has its own price; prices belong to its variations.": [
+                "Le produit variable a son propre prix ; les prix appartiennent \u00e0 ses variations."
+            ],
+            "A variation does not match the attributes of the product.": [
+                "Une variation ne correspond pas aux attributs du produit."
+            ],
+            "The product is published without any valid variation.": [
+                "Le produit est publi\u00e9 sans aucune variation valide."
+            ],
+            "Values of %s": [
+                "Valeurs de %s"
+            ],
+            "This attribute has no values yet.": [
+                "Cet attribut n\u2019a pas encore de valeur."
+            ],
+            "Manage the values (new tab)": [
+                "G\u00e9rer les valeurs (nouvel onglet)"
+            ],
+            "Refresh the values": [
+                "Actualiser les valeurs"
+            ],
+            "Choose the attributes and values of this product. Those used for variations let you create one variation per combination, each with its own price.": [
+                "Choisissez les attributs et les valeurs de ce produit. Ceux utilis\u00e9s pour les variations permettent de cr\u00e9er une variation par combinaison, chacune avec son propre prix."
+            ],
+            "Characteristics shown on the product page, such as the material.": [
+                "Caract\u00e9ristiques affich\u00e9es sur la page du produit, comme la mati\u00e8re."
+            ],
+            "Custom attribute": [
+                "Attribut personnalis\u00e9"
+            ],
+            "Shown on the product page": [
+                "Affich\u00e9 sur la page du produit"
+            ],
+            "Used for variations": [
+                "Utilis\u00e9 pour les variations"
+            ],
+            "Choose\u2026": [
+                "Choisir\u2026"
+            ],
+            "Custom attribute (this product only)": [
+                "Attribut personnalis\u00e9 (ce produit seulement)"
+            ],
+            "any": [
+                "au choix"
+            ],
+            "%1$s: %2$s": [
+                "%1$s : %2$s"
+            ],
+            "Add a variation": [
+                "Ajouter une variation"
+            ],
+            "Edit the variation": [
+                "Modifier la variation"
+            ],
+            "Variation added.": [
+                "Variation ajout\u00e9e."
+            ],
+            "Variation saved.": [
+                "Variation enregistr\u00e9e."
+            ],
+            "Any %s": [
+                "%s : au choix"
+            ],
+            "Price mode": [
+                "Mode de prix"
+            ],
+            "Fixed price": [
+                "Prix fixe"
+            ],
+            "Price in ariary": [
+                "Prix en ariary"
+            ],
+            "Shown as %s.": [
+                "Affich\u00e9 ainsi : %s."
+            ],
+            "A whole number, without decimals.": [
+                "Un nombre entier, sans d\u00e9cimales."
+            ],
+            "Reference (SKU)": [
+                "R\u00e9f\u00e9rence (UGS)"
+            ],
+            "Variation image": [
+                "Image de la variation"
+            ],
+            "Add the variation": [
+                "Ajouter la variation"
+            ],
+            "Variations": [
+                "Variations"
+            ],
+            "Save the product to use the changed attributes in its variations.": [
+                "Enregistrez le produit pour utiliser les attributs modifi\u00e9s dans ses variations."
+            ],
+            "Mark at least one attribute as used for variations, then save the product, to add variations.": [
+                "Pour ajouter des variations, marquez au moins un attribut comme utilis\u00e9 pour les variations, puis enregistrez le produit."
+            ],
+            "No variations yet. A variable product needs at least one valid variation to be visible in the shop.": [
+                "Aucune variation pour l\u2019instant. Un produit variable a besoin d\u2019au moins une variation valide pour \u00eatre visible sur la boutique."
+            ],
+            "Variation": [
+                "Variation"
+            ],
+            "Price": [
+                "Prix"
+            ],
+            "Reference": [
+                "R\u00e9f\u00e9rence"
+            ],
+            "Delete the variation \u201c%s\u201d?": [
+                "Supprimer la variation \u00ab %s \u00bb ?"
+            ],
+            "Deleting a variation is permanent.": [
+                "La suppression d\u2019une variation est d\u00e9finitive."
+            ],
+            "Variation deleted.": [
+                "Variation supprim\u00e9e."
+            ],
+            "The changes to this product are not saved. Leave anyway?": [
+                "Les modifications de ce produit ne sont pas enregistr\u00e9es. Quitter quand m\u00eame ?"
+            ],
+            "Edit product": [
+                "Modifier le produit"
+            ],
+            "Back to the products": [
+                "Retour aux produits"
+            ],
+            "Add a product": [
+                "Ajouter un produit"
+            ],
+            "\u2190 All products": [
+                "\u2190 Tous les produits"
+            ],
+            "This product was changed in WooCommerce in a way MadaCommerce does not support, so it cannot be edited here. Fix it in WooCommerce, or delete it.": [
+                "Ce produit a \u00e9t\u00e9 modifi\u00e9 dans WooCommerce d\u2019une mani\u00e8re que MadaCommerce ne prend pas en charge : il ne peut donc pas \u00eatre modifi\u00e9 ici. Corrigez-le dans WooCommerce, ou supprimez-le."
+            ],
+            "Product created.": [
+                "Produit cr\u00e9\u00e9."
+            ],
+            "Product saved.": [
+                "Produit enregistr\u00e9."
+            ],
+            "Short description": [
+                "Description courte"
+            ],
+            "Shown next to the price on the product page.": [
+                "Affich\u00e9e \u00e0 c\u00f4t\u00e9 du prix sur la page du produit."
+            ],
+            "Each variation of this product has its own price. Choose the attributes below, create the product, then add its variations.": [
+                "Chaque variation de ce produit a son propre prix. Choisissez les attributs ci-dessous, cr\u00e9ez le produit, puis ajoutez ses variations."
+            ],
+            "Each variation of this product has its own price: see the variations below.": [
+                "Chaque variation de ce produit a son propre prix : voir les variations ci-dessous."
+            ],
+            "Price on request: no price is shown, buyers ask for it": [
+                "Prix sur demande : aucun prix n\u2019est affich\u00e9, les acheteurs le demandent"
+            ],
+            "Optional. Must be unique in the shop.": [
+                "Facultatif. Doit \u00eatre unique dans la boutique."
+            ],
+            "Publication": [
+                "Publication"
+            ],
+            "Type of product": [
+                "Type de produit"
+            ],
+            "Variable product: several versions, such as sizes or colours, each with its own price": [
+                "Produit variable : plusieurs versions, comme des tailles ou des couleurs, chacune avec son propre prix"
+            ],
+            "The type cannot change after creation.": [
+                "Le type ne peut plus changer apr\u00e8s la cr\u00e9ation."
+            ],
+            "Visible in the shop": [
+                "Visible sur la boutique"
+            ],
+            "Visitors can see this product.": [
+                "Les visiteurs peuvent voir ce produit."
+            ],
+            "Draft: only shop members can see it.": [
+                "Brouillon : seuls les membres de la boutique peuvent le voir."
+            ],
+            "View in the shop": [
+                "Voir sur la boutique"
+            ],
+            "Create the product": [
+                "Cr\u00e9er le produit"
+            ],
+            "Without a category, WooCommerce puts the product in the default category of the shop.": [
+                "Sans cat\u00e9gorie, WooCommerce place le produit dans la cat\u00e9gorie par d\u00e9faut de la boutique."
+            ],
+            "Gallery": [
+                "Galerie"
+            ],
+            "Delete \u201c%s\u201d?": [
+                "Supprimer \u00ab %s \u00bb ?"
+            ],
+            "The product is moved to the trash and disappears from the shop. A site administrator can restore it from WooCommerce.": [
+                "Le produit est mis \u00e0 la corbeille et dispara\u00eet de la boutique. Un administrateur du site peut le restaurer depuis WooCommerce."
+            ],
+            "\u201c%s\u201d was moved to the trash.": [
+                "\u00ab %s \u00bb a \u00e9t\u00e9 mis \u00e0 la corbeille."
+            ],
+            "%d item": [
+                "%d \u00e9l\u00e9ment",
+                "%d \u00e9l\u00e9ments"
+            ],
+            "Previous page": [
+                "Page pr\u00e9c\u00e9dente"
+            ],
+            "Page %1$d of %2$d": [
+                "Page %1$d sur %2$d"
+            ],
+            "Next page": [
+                "Page suivante"
+            ],
+            "Search products": [
+                "Rechercher des produits"
+            ],
+            "Name, description or reference": [
+                "Nom, description ou r\u00e9f\u00e9rence"
+            ],
+            "Status": [
+                "Statut"
+            ],
+            "All": [
+                "Tous"
+            ],
+            "Type": [
+                "Type"
+            ],
+            "Category": [
+                "Cat\u00e9gorie"
+            ],
+            "No products match these filters.": [
+                "Aucun produit ne correspond \u00e0 ces filtres."
+            ],
+            "Clear the filters": [
+                "Effacer les filtres"
+            ],
+            "No products yet.": [
+                "Aucun produit pour l\u2019instant."
+            ],
+            "Add your first product": [
+                "Ajouter votre premier produit"
+            ],
+            "Last modified": [
+                "Derni\u00e8re modification"
+            ],
+            "(no name)": [
+                "(sans nom)"
+            ],
+            "To fix in WooCommerce": [
+                "\u00c0 corriger dans WooCommerce"
+            ],
+            "Active": [
+                "Actif"
+            ],
+            "Deactivated": [
+                "D\u00e9sactiv\u00e9"
+            ],
+            "Waiting for an answer": [
+                "En attente de r\u00e9ponse"
+            ],
+            "Accepted": [
+                "Accept\u00e9e"
+            ],
+            "Expired": [
+                "Expir\u00e9e"
+            ],
+            "Cancelled": [
+                "Annul\u00e9e"
+            ],
+            "Invitation sent again to %s. The previous link no longer works.": [
+                "Invitation renvoy\u00e9e \u00e0 %s. Le lien pr\u00e9c\u00e9dent ne fonctionne plus."
+            ],
+            "Invitation sent to %s.": [
+                "Invitation envoy\u00e9e \u00e0 %s."
+            ],
+            "The invitation to %s is saved, but the email could not be sent. Check that the site can send emails, then resend it.": [
+                "L\u2019invitation \u00e0 %s est enregistr\u00e9e, mais l\u2019e-mail n\u2019a pas pu \u00eatre envoy\u00e9. V\u00e9rifiez que le site peut envoyer des e-mails, puis renvoyez-la."
+            ],
+            "No invitation has this status.": [
+                "Aucune invitation n\u2019a ce statut."
+            ],
+            "No invitation yet. Invite a collaborator to manage the catalogue with you.": [
+                "Aucune invitation pour l\u2019instant. Invitez un collaborateur \u00e0 g\u00e9rer le catalogue avec vous."
+            ],
+            "Email": [
+                "E-mail"
+            ],
+            "Sent": [
+                "Envoy\u00e9e"
+            ],
+            "Invited by": [
+                "Invit\u00e9 par"
+            ],
+            "Resend": [
+                "Renvoyer"
+            ],
+            "Valid until %s": [
+                "Valable jusqu\u2019au %s"
+            ],
+            "Cancel the invitation to %s?": [
+                "Annuler l\u2019invitation \u00e0 %s ?"
+            ],
+            "The link in the email will no longer work. You can invite this address again later.": [
+                "Le lien de l\u2019e-mail ne fonctionnera plus. Vous pourrez inviter cette adresse \u00e0 nouveau plus tard."
+            ],
+            "Cancel the invitation": [
+                "Annuler l\u2019invitation"
+            ],
+            "Invitation to %s cancelled. Its link no longer works.": [
+                "Invitation \u00e0 %s annul\u00e9e. Son lien ne fonctionne plus."
+            ],
+            "Invite a collaborator": [
+                "Inviter un collaborateur"
+            ],
+            "The person receives an email with a link valid for seven days. They join as a Collaborator: they manage the catalogue, not the settings or the members.": [
+                "La personne re\u00e7oit un e-mail avec un lien valable sept jours. Elle rejoint la boutique comme Collaborator : elle g\u00e8re le catalogue, pas les param\u00e8tres ni les membres."
+            ],
+            "Email address": [
+                "Adresse e-mail"
+            ],
+            "Send the invitation": [
+                "Envoyer l\u2019invitation"
+            ],
+            "Make %s an Owner?": [
+                "Nommer %s Owner ?"
+            ],
+            "Owners manage the settings and the members, including the other Owners.": [
+                "Les Owners g\u00e8rent les param\u00e8tres et les membres, y compris les autres Owners."
+            ],
+            "Make Owner": [
+                "Nommer Owner"
+            ],
+            "%s is now an Owner.": [
+                "%s est maintenant Owner."
+            ],
+            "Make %s a Collaborator?": [
+                "Nommer %s Collaborator ?"
+            ],
+            "Collaborators keep the catalogue, but no longer manage the settings or the members.": [
+                "Les Collaborators gardent le catalogue, mais ne g\u00e8rent plus les param\u00e8tres ni les membres."
+            ],
+            "Make Collaborator": [
+                "Nommer Collaborator"
+            ],
+            "%s is now a Collaborator.": [
+                "%s est maintenant Collaborator."
+            ],
+            "Deactivate %s?": [
+                "D\u00e9sactiver %s ?"
+            ],
+            "They can no longer use MadaCommerce, on this site or in the app, until you reactivate them. They are logged out of the app now.": [
+                "Ce membre ne peut plus utiliser MadaCommerce, sur ce site ou dans l\u2019application, jusqu\u2019\u00e0 ce que vous le r\u00e9activiez. Il est d\u00e9connect\u00e9 de l\u2019application d\u00e8s maintenant."
+            ],
+            "Deactivate": [
+                "D\u00e9sactiver"
+            ],
+            "%s is deactivated.": [
+                "%s est d\u00e9sactiv\u00e9."
+            ],
+            "Reactivate %s?": [
+                "R\u00e9activer %s ?"
+            ],
+            "They get back the access of their role.": [
+                "Ce membre retrouve l\u2019acc\u00e8s de son r\u00f4le."
+            ],
+            "Reactivate": [
+                "R\u00e9activer"
+            ],
+            "%s is reactivated.": [
+                "%s est r\u00e9activ\u00e9."
+            ],
+            "Revoke the access of %s?": [
+                "Retirer l\u2019acc\u00e8s de %s ?"
+            ],
+            "They leave the shop and are logged out of the app. Their WordPress account and the products they created are kept. To give them access again, invite them.": [
+                "Ce membre quitte la boutique et est d\u00e9connect\u00e9 de l\u2019application. Son compte WordPress et les produits qu\u2019il a cr\u00e9\u00e9s sont conserv\u00e9s. Pour lui redonner acc\u00e8s, invitez-le."
+            ],
+            "Revoke the access": [
+                "Retirer l\u2019acc\u00e8s"
+            ],
+            "%s no longer has access to the shop.": [
+                "%s n\u2019a plus acc\u00e8s \u00e0 la boutique."
+            ],
+            "Search members": [
+                "Rechercher des membres"
+            ],
+            "Name or email": [
+                "Nom ou e-mail"
+            ],
+            "Role": [
+                "R\u00f4le"
+            ],
+            "No member matches these filters.": [
+                "Aucun membre ne correspond \u00e0 ces filtres."
+            ],
+            "No member yet.": [
+                "Aucun membre pour l\u2019instant."
+            ],
+            "You": [
+                "Vous"
+            ],
+            "Hello %1$s. You are connected as %2$s.": [
+                "Bonjour %1$s. Vous \u00eates connect\u00e9 en tant que %2$s."
+            ],
+            "Configuration status": [
+                "\u00c9tat de la configuration"
+            ],
+            "The catalogue is unavailable until the site administrator fixes the configuration below.": [
+                "Le catalogue est indisponible tant que l\u2019administrateur du site n\u2019a pas corrig\u00e9 la configuration ci-dessous."
+            ],
+            "The settings are not saved. Leave anyway?": [
+                "Les param\u00e8tres ne sont pas enregistr\u00e9s. Quitter quand m\u00eame ?"
+            ],
+            "No contact channel is enabled: buyers cannot send their selection. Enable WhatsApp or Messenger below.": [
+                "Aucun moyen de contact n\u2019est activ\u00e9 : les acheteurs ne peuvent pas envoyer leur s\u00e9lection. Activez WhatsApp ou Messenger ci-dessous."
+            ],
+            "Settings saved.": [
+                "Param\u00e8tres enregistr\u00e9s."
+            ],
+            "Shop": [
+                "Boutique"
+            ],
+            "Shop name": [
+                "Nom de la boutique"
+            ],
+            "Shown to buyers in the message that sends their selection.": [
+                "Affich\u00e9 aux acheteurs dans le message qui envoie leur s\u00e9lection."
+            ],
+            "WhatsApp": [
+                "WhatsApp"
+            ],
+            "Buyers can send their selection on WhatsApp": [
+                "Les acheteurs peuvent envoyer leur s\u00e9lection sur WhatsApp"
+            ],
+            "WhatsApp number": [
+                "Num\u00e9ro WhatsApp"
+            ],
+            "International format, with the country code: for example 261 34 00 000 00.": [
+                "Format international, avec l\u2019indicatif du pays : par exemple 261 34 00 000 00."
+            ],
+            "Try the saved number": [
+                "Essayer le num\u00e9ro enregistr\u00e9"
+            ],
+            "Messenger": [
+                "Messenger"
+            ],
+            "Buyers can send their selection on Messenger": [
+                "Les acheteurs peuvent envoyer leur s\u00e9lection sur Messenger"
+            ],
+            "Messenger link": [
+                "Lien Messenger"
+            ],
+            "The link of your Facebook page on Messenger, for example https:\/\/m.me\/your-page.": [
+                "Le lien de votre page Facebook sur Messenger, par exemple https:\/\/m.me\/votre-page."
+            ],
+            "Try the saved link": [
+                "Essayer le lien enregistr\u00e9"
+            ],
+            "Save the settings": [
+                "Enregistrer les param\u00e8tres"
+            ],
+            "Invitations": [
+                "Invitations"
+            ],
+            "This screen is not available. Reload the page.": [
+                "Cet \u00e9cran n\u2019est pas disponible. Rechargez la page."
+            ]
+        }
+    }
+}

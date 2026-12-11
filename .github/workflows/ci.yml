@@ -112,6 +112,9 @@ jobs:
       - run: npm run env:start
       # Catches the emails, for the invitation end-to-end test.
       - run: npm run mail:start
+      # The template, the translations and their compiled files match the code.
+      - run: command -v msgcmp || (sudo apt-get update -qq && sudo apt-get install -y -qq gettext)
+      - run: bin/check-translations.sh
       - run: npm run test:integration
       # The public site with Twenty Twenty-Five and Storefront, at desktop and phone sizes.
       - run: npx playwright install --with-deps chromium

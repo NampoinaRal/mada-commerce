@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- French translation of the whole plugin: admin screens, setup screen, public pages, emails, API messages and blocks. WordPress uses it on sites in French. `bin/check-translations.sh`, run in CI, checks that the translations are complete and their compiled files up to date.
 - The release archive check runs Plugin Check, the checks of the WordPress.org review: any error or warning fails the check.
 - Development: Mailpit catches the emails of the wp-env sites (`npm run mail:start`, inbox at http://localhost:8025), and end-to-end tests open the links of the emails: an invitation through to an active Collaborator, a resent invitation whose old link stops working, and the confirmation of a new email address.
 - Lifecycle tests: first activation, reactivation, network activation refused, deactivation, upgrade from version 0.1, and uninstallation with and without "Delete all data".
@@ -94,6 +95,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Fixed
 
+- The "My selection" counter of the site header keeps its label on one line on phones.
 - Uninstalling the plugin now always deletes its temporary data (sign-in attempt counters), as it already did for its scheduled tasks. Before, this happened only with "Delete all data".
 - The release archive no longer contains the tests of the admin and public scripts.
 - Creating a product whose reference (SKU) another creation takes at the same moment, such as a double tap or a retried request, returns the error of the `sku` field instead of a server error.

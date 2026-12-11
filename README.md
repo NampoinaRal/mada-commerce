@@ -59,6 +59,7 @@ npm run test:integration  # WordPress + WooCommerce integration tests (inside wp
 npm run lint:js           # JavaScript standards (also lint:style for SCSS)
 npm run test:js           # admin screens tests (Vitest)
 npm run i18n:pot          # translation template, PHP and built JavaScript
+bin/check-translations.sh # French translation complete and compiled (see CONTRIBUTING.md)
 ```
 
 The wp-env sites send no email on their own. With `npm run mail:start`, [Mailpit](https://mailpit.axllent.org/) catches every email of the development and tests sites, such as invitations and password links, and shows them in a local inbox at http://localhost:8025. Nothing leaves the computer. A development-only must-use plugin (`dev/mailpit.php`, not part of the release archive) sends the emails there. Start Mailpit again after `wp-env stop` or `destroy`; `npm run mail:stop` stops it.

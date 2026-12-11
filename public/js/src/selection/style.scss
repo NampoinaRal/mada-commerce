@@ -7,6 +7,12 @@
 	gap: 0.4em;
 }
 
+// One line: in French, "Ma sélection" would otherwise wrap next to the
+// number on phones.
+.madacommerce-selection-count__label {
+	white-space: nowrap;
+}
+
 .madacommerce-selection-count__number {
 	min-width: 1.6em;
 	padding: 0 0.4em;
