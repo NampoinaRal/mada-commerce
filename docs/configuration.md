@@ -111,7 +111,7 @@ Each member manages their own name, email address and language from the app. A n
 | Description | Optional. |
 | Price | **Fixed price**: a whole number of ariary greater than zero, without decimals, shown as "35 000 Ar". **Price on request**: no price is shown, nor any mention. There are no sale prices. |
 | Reference (SKU) | Optional, unique in the catalogue. |
-| Publication | **Draft** (only members see it) or **Published** (visible on the site). |
+| Visible in the shop | On by default: saving a new product puts it on the site. Turn it off to keep the product as a **draft**, which only members see. |
 | Categories | Any number. Without a category, the product goes to the shop's default category. |
 | Product image and gallery | JPEG, PNG or WebP, up to 10 MB. |
 
@@ -124,7 +124,7 @@ A product with options, such as sizes or colours, is a **variable product**:
 1. Under **Attributes**, add a shop attribute (for example "Size") and choose the values the product comes in. A **custom attribute** can also be written for this product only.
 2. Under **Variations**, add one variation per combination sold, with its own price mode (fixed or on request), reference and image. "Any size" covers every value of an attribute.
 
-A variable product has no price of its own: its price is the one of the chosen variation. On the site it shows the range of its fixed prices, or nothing when all are on request. It can be published only once it has at least one valid variation.
+A variable product has no price of its own: its price is the one of the chosen variation. On the site it shows the range of its fixed prices, or nothing when all are on request. It can be published only once it has at least one valid variation: a new variable product stays a draft until then, and is published as soon as its first valid variation is saved, unless a member turned "Visible in the shop" off.
 
 ### Categories
 

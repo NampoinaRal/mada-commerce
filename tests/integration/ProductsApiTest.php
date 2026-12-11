@@ -75,7 +75,7 @@ final class ProductsApiTest extends WP_UnitTestCase {
 	 * Creation.
 	 */
 
-	public function test_simple_product_is_created_as_draft(): void {
+	public function test_simple_product_is_published_by_default(): void {
 		$response = $this->api(
 			'POST',
 			'/products',
@@ -93,7 +93,7 @@ final class ProductsApiTest extends WP_UnitTestCase {
 		$product = $this->data( $response );
 
 		$this->assertSame( 'simple', $product['type'] );
-		$this->assertSame( 'draft', $product['status'] );
+		$this->assertSame( 'publish', $product['status'] );
 		$this->assertSame( 'Chemise homme', $product['name'] );
 		$this->assertSame( 'CHM-001', $product['sku'] );
 		$this->assertSame( 'fixed', $product['price_type'] );
@@ -173,6 +173,24 @@ final class ProductsApiTest extends WP_UnitTestCase {
 		$this->assertApiError( 422, 'validation_error', $response );
 	}
 
+	public function test_product_can_be_created_as_a_draft(): void {
+		$product = $this->data(
+			$this->api(
+				'POST',
+				'/products',
+				array(
+					'type'          => 'simple',
+					'name'          => 'Chemise homme',
+					'status'        => 'draft',
+					'price_type'    => 'fixed',
+					'regular_price' => '12500',
+				)
+			)
+		);
+
+		$this->assertSame( 'draft', $product['status'] );
+	}
+
 	public function test_variable_product_has_no_price_and_cannot_be_published_without_variation(): void {
 		$priced = $this->api(
 			'POST',
@@ -226,7 +244,8 @@ final class ProductsApiTest extends WP_UnitTestCase {
 		$uri                    = $_SERVER['REQUEST_URI'] ?? null; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
 		$_SERVER['REQUEST_URI'] = '/wp-json/madacommerce/v1/products';
 		add_filter( 'wc_product_pre_lock_on_sku', '__return_false' );
-		$before = (int) wp_count_posts( 'product' )->draft;
+		$count  = static fn(): int => (int) wp_count_posts( 'product' )->draft + (int) wp_count_posts( 'product' )->publish;
+		$before = $count();
 
 		$response = $this->api(
 			'POST',
@@ -248,7 +267,7 @@ final class ProductsApiTest extends WP_UnitTestCase {
 		$this->assertApiError( 422, 'validation_error', $response );
 		$this->assertArrayHasKey( 'sku', $response->get_data()['data']['errors'] );
 		wp_cache_delete( _count_posts_cache_key( 'product' ), 'counts' );
-		$this->assertSame( $before, (int) wp_count_posts( 'product' )->draft );
+		$this->assertSame( $before, $count() );
 	}
 
 	public function test_malformed_body_is_an_invalid_request(): void {

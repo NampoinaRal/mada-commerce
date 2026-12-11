@@ -8,6 +8,7 @@
 namespace MadaCommerce\Tests\Integration;
 
 use MadaCommerce\Catalog\Price_Type;
+use MadaCommerce\WooCommerce\WooCommerce_Product_Store;
 use WP_UnitTestCase;
 
 final class VariationsApiTest extends WP_UnitTestCase {
@@ -21,31 +22,36 @@ final class VariationsApiTest extends WP_UnitTestCase {
 	}
 
 	/**
-	 * Creates a draft variable product with a global "Couleur" attribute and a custom "Taille" attribute.
+	 * Creates a variable product with a global "Couleur" attribute and a custom "Taille" attribute.
 	 *
+	 * @param string|null $status Status sent at creation: a draft by default, null to send none.
 	 * @return array{0: int, 1: int, 2: array<string, int>} Product ID, color attribute ID, color term IDs.
 	 */
-	private function variable_product(): array {
+	private function variable_product( ?string $status = 'draft' ): array {
 		list( $color_id, $colors ) = $this->create_global_attribute( 'Couleur', array( 'Bleu', 'Rouge', 'Vert' ) );
 
 		$response = $this->api(
 			'POST',
 			'/products',
-			array(
-				'type'       => 'variable',
-				'name'       => 'Chemise',
-				'attributes' => array(
-					array(
-						'attribute_id' => $color_id,
-						'term_ids'     => array( $colors['Bleu'], $colors['Rouge'] ),
-						'variation'    => true,
-					),
-					array(
-						'name'      => 'Taille',
-						'options'   => array( 'S', 'XL' ),
-						'variation' => true,
+			array_filter(
+				array(
+					'type'       => 'variable',
+					'name'       => 'Chemise',
+					'status'     => $status,
+					'attributes' => array(
+						array(
+							'attribute_id' => $color_id,
+							'term_ids'     => array( $colors['Bleu'], $colors['Rouge'] ),
+							'variation'    => true,
+						),
+						array(
+							'name'      => 'Taille',
+							'options'   => array( 'S', 'XL' ),
+							'variation' => true,
+						),
 					),
 				),
+				static fn( $value ): bool => null !== $value
 			)
 		);
 		$this->assertSame( 201, $response->get_status(), wp_json_encode( $response->get_data() ) );
@@ -169,6 +175,82 @@ final class VariationsApiTest extends WP_UnitTestCase {
 		$this->assertApiError( 422, 'validation_error', $response );
 		$this->assertArrayHasKey( 'product', $response->get_data()['data']['errors'] );
 		$this->assertSame( array(), $this->data( $this->api( 'GET', '/products/' . $simple->get_id() . '/variations' ) ) );
+	}
+
+	public function test_new_variable_product_is_published_with_its_first_valid_variation(): void {
+		list( $product_id, $color_id, $colors ) = $this->variable_product( null );
+		$route                                  = '/products/' . $product_id;
+
+		$this->assertSame( 'draft', $this->data( $this->api( 'GET', $route ) )['status'] );
+
+		$this->add_variation(
+			$product_id,
+			array(
+				'attributes' => array(
+					array(
+						'attribute_id' => $color_id,
+						'term_id'      => $colors['Bleu'],
+					),
+				),
+				'price_type' => 'on_request',
+			)
+		);
+
+		$this->assertSame( 'publish', $this->data( $this->api( 'GET', $route ) )['status'] );
+		$this->assertSame( '', get_post_meta( $product_id, WooCommerce_Product_Store::PUBLISH_WHEN_READY_META, true ) );
+
+		// Unpublished on purpose afterwards, it is not published again by its next variation.
+		$this->api_with_etag( 'PATCH', $route, array( 'status' => 'draft' ) );
+		$this->add_variation(
+			$product_id,
+			array(
+				'attributes' => array(
+					array(
+						'attribute_id' => $color_id,
+						'term_id'      => $colors['Rouge'],
+					),
+				),
+				'price_type' => 'on_request',
+			)
+		);
+
+		$this->assertSame( 'draft', $this->data( $this->api( 'GET', $route ) )['status'] );
+	}
+
+	public function test_variable_product_created_as_a_draft_is_not_published_by_its_variations(): void {
+		list( $product_id, $color_id, $colors ) = $this->variable_product();
+
+		$this->add_variation( $product_id, $this->blue_on_request( $color_id, $colors ) );
+
+		$this->assertSame( 'draft', $this->data( $this->api( 'GET', '/products/' . $product_id ) )['status'] );
+	}
+
+	public function test_variable_product_unpublished_before_its_first_variation_stays_a_draft(): void {
+		list( $product_id, $color_id, $colors ) = $this->variable_product( null );
+		$this->api_with_etag( 'PATCH', '/products/' . $product_id, array( 'status' => 'draft' ) );
+
+		$this->add_variation( $product_id, $this->blue_on_request( $color_id, $colors ) );
+
+		$this->assertSame( 'draft', $this->data( $this->api( 'GET', '/products/' . $product_id ) )['status'] );
+	}
+
+	/**
+	 * Body of a valid "Bleu" variation on request.
+	 *
+	 * @param int                $color_id Color attribute ID.
+	 * @param array<string, int> $colors   Color term IDs.
+	 * @return array<string, mixed>
+	 */
+	private function blue_on_request( int $color_id, array $colors ): array {
+		return array(
+			'attributes' => array(
+				array(
+					'attribute_id' => $color_id,
+					'term_id'      => $colors['Bleu'],
+				),
+			),
+			'price_type' => 'on_request',
+		);
 	}
 
 	public function test_publication_needs_a_valid_variation(): void {

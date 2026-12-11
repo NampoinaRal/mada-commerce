@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: French\n"
 "Last-Translator: MadaCommerce contributors\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-10T17:11:57+00:00\n"
+"PO-Revision-Date: 2026-12-11T07:28:28+00:00\n"
 "POT-Creation-Date: 2026-12-10T17:11:57+00:00\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
 "Project-Id-Version: MadaCommerce 0.1.0\n"
@@ -371,8 +371,8 @@ msgstr "Ce compte n’a pas accès à la boutique."
 #: includes/catalog/class-attribute-service.php:301
 #: includes/catalog/class-input.php:73
 #: includes/catalog/class-media-service.php:110
-#: includes/catalog/class-product-service.php:472
-#: includes/catalog/class-product-service.php:515
+#: includes/catalog/class-product-service.php:529
+#: includes/catalog/class-product-service.php:572
 #: includes/users/class-member-service.php:265
 #: includes/users/class-member-service.php:282
 msgid "This field must be text."
@@ -382,8 +382,8 @@ msgstr "Ce champ doit être du texte."
 #: includes/catalog/class-attribute-service.php:219
 #: includes/catalog/class-category-service.php:87
 #: includes/catalog/class-input.php:52
-#: includes/catalog/class-product-service.php:107
-#: includes/catalog/class-product-service.php:462
+#: includes/catalog/class-product-service.php:110
+#: includes/catalog/class-product-service.php:519
 #: includes/users/class-member-service.php:274
 msgid "The name is required."
 msgstr "Le nom est obligatoire."
@@ -401,8 +401,8 @@ msgid "Products or variations still use this value. Remove it from them before d
 msgstr "Des produits ou des variations utilisent encore cette valeur. Retirez-la-leur avant de la supprimer."
 
 #: includes/catalog/class-attribute-service.php:330
-#: includes/catalog/class-product-service.php:594
-#: includes/catalog/class-product-service.php:597
+#: includes/catalog/class-product-service.php:651
+#: includes/catalog/class-product-service.php:654
 #: includes/settings/class-settings-service.php:96
 msgid "This field must be true or false."
 msgstr "Ce champ doit valoir vrai ou faux."
@@ -420,7 +420,7 @@ msgid "Move its products and sub-categories to another category before deleting 
 msgstr "Déplacez ses produits et ses sous-catégories dans une autre catégorie avant de la supprimer."
 
 #: includes/catalog/class-category-service.php:175
-#: includes/catalog/class-product-service.php:493
+#: includes/catalog/class-product-service.php:550
 msgid "This category does not exist."
 msgstr "Cette catégorie n’existe pas."
 
@@ -429,8 +429,8 @@ msgid "A category cannot be placed under itself or one of its sub-categories."
 msgstr "Une catégorie ne peut pas être placée sous elle-même ni sous l’une de ses sous-catégories."
 
 #: includes/catalog/class-category-service.php:187
-#: includes/catalog/class-product-service.php:489
-#: includes/catalog/class-product-service.php:525
+#: includes/catalog/class-product-service.php:546
+#: includes/catalog/class-product-service.php:582
 msgid "This image does not exist."
 msgstr "Cette image n’existe pas."
 
@@ -461,106 +461,106 @@ msgstr "Cette image est encore utilisée sur le site. Retirez-la d’abord des p
 msgid "The image is too large. The limit is %s."
 msgstr "L’image est trop lourde. La limite est de %s."
 
-#: includes/catalog/class-product-service.php:102
+#: includes/catalog/class-product-service.php:105
 msgid "The type must be \"simple\" or \"variable\"."
 msgstr "Le type doit être « simple » ou « variable »."
 
-#: includes/catalog/class-product-service.php:147
+#: includes/catalog/class-product-service.php:153
 msgid "The type of a product cannot be changed. Create a new product instead."
 msgstr "Le type d’un produit ne peut pas être modifié. Créez plutôt un nouveau produit."
 
-#: includes/catalog/class-product-service.php:314
+#: includes/catalog/class-product-service.php:334
 msgid "This is the last valid variation of a published product. Unpublish the product first."
 msgstr "C’est la dernière variation valide d’un produit publié. Dépubliez d’abord le produit."
 
-#: includes/catalog/class-product-service.php:404
+#: includes/catalog/class-product-service.php:461
 msgid "Variations can only be added to variable products."
 msgstr "Les variations ne peuvent être ajoutées qu’aux produits variables."
 
-#: includes/catalog/class-product-service.php:482
+#: includes/catalog/class-product-service.php:539
 msgid "The status must be \"draft\" or \"publish\"."
 msgstr "Le statut doit être « draft » ou « publish »."
 
-#: includes/catalog/class-product-service.php:546
+#: includes/catalog/class-product-service.php:603
 msgid "This field must be a list of IDs."
 msgstr "Ce champ doit être une liste d’ID."
 
-#: includes/catalog/class-product-service.php:575
-#: includes/catalog/class-product-service.php:743
+#: includes/catalog/class-product-service.php:632
+#: includes/catalog/class-product-service.php:800
 msgid "The attributes must be a list."
 msgstr "Les attributs doivent être une liste."
 
-#: includes/catalog/class-product-service.php:586
+#: includes/catalog/class-product-service.php:643
 msgid "Each attribute must be an object."
 msgstr "Chaque attribut doit être un objet."
 
-#: includes/catalog/class-product-service.php:599
+#: includes/catalog/class-product-service.php:656
 msgid "Only variable products use attributes for variations."
 msgstr "Seuls les produits variables utilisent des attributs pour les variations."
 
-#: includes/catalog/class-product-service.php:612
-#: includes/catalog/class-product-service.php:758
+#: includes/catalog/class-product-service.php:669
+#: includes/catalog/class-product-service.php:815
 msgid "This attribute is already in the list."
 msgstr "Cet attribut est déjà dans la liste."
 
-#: includes/catalog/class-product-service.php:638
+#: includes/catalog/class-product-service.php:695
 msgid "This attribute does not exist."
 msgstr "Cet attribut n’existe pas."
 
-#: includes/catalog/class-product-service.php:647
+#: includes/catalog/class-product-service.php:704
 msgid "This value does not belong to the attribute."
 msgstr "Cette valeur n’appartient pas à l’attribut."
 
-#: includes/catalog/class-product-service.php:652
+#: includes/catalog/class-product-service.php:709
 msgid "Choose at least one value."
 msgstr "Choisissez au moins une valeur."
 
-#: includes/catalog/class-product-service.php:674
+#: includes/catalog/class-product-service.php:731
 msgid "Give the attribute a name, or the ID of a global attribute."
 msgstr "Donnez un nom à l’attribut, ou l’ID d’un attribut global."
 
-#: includes/catalog/class-product-service.php:680
+#: includes/catalog/class-product-service.php:737
 msgid "Give at least one value."
 msgstr "Donnez au moins une valeur."
 
-#: includes/catalog/class-product-service.php:690
+#: includes/catalog/class-product-service.php:747
 msgid "Each value must be non-empty text."
 msgstr "Chaque valeur doit être un texte non vide."
 
-#: includes/catalog/class-product-service.php:738
+#: includes/catalog/class-product-service.php:795
 msgid "The product has no attribute used for variations."
 msgstr "Le produit n’a aucun attribut utilisé pour les variations."
 
-#: includes/catalog/class-product-service.php:754
+#: includes/catalog/class-product-service.php:811
 msgid "The product does not use this attribute for variations."
 msgstr "Le produit n’utilise pas cet attribut pour les variations."
 
-#: includes/catalog/class-product-service.php:800
-#: includes/catalog/class-product-service.php:818
+#: includes/catalog/class-product-service.php:857
+#: includes/catalog/class-product-service.php:875
 msgid "The product does not offer this value."
 msgstr "Le produit ne propose pas cette valeur."
 
-#: includes/catalog/class-product-service.php:843
+#: includes/catalog/class-product-service.php:900
 msgid "The price type must be \"fixed\" or \"on_request\"."
 msgstr "Le type de prix doit être « fixed » ou « on_request »."
 
-#: includes/catalog/class-product-service.php:849
+#: includes/catalog/class-product-service.php:906
 msgid "The price must be a whole number of ariary, written as text."
 msgstr "Le prix doit être un nombre entier d’ariary, écrit sous forme de texte."
 
-#: includes/catalog/class-product-service.php:859
+#: includes/catalog/class-product-service.php:916
 msgid "A product on request has no price: send null."
 msgstr "Un produit sur demande n’a pas de prix : envoyez null."
 
-#: includes/catalog/class-product-service.php:874
+#: includes/catalog/class-product-service.php:931
 msgid "A fixed price is required."
 msgstr "Un prix fixe est obligatoire."
 
-#: includes/catalog/class-product-service.php:879
+#: includes/catalog/class-product-service.php:936
 msgid "The price must be a whole number of ariary greater than zero."
 msgstr "Le prix doit être un nombre entier d’ariary supérieur à zéro."
 
-#: includes/catalog/class-product-service.php:899
+#: includes/catalog/class-product-service.php:956
 msgid "A variable product has no price of its own: set the price on each variation."
 msgstr "Un produit variable n’a pas de prix propre : indiquez le prix de chaque variation."
 
@@ -980,7 +980,7 @@ msgstr "Mode de prix affiché : fixed ou on_request. Null pour un produit variab
 msgid "Online ordering is not available on this shop. Add products to your selection and send it to the seller."
 msgstr "La commande en ligne n’est pas disponible sur cette boutique. Ajoutez des produits à votre sélection et envoyez-la au vendeur."
 
-#: includes/woocommerce/class-woocommerce-product-store.php:663
+#: includes/woocommerce/class-woocommerce-product-store.php:680
 msgid "Invalid or duplicated SKU."
 msgstr "Référence (UGS) non valide ou en double."
 
@@ -1662,6 +1662,14 @@ msgid "Variation deleted."
 msgstr "Variation supprimée."
 
 #: admin/js/build/index.js:20
+msgid "Visitors will see this product once it has a valid variation."
+msgstr "Les visiteurs verront ce produit dès qu’il aura une variation valide."
+
+#: admin/js/build/index.js:20
+msgid "Visitors can see this product."
+msgstr "Les visiteurs peuvent voir ce produit."
+
+#: admin/js/build/index.js:20
 msgid "The changes to this product are not saved. Leave anyway?"
 msgstr "Les modifications de ce produit ne sont pas enregistrées. Quitter quand même ?"
 
@@ -1737,10 +1745,6 @@ msgstr "Le type ne peut plus changer après la création."
 #: admin/js/build/index.js:21
 msgid "Visible in the shop"
 msgstr "Visible sur la boutique"
-
-#: admin/js/build/index.js:21
-msgid "Visitors can see this product."
-msgstr "Les visiteurs peuvent voir ce produit."
 
 #: admin/js/build/index.js:21
 msgid "Draft: only shop members can see it."

@@ -36,6 +36,21 @@ describe( 'productPayload', () => {
 		} );
 	} );
 
+	it( 'lets the server publish a new variable product with its first variation', () => {
+		const form = { ...initial, status: 'publish' };
+
+		expect( productPayload( form, null, 'variable' ) ).not.toHaveProperty(
+			'status'
+		);
+		expect( productPayload( form, null, 'simple' ).status ).toBe(
+			'publish'
+		);
+		expect(
+			productPayload( { ...form, status: 'draft' }, null, 'variable' )
+				.status
+		).toBe( 'draft' );
+	} );
+
 	it( 'sends only the changed fields of an existing product', () => {
 		expect( productPayload( initial, initial, 'simple' ) ).toEqual( {} );
 		expect(

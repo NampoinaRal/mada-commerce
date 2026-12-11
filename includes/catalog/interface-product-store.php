@@ -71,6 +71,18 @@ interface Product_Store {
 	public function update_product( int $id, array $changes ): void;
 
 	/**
+	 * Whether a new variable product waits for a valid variation to be published.
+	 *
+	 * Set with the `publish_when_ready` field of create_product() and update_product().
+	 *
+	 * @since 0.1.0
+	 *
+	 * @param int $id Product ID.
+	 * @return bool
+	 */
+	public function publishes_when_ready( int $id ): bool;
+
+	/**
 	 * Moves a product to the trash.
 	 *
 	 * @param int $id Product ID.
