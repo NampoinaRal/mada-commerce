@@ -71,6 +71,10 @@ bin/check-archive.sh dist/mada-commerce-<version>.zip
 
 The archive holds the plugin without its development files, with the production Composer dependencies only. `.distignore` lists what is left out. The check looks at the contents, then installs the archive on a new WordPress site with WooCommerce (a separate wp-env environment on port 8890, destroyed at the end unless `KEEP_SITE=1` is set). It activates the plugin and runs [Plugin Check](https://wordpress.org/plugins/plugin-check/), the checks of the WordPress.org review, experimental and low-severity ones included: any error or warning fails, except the advice against `load_plugin_textdomain()`, which only applies to plugins hosted on WordPress.org. Then it signs in through the API, creates a product, opens its public page, then deactivates and uninstalls the plugin. CI runs both scripts on every pull request, and the release workflow publishes the archive the first script builds.
 
+## Releases
+
+Maintainers publish a version by following the [release checklist](.github/release-checklist.md): a release branch that sets the version and dates the changelog, the automated and manual checks, then a signed tag `vX.Y.Z` on `main`. The release workflow then builds the archive and publishes it in GitHub Releases, with the version's section of `CHANGELOG.md` as notes (`bin/release-notes.sh X.Y.Z` prints them).
+
 ## Translations
 
 MadaCommerce is written in English and translated into French. The `languages/` folder holds the template (`mada-commerce.pot`), the French translation (`mada-commerce-fr_FR.po`) and the files WordPress reads: `.mo` for PHP, and one `.json` per script for the admin screens, the public scripts and the blocks.

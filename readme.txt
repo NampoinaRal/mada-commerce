@@ -88,4 +88,11 @@ Nothing is sent until the buyer clicks one of these buttons.
 See CHANGELOG.md in the plugin folder for the full list of changes.
 
 = 0.1.0 =
-* Plugin core: requirement checks, configuration diagnostic, Owner and Collaborator roles, first Owner setup screen.
+First public version, for pilot tests with merchants.
+
+* Catalogue on WooCommerce with prices in ariary, fixed or on request, simple and variable products; the WooCommerce purchase flow is closed.
+* "Add to my selection" buttons, "My selection" counter and contact cart, sent to the shop on WhatsApp or Messenger.
+* Shop screens in WordPress Admin: catalogue, settings, members and invitations.
+* Owner and Collaborator roles, separate from WordPress roles.
+* REST API and sign-in for the MadaCommerce mobile app.
+* English and French.
