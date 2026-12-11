@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- New products are published by default, from WordPress Admin, the app and the API: saving a product puts it on the site. A new variable product stays a draft until its first valid variation, then is published, unless a member chose to keep it as a draft. Before, every new product was a draft and the shop looked empty.
 - Installation, configuration and developer guides (`docs/installation.md`, `docs/configuration.md`, `docs/developer.md`), with an index in `docs/README.md`. The developer guide covers the capabilities, the data stored, the hooks and the REST API: authentication, responses, errors, ETags, rate limits and endpoints.
 - French translation of the whole plugin: admin screens, setup screen, public pages, emails, API messages and blocks. WordPress uses it on sites in French. `bin/check-translations.sh`, run in CI, checks that the translations are complete and their compiled files up to date.
 - The release archive check runs Plugin Check, the checks of the WordPress.org review: any error or warning fails the check.

@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-10T17:14:09+00:00\n"
+"POT-Creation-Date: 2026-12-11T07:28:46+00:00\n"
 "Project-Id-Version: MadaCommerce 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/mada-commerce\n"
 "X-Domain: mada-commerce\n"
@@ -372,8 +372,8 @@ msgstr ""
 #: includes/catalog/class-attribute-service.php:301
 #: includes/catalog/class-input.php:73
 #: includes/catalog/class-media-service.php:110
-#: includes/catalog/class-product-service.php:472
-#: includes/catalog/class-product-service.php:515
+#: includes/catalog/class-product-service.php:529
+#: includes/catalog/class-product-service.php:572
 #: includes/users/class-member-service.php:265
 #: includes/users/class-member-service.php:282
 msgid "This field must be text."
@@ -383,8 +383,8 @@ msgstr ""
 #: includes/catalog/class-attribute-service.php:219
 #: includes/catalog/class-category-service.php:87
 #: includes/catalog/class-input.php:52
-#: includes/catalog/class-product-service.php:107
-#: includes/catalog/class-product-service.php:462
+#: includes/catalog/class-product-service.php:110
+#: includes/catalog/class-product-service.php:519
 #: includes/users/class-member-service.php:274
 msgid "The name is required."
 msgstr ""
@@ -402,8 +402,8 @@ msgid "Products or variations still use this value. Remove it from them before d
 msgstr ""
 
 #: includes/catalog/class-attribute-service.php:330
-#: includes/catalog/class-product-service.php:594
-#: includes/catalog/class-product-service.php:597
+#: includes/catalog/class-product-service.php:651
+#: includes/catalog/class-product-service.php:654
 #: includes/settings/class-settings-service.php:96
 msgid "This field must be true or false."
 msgstr ""
@@ -421,7 +421,7 @@ msgid "Move its products and sub-categories to another category before deleting 
 msgstr ""
 
 #: includes/catalog/class-category-service.php:175
-#: includes/catalog/class-product-service.php:493
+#: includes/catalog/class-product-service.php:550
 msgid "This category does not exist."
 msgstr ""
 
@@ -430,8 +430,8 @@ msgid "A category cannot be placed under itself or one of its sub-categories."
 msgstr ""
 
 #: includes/catalog/class-category-service.php:187
-#: includes/catalog/class-product-service.php:489
-#: includes/catalog/class-product-service.php:525
+#: includes/catalog/class-product-service.php:546
+#: includes/catalog/class-product-service.php:582
 msgid "This image does not exist."
 msgstr ""
 
@@ -462,106 +462,106 @@ msgstr ""
 msgid "The image is too large. The limit is %s."
 msgstr ""
 
-#: includes/catalog/class-product-service.php:102
+#: includes/catalog/class-product-service.php:105
 msgid "The type must be \"simple\" or \"variable\"."
 msgstr ""
 
-#: includes/catalog/class-product-service.php:147
+#: includes/catalog/class-product-service.php:153
 msgid "The type of a product cannot be changed. Create a new product instead."
 msgstr ""
 
-#: includes/catalog/class-product-service.php:314
+#: includes/catalog/class-product-service.php:334
 msgid "This is the last valid variation of a published product. Unpublish the product first."
 msgstr ""
 
-#: includes/catalog/class-product-service.php:404
+#: includes/catalog/class-product-service.php:461
 msgid "Variations can only be added to variable products."
 msgstr ""
 
-#: includes/catalog/class-product-service.php:482
+#: includes/catalog/class-product-service.php:539
 msgid "The status must be \"draft\" or \"publish\"."
 msgstr ""
 
-#: includes/catalog/class-product-service.php:546
+#: includes/catalog/class-product-service.php:603
 msgid "This field must be a list of IDs."
 msgstr ""
 
-#: includes/catalog/class-product-service.php:575
-#: includes/catalog/class-product-service.php:743
+#: includes/catalog/class-product-service.php:632
+#: includes/catalog/class-product-service.php:800
 msgid "The attributes must be a list."
 msgstr ""
 
-#: includes/catalog/class-product-service.php:586
+#: includes/catalog/class-product-service.php:643
 msgid "Each attribute must be an object."
 msgstr ""
 
-#: includes/catalog/class-product-service.php:599
+#: includes/catalog/class-product-service.php:656
 msgid "Only variable products use attributes for variations."
 msgstr ""
 
-#: includes/catalog/class-product-service.php:612
-#: includes/catalog/class-product-service.php:758
+#: includes/catalog/class-product-service.php:669
+#: includes/catalog/class-product-service.php:815
 msgid "This attribute is already in the list."
 msgstr ""
 
-#: includes/catalog/class-product-service.php:638
+#: includes/catalog/class-product-service.php:695
 msgid "This attribute does not exist."
 msgstr ""
 
-#: includes/catalog/class-product-service.php:647
+#: includes/catalog/class-product-service.php:704
 msgid "This value does not belong to the attribute."
 msgstr ""
 
-#: includes/catalog/class-product-service.php:652
+#: includes/catalog/class-product-service.php:709
 msgid "Choose at least one value."
 msgstr ""
 
-#: includes/catalog/class-product-service.php:674
+#: includes/catalog/class-product-service.php:731
 msgid "Give the attribute a name, or the ID of a global attribute."
 msgstr ""
 
-#: includes/catalog/class-product-service.php:680
+#: includes/catalog/class-product-service.php:737
 msgid "Give at least one value."
 msgstr ""
 
-#: includes/catalog/class-product-service.php:690
+#: includes/catalog/class-product-service.php:747
 msgid "Each value must be non-empty text."
 msgstr ""
 
-#: includes/catalog/class-product-service.php:738
+#: includes/catalog/class-product-service.php:795
 msgid "The product has no attribute used for variations."
 msgstr ""
 
-#: includes/catalog/class-product-service.php:754
+#: includes/catalog/class-product-service.php:811
 msgid "The product does not use this attribute for variations."
 msgstr ""
 
-#: includes/catalog/class-product-service.php:800
-#: includes/catalog/class-product-service.php:818
+#: includes/catalog/class-product-service.php:857
+#: includes/catalog/class-product-service.php:875
 msgid "The product does not offer this value."
 msgstr ""
 
-#: includes/catalog/class-product-service.php:843
+#: includes/catalog/class-product-service.php:900
 msgid "The price type must be \"fixed\" or \"on_request\"."
 msgstr ""
 
-#: includes/catalog/class-product-service.php:849
+#: includes/catalog/class-product-service.php:906
 msgid "The price must be a whole number of ariary, written as text."
 msgstr ""
 
-#: includes/catalog/class-product-service.php:859
+#: includes/catalog/class-product-service.php:916
 msgid "A product on request has no price: send null."
 msgstr ""
 
-#: includes/catalog/class-product-service.php:874
+#: includes/catalog/class-product-service.php:931
 msgid "A fixed price is required."
 msgstr ""
 
-#: includes/catalog/class-product-service.php:879
+#: includes/catalog/class-product-service.php:936
 msgid "The price must be a whole number of ariary greater than zero."
 msgstr ""
 
-#: includes/catalog/class-product-service.php:899
+#: includes/catalog/class-product-service.php:956
 msgid "A variable product has no price of its own: set the price on each variation."
 msgstr ""
 
@@ -968,7 +968,7 @@ msgstr ""
 msgid "Online ordering is not available on this shop. Add products to your selection and send it to the seller."
 msgstr ""
 
-#: includes/woocommerce/class-woocommerce-product-store.php:663
+#: includes/woocommerce/class-woocommerce-product-store.php:680
 msgid "Invalid or duplicated SKU."
 msgstr ""
 
@@ -1650,6 +1650,14 @@ msgid "Variation deleted."
 msgstr ""
 
 #: admin/js/build/index.js:20
+msgid "Visitors will see this product once it has a valid variation."
+msgstr ""
+
+#: admin/js/build/index.js:20
+msgid "Visitors can see this product."
+msgstr ""
+
+#: admin/js/build/index.js:20
 msgid "The changes to this product are not saved. Leave anyway?"
 msgstr ""
 
@@ -1724,10 +1732,6 @@ msgstr ""
 
 #: admin/js/build/index.js:21
 msgid "Visible in the shop"
-msgstr ""
-
-#: admin/js/build/index.js:21
-msgid "Visitors can see this product."
 msgstr ""
 
 #: admin/js/build/index.js:21

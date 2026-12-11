@@ -50,6 +50,7 @@ final class AttributesApiTest extends WP_UnitTestCase {
 			array(
 				'type'       => $type,
 				'name'       => 'Chemise',
+				'status'     => 'draft',
 				'attributes' => array(
 					array(
 						'attribute_id' => $attribute_id,

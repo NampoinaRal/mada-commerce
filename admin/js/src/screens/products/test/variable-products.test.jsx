@@ -172,6 +172,11 @@ describe( 'Variable products', () => {
 		expect(
 			screen.queryByLabelText( 'Price in ariary' )
 		).not.toBeInTheDocument();
+		expect(
+			screen.getByText(
+				'Visitors will see this product once it has a valid variation.'
+			)
+		).toBeInTheDocument();
 
 		const add = screen.getByLabelText( 'Add an attribute' );
 		await waitFor( () =>
@@ -212,6 +217,8 @@ describe( 'Variable products', () => {
 		)[ 1 ].data;
 		expect( body.type ).toBe( 'variable' );
 		expect( body ).not.toHaveProperty( 'regular_price' );
+		// Published by the server with its first valid variation.
+		expect( body ).not.toHaveProperty( 'status' );
 		expect( body.attributes ).toEqual( [
 			{
 				attribute_id: 5,
@@ -229,7 +236,7 @@ describe( 'Variable products', () => {
 		expect(
 			await screen.findByRole( 'button', { name: 'Add a variation' } )
 		).toBeInTheDocument();
-	} );
+	}, 15000 ); // About twenty user interactions: slow on a busy machine.
 
 	it( 'adds a variation, and saving a variation never saves the product', async () => {
 		openCatalog( '&view=edit&id=50' );
