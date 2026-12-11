@@ -60,7 +60,7 @@ const FIELDS = [
 export const NEW_PRODUCT = {
 	type: 'simple',
 	name: '',
-	status: 'draft',
+	status: 'publish',
 	price_type: 'fixed',
 	regular_price: '',
 	sku: '',
@@ -144,9 +144,32 @@ export function productPayload( form, initial, type ) {
 	);
 	if ( initial === null ) {
 		body.type = type;
+		// A new variable product has no variation yet: without a status, the server keeps it as a draft and
+		// publishes it with its first valid variation. A draft chosen on purpose is sent.
+		if ( type === 'variable' && body.status === 'publish' ) {
+			delete body.status;
+		}
 	}
 
 	return body;
+}
+
+/**
+ * Help of the visibility switch while it is on.
+ *
+ * @param {boolean} isNew Whether the product is not created yet.
+ * @param {string}  type  Product type.
+ * @return {string} Help.
+ */
+function publishHelp( isNew, type ) {
+	if ( isNew && type === 'variable' ) {
+		return __(
+			'Visitors will see this product once it has a valid variation.',
+			'mada-commerce'
+		);
+	}
+
+	return __( 'Visitors can see this product.', 'mada-commerce' );
 }
 
 /**
@@ -600,10 +623,7 @@ export default function ProductEditor( { id } ) {
 								) }
 								help={
 									form.status === 'publish'
-										? __(
-												'Visitors can see this product.',
-												'mada-commerce'
-											)
+										? publishHelp( isNew, productType )
 										: __(
 												'Draft: only shop members can see it.',
 												'mada-commerce'

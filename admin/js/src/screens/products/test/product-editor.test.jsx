@@ -73,7 +73,7 @@ describe( 'Product editor', () => {
 			data: {
 				type: 'simple',
 				name: 'Sobika',
-				status: 'draft',
+				status: 'publish',
 				price_type: 'fixed',
 				regular_price: '12500',
 				sku: '',

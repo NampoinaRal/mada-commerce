@@ -62,6 +62,7 @@ MadaCommerce creates no database table.
 | Mobile sessions | User meta `_madacommerce_session_{id}`, one per session. Only HMAC-SHA256 hashes of the token secrets are stored. |
 | Invitations | Private post type `madacommerce_invite`, with `_madacommerce_invite_*` meta. Only a hash of the token is stored. |
 | Price mode | Product and variation meta `_madacommerce_price_type` (`fixed` or `on_request`) |
+| New variable product waiting for its first valid variation to be published | Product meta `_madacommerce_publish_when_ready` |
 | Images uploaded through MadaCommerce | Attachment meta `_madacommerce_media_origin` |
 | Login attempt counters | Transients prefixed `madacommerce_`, keyed by hashes: no email address or IP address in clear |
 
@@ -300,7 +301,7 @@ Catalogue and media routes also answer `503 configuration_error` while the WooCo
 | `GET` | `/auth/sessions` | member | The member's sessions |
 | `DELETE` | `/auth/sessions/{id}` | member | Close one of the member's sessions |
 | `POST` | `/auth/sessions/revoke-others` | member | Close the member's other sessions |
-| `GET`, `POST` | `/products` | catalogue | List, create |
+| `GET`, `POST` | `/products` | catalogue | List, create. Without `status`, a simple product is published, and a variable product stays a draft until its first valid variation, then is published. |
 | `GET`, `PATCH`, `DELETE` | `/products/{id}` | catalogue | Read, edit, move to the trash |
 | `GET`, `POST` | `/products/{id}/variations` | catalogue | List, create |
 | `GET`, `PATCH`, `DELETE` | `/products/{id}/variations/{variation_id}` | catalogue | Read, edit, delete |

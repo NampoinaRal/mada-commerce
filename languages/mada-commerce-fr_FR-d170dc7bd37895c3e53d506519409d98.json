@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2026-12-10T17:11:57+00:00",
+    "translation-revision-date": "2026-12-11T07:28:28+00:00",
     "generator": "WP-CLI\/3.0.1",
     "source": "admin\/js\/build\/index.js",
     "domain": "messages",
@@ -449,6 +449,12 @@
             "Variation deleted.": [
                 "Variation supprim\u00e9e."
             ],
+            "Visitors will see this product once it has a valid variation.": [
+                "Les visiteurs verront ce produit d\u00e8s qu\u2019il aura une variation valide."
+            ],
+            "Visitors can see this product.": [
+                "Les visiteurs peuvent voir ce produit."
+            ],
             "The changes to this product are not saved. Leave anyway?": [
                 "Les modifications de ce produit ne sont pas enregistr\u00e9es. Quitter quand m\u00eame ?"
             ],
@@ -505,9 +511,6 @@
             ],
             "Visible in the shop": [
                 "Visible sur la boutique"
-            ],
-            "Visitors can see this product.": [
-                "Les visiteurs peuvent voir ce produit."
             ],
             "Draft: only shop members can see it.": [
                 "Brouillon : seuls les membres de la boutique peuvent le voir."

@@ -88,7 +88,10 @@ final class Product_Service {
 	}
 
 	/**
-	 * Creates a product, as a draft unless `status` says otherwise.
+	 * Creates a product.
+	 *
+	 * Without `status`, a simple product is published, and a variable product stays a draft until it has a valid
+	 * variation, then is published.
 	 *
 	 * @param array<string, mixed> $input Request fields.
 	 * @return array<string, mixed> Created product.
@@ -119,10 +122,13 @@ final class Product_Service {
 			throw Business_Error::validation( $errors );
 		}
 
-		$data['status'] = $data['status'] ?? self::STATUS_DRAFT;
-
-		// A new variable product has no variation yet, so it cannot be published.
-		if ( 'variable' === $type && self::STATUS_PUBLISH === $data['status'] ) {
+		if ( ! array_key_exists( 'status', $data ) ) {
+			// Saving puts a product on the site. A new variable product has no variation yet: it stays a draft and
+			// is published once it has a valid variation (see publish_when_ready()).
+			$data['status']             = 'variable' === $type ? self::STATUS_DRAFT : self::STATUS_PUBLISH;
+			$data['publish_when_ready'] = 'variable' === $type;
+		} elseif ( 'variable' === $type && self::STATUS_PUBLISH === $data['status'] ) {
+			// Asked explicitly, publication needs a valid variation, which a new product cannot have.
 			throw Business_Error::variation_required();
 		}
 
@@ -171,8 +177,18 @@ final class Product_Service {
 			throw Business_Error::variation_required();
 		}
 
+		// A status chosen by a member replaces the automatic publication of a new variable product.
+		if ( array_key_exists( 'status', $changes ) ) {
+			$changes['publish_when_ready'] = false;
+		}
+
 		if ( array() !== $changes ) {
 			$this->store->update_product( $id, $changes );
+		}
+
+		// New attributes can make an existing variation valid.
+		if ( 'variable' === $final['type'] && array_key_exists( 'attributes', $changes ) ) {
+			$this->publish_when_ready( $id );
 		}
 
 		return $this->get_product( $id );
@@ -250,7 +266,10 @@ final class Product_Service {
 			throw Business_Error::validation( $errors );
 		}
 
-		return $this->get_variation( $product_id, $this->store->create_variation( $product_id, $data ) );
+		$variation_id = $this->store->create_variation( $product_id, $data );
+		$this->publish_when_ready( $product_id );
+
+		return $this->get_variation( $product_id, $variation_id );
 	}
 
 	/**
@@ -283,6 +302,7 @@ final class Product_Service {
 
 		if ( array() !== $changes ) {
 			$this->store->update_variation( $variation_id, $changes );
+			$this->publish_when_ready( $product_id );
 		}
 
 		return $this->get_variation( $product_id, $variation_id );
@@ -318,6 +338,43 @@ final class Product_Service {
 		}
 
 		$this->store->delete_variation( $variation_id );
+	}
+
+	/**
+	 * Publishes a new variable product once it has a valid variation.
+	 *
+	 * Only products created without a status wait for this, and only while no member chose their status: a draft
+	 * kept on purpose stays a draft.
+	 *
+	 * @param int $product_id Variable product ID.
+	 * @return void
+	 */
+	private function publish_when_ready( int $product_id ): void {
+		if ( ! $this->store->publishes_when_ready( $product_id ) ) {
+			return;
+		}
+
+		$product = $this->find_product( $product_id );
+
+		// Published or moved elsewhere in the meantime, for example in WooCommerce: nothing left to do.
+		if ( self::STATUS_DRAFT !== $product['status'] ) {
+			$this->store->update_product( $product_id, array( 'publish_when_ready' => false ) );
+			return;
+		}
+
+		$report = $this->engine->check_product( $product_id );
+
+		if ( null !== $report && $report->is_compatible()
+			&& $this->has_valid_variation( $product, $this->variation_records( $product ), $report )
+		) {
+			$this->store->update_product(
+				$product_id,
+				array(
+					'status'             => self::STATUS_PUBLISH,
+					'publish_when_ready' => false,
+				)
+			);
+		}
 	}
 
 	/*

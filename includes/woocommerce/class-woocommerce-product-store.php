@@ -28,6 +28,11 @@ defined( 'ABSPATH' ) || exit;
 final class WooCommerce_Product_Store implements Product_Store {
 
 	/**
+	 * Meta of a new variable product published once it has a valid variation.
+	 */
+	public const PUBLISH_WHEN_READY_META = '_madacommerce_publish_when_ready';
+
+	/**
 	 * Custom query variable carrying the price mode filter.
 	 */
 	private const PRICE_TYPE_QUERY_VAR = 'madacommerce_price_type';
@@ -320,6 +325,18 @@ final class WooCommerce_Product_Store implements Product_Store {
 		if ( null !== $product ) {
 			$this->save( $product, $changes );
 		}
+	}
+
+	/**
+	 * {@inheritDoc}
+	 *
+	 * @param int $id Product ID.
+	 * @return bool
+	 */
+	public function publishes_when_ready( int $id ): bool {
+		$product = $this->load_product( $id );
+
+		return null !== $product && '1' === $product->get_meta( self::PUBLISH_WHEN_READY_META, true, 'edit' );
 	}
 
 	/**
@@ -720,6 +737,14 @@ final class WooCommerce_Product_Store implements Product_Store {
 				$product->set_attributes( $this->wc_variation_attributes( $changes['attributes'] ) );
 			} else {
 				$product->set_attributes( $this->wc_product_attributes( $changes['attributes'] ) );
+			}
+		}
+
+		if ( array_key_exists( 'publish_when_ready', $changes ) ) {
+			if ( $changes['publish_when_ready'] ) {
+				$product->update_meta_data( self::PUBLISH_WHEN_READY_META, '1' );
+			} else {
+				$product->delete_meta_data( self::PUBLISH_WHEN_READY_META );
 			}
 		}
 
