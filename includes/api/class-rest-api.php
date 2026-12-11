@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Registers the `madacommerce/v1` routes and keeps their errors in the contract format.
  *
- * @since 0.2.0
+ * @since 0.1.0
  */
 final class Rest_Api {
 

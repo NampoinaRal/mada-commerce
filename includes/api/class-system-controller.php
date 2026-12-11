@@ -18,7 +18,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * Stays available when the catalogue is blocked, so that clients can explain why. No server detail is exposed.
  *
- * @since 0.2.0
+ * @since 0.1.0
  */
 final class System_Controller extends Controller {
 

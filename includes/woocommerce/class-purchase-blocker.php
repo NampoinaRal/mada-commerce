@@ -18,7 +18,7 @@ defined( 'ABSPATH' ) || exit;
  * purchasability, add to cart (classic and Store API), checkout (classic and Store API), payment gateways, and the
  * Cart and Checkout pages. Filters run last so that other extensions cannot reopen the funnel.
  *
- * @since 0.2.0
+ * @since 0.1.0
  */
 final class Purchase_Blocker {
 

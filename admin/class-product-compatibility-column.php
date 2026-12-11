@@ -18,7 +18,7 @@ defined( 'ABSPATH' ) || exit;
  * Products edited directly in WooCommerce may break the catalogue rules. They are reported here and never corrected
  * silently. Only people who can open the WooCommerce product list (WordPress administrators) see this column.
  *
- * @since 0.2.0
+ * @since 0.1.0
  */
 final class Product_Compatibility_Column {
 

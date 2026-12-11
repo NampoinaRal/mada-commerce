@@ -26,7 +26,7 @@ defined( 'ABSPATH' ) || exit;
  * framework fills them. It never calls the MadaCommerce API. The theme keeps the presentation: the components use its
  * fonts and colours, and the blocks accept its styles.
  *
- * @since 0.2.0
+ * @since 0.1.0
  */
 final class Public_Components {
 
@@ -207,7 +207,7 @@ final class Public_Components {
 		 * The message is plain text: the introduction, the numbered product lines, the total when every line has a
 		 * fixed price, then the closing text. The product lines and the total cannot be changed or removed.
 		 *
-		 * @since 0.2.0
+		 * @since 0.1.0
 		 *
 		 * @param array{intro: string, closing: string} $template  Introduction and closing text, which may be empty.
 		 * @param string                                $shop_name Shop name.

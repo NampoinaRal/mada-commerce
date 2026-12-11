@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
  * A category record is an array with `id`, `name`, `slug`, `description`, `parent` (ID or null), `image_id` (ID or
  * null) and `product_count` (products of any status except the trash).
  *
- * @since 0.2.0
+ * @since 0.1.0
  */
 interface Category_Store {
 

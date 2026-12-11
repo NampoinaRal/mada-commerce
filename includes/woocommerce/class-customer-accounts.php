@@ -17,7 +17,7 @@ defined( 'ABSPATH' ) || exit;
  * Buyers browse and use the contact cart anonymously: they cannot register. WordPress accounts are for the people
  * who manage the shop, who must reach WordPress Admin even though WooCommerce treats low-privilege users as customers.
  *
- * @since 0.2.0
+ * @since 0.1.0
  */
 final class Customer_Accounts {
 

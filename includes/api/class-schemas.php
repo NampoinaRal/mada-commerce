@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * They document the contract; validation is done by the services, which return the error format of the contract.
  *
- * @since 0.2.0
+ * @since 0.1.0
  */
 final class Schemas {
 

@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
  * Products edited directly in WooCommerce may break these rules. They are reported, never corrected silently.
  * The rules work on a plain snapshot of the product, so that they do not depend on WooCommerce.
  *
- * @since 0.2.0
+ * @since 0.1.0
  *
  * @phpstan-type Priced array{price_type: string|null, regular_price: string, sale_price: string}
  * @phpstan-type Variation array{status: string, price_type: string|null, regular_price: string, sale_price: string, attributes: array<string, string>}

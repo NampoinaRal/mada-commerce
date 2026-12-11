@@ -34,7 +34,7 @@ final class Options {
 	/**
 	 * ID of the contact cart page.
 	 *
-	 * @since 0.2.0
+	 * @since 0.1.0
 	 */
 	public const CONTACT_CART_PAGE_ID = 'madacommerce_contact_cart_page_id';
 

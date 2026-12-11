@@ -20,7 +20,7 @@ defined( 'ABSPATH' ) || exit;
  * categories, images and publication. Products changed outside MadaCommerce are checked first and never corrected
  * silently. The service knows nothing about HTTP or WooCommerce.
  *
- * @since 0.2.0
+ * @since 0.1.0
  */
 final class Product_Service {
 

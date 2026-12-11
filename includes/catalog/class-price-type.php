@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * A variable product never has a price mode of its own: each variation defines it.
  *
- * @since 0.2.0
+ * @since 0.1.0
  */
 final class Price_Type {
 

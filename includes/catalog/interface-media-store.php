@@ -20,7 +20,7 @@ defined( 'ABSPATH' ) || exit;
  * A media record is an array with `id`, `url`, `thumbnail_url`, `width`, `height`, `alt_text`, `mime_type` and
  * `date_created` (ISO 8601, UTC).
  *
- * @since 0.2.0
+ * @since 0.1.0
  */
 interface Media_Store {
 

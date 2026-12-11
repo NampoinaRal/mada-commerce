@@ -26,7 +26,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * Media have no ETag precondition: they cannot be modified, and a used media cannot be deleted.
  *
- * @since 0.2.0
+ * @since 0.1.0
  */
 final class Media_Controller extends Controller {
 

@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
  * Carries a stable error code (see the error catalogue in the detailed design), an HTTP status and extra data. The
  * REST layer turns it into an error response; services never build HTTP responses themselves.
  *
- * @since 0.2.0
+ * @since 0.1.0
  */
 final class Business_Error extends \Exception {
 

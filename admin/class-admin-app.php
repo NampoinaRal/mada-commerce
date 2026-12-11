@@ -18,7 +18,7 @@ defined( 'ABSPATH' ) || exit;
  * Each page requires a MadaCommerce capability, so a member only sees the pages of their role. Hiding a page is never
  * a protection: every action is checked again by the REST API.
  *
- * @since 0.2.0
+ * @since 0.1.0
  */
 final class Admin_App {
 

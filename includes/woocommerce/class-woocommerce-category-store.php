@@ -20,7 +20,7 @@ defined( 'ABSPATH' ) || exit;
  * Stores categories as terms of the WooCommerce `product_cat` taxonomy. The image is the `thumbnail_id` term meta
  * WooCommerce uses.
  *
- * @since 0.2.0
+ * @since 0.1.0
  */
 final class WooCommerce_Category_Store implements Category_Store {
 

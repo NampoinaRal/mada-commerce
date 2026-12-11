@@ -23,7 +23,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * Invitations have no ETag: they are not edited, and their state only moves forward.
  *
- * @since 0.2.0
+ * @since 0.1.0
  */
 final class Invitations_Controller extends Controller {
 

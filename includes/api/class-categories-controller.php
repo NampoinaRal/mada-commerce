@@ -20,7 +20,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * `/categories` and `/categories/{id}`.
  *
- * @since 0.2.0
+ * @since 0.1.0
  */
 final class Categories_Controller extends Controller {
 

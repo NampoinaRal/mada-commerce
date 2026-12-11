@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
  * The ETag is derived from the full representation returned by the API, so that any relevant change produces a new
  * one. Clients send it back in `If-Match` on PATCH and DELETE.
  *
- * @since 0.2.0
+ * @since 0.1.0
  */
 final class Etag {
 

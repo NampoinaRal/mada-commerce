@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
  * Nothing is written: the WooCommerce settings and the stock data of each product are kept as they are, and come
  * back when MadaCommerce is deactivated. Only the values WooCommerce reads are overridden.
  *
- * @since 0.2.0
+ * @since 0.1.0
  */
 final class Stock_Neutralizer {
 

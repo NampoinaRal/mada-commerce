@@ -20,7 +20,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * `/attributes`, `/attributes/{id}`, `/attributes/{id}/terms` and `/attributes/{id}/terms/{term_id}`.
  *
- * @since 0.2.0
+ * @since 0.1.0
  */
 final class Attributes_Controller extends Controller {
 

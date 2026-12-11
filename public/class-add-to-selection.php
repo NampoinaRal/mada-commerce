@@ -28,7 +28,7 @@ defined( 'ABSPATH' ) || exit;
  * The `madacommerce/add-to-selection` block and the `[madacommerce_add_to_selection]` shortcode place it anywhere
  * else. The public script adds the line to the selection kept in the browser.
  *
- * @since 0.2.0
+ * @since 0.1.0
  */
 final class Add_To_Selection {
 

@@ -19,7 +19,7 @@ defined( 'ABSPATH' ) || exit;
  * Nothing is written: the stored WooCommerce setting is kept, and comes back when MadaCommerce is deactivated. Only
  * the value WooCommerce reads is overridden.
  *
- * @since 0.2.0
+ * @since 0.1.0
  */
 final class Store_Visibility {
 

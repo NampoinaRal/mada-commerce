@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Ends mobile sessions when access or password changes, and cleans old sessions every day.
  *
- * @since 0.2.0
+ * @since 0.1.0
  */
 final class Session_Lifecycle {
 

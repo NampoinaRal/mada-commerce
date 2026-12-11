@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * A valid price is a strictly positive whole number of ariary, without decimals.
  *
- * @since 0.2.0
+ * @since 0.1.0
  */
 final class Mga_Price {
 

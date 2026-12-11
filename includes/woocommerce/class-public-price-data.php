@@ -26,7 +26,7 @@ defined( 'ABSPATH' ) || exit;
  * Only the `view` context is changed: stored values, read in the `edit` context by MadaCommerce and by WooCommerce
  * screens, stay as they are.
  *
- * @since 0.2.0
+ * @since 0.1.0
  */
 final class Public_Price_Data {
 

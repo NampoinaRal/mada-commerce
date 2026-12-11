@@ -19,7 +19,7 @@ defined( 'ABSPATH' ) || exit;
  * mention, and never a zero or placeholder price. A variable product shows the range of its fixed prices only.
  * Presentation stays with the theme: only the price markup is changed.
  *
- * @since 0.2.0
+ * @since 0.1.0
  */
 final class Price_Display {
 

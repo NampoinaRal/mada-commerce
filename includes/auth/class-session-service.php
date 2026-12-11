@@ -28,7 +28,7 @@ defined( 'ABSPATH' ) || exit;
  * without storing tokens in clear, the pair is encrypted with a key derived from the old refresh token, which only
  * its holder has.
  *
- * @since 0.2.0
+ * @since 0.1.0
  */
 final class Session_Service {
 
@@ -182,7 +182,7 @@ final class Session_Service {
 		/**
 		 * Fires after a member logs in from the mobile app.
 		 *
-		 * @since 0.2.0
+		 * @since 0.1.0
 		 *
 		 * @param WP_User $user       User.
 		 * @param string  $session_id Session ID.

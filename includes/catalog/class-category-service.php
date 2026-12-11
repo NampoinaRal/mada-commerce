@@ -16,7 +16,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Creates, reads, updates and deletes product categories.
  *
- * @since 0.2.0
+ * @since 0.1.0
  */
 final class Category_Service {
 
