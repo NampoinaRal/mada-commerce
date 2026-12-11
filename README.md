@@ -4,7 +4,14 @@ MadaCommerce is an open source WordPress plugin that helps Malagasy merchants pu
 
 Buyers browse the catalogue, build a **contact cart**, and send their selection to the seller through WhatsApp or Messenger. Negotiation, payment and delivery stay between the seller and the buyer.
 
-> **Status:** early development (Phase 1 — core). Not ready for production use.
+> **Status:** early development (`0.x`), before pilot tests with merchants. Not ready for production use.
+
+## Documentation
+
+- [Installation guide](docs/installation.md): requirements, installation, updates and uninstallation.
+- [Configuration guide](docs/configuration.md): shop settings, members, catalogue and mobile app.
+- [Theme integration guide](docs/theme-integration.md): public components, blocks and styling.
+- [Developer guide](docs/developer.md): hooks, capabilities and the REST API.
 
 ## Principles
 
@@ -30,6 +37,8 @@ WooCommerce must be configured with the **MGA** currency and **0** price decimal
 2. In WordPress, go to **Plugins > Add New > Upload Plugin** and upload the archive.
 3. Activate WooCommerce, then MadaCommerce.
 4. Go to **Settings > MadaCommerce** and designate the first shop Owner.
+
+The [installation guide](docs/installation.md) gives the details, the server notes and the troubleshooting.
 
 The mobile app authenticates with an `Authorization: Bearer` header. Some Apache setups drop this header before PHP sees it; if the app cannot log in, add this line to the site's `.htaccess`, before the WordPress rules:
 

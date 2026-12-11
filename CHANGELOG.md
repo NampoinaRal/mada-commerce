@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- Installation, configuration and developer guides (`docs/installation.md`, `docs/configuration.md`, `docs/developer.md`), with an index in `docs/README.md`. The developer guide covers the capabilities, the data stored, the hooks and the REST API: authentication, responses, errors, ETags, rate limits and endpoints.
 - French translation of the whole plugin: admin screens, setup screen, public pages, emails, API messages and blocks. WordPress uses it on sites in French. `bin/check-translations.sh`, run in CI, checks that the translations are complete and their compiled files up to date.
 - The release archive check runs Plugin Check, the checks of the WordPress.org review: any error or warning fails the check.
 - Development: Mailpit catches the emails of the wp-env sites (`npm run mail:start`, inbox at http://localhost:8025), and end-to-end tests open the links of the emails: an invitation through to an active Collaborator, a resent invitation whose old link stops working, and the confirmation of a new email address.
