@@ -23,7 +23,7 @@ defined( 'ABSPATH' ) || exit;
  * Converts WooCommerce objects to the records of the Product_Store contract and back. It never checks business
  * rules (Product_Service does) and never queries WooCommerce tables directly.
  *
- * @since 0.2.0
+ * @since 0.1.0
  */
 final class WooCommerce_Product_Store implements Product_Store {
 

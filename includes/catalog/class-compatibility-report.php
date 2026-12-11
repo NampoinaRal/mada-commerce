@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
  * Product-level reasons make the whole product incompatible. Variation-level reasons only make that variation
  * invalid: a variable product stays compatible as long as its own rules hold.
  *
- * @since 0.2.0
+ * @since 0.1.0
  */
 final class Compatibility_Report {
 

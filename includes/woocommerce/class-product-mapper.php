@@ -18,7 +18,7 @@ defined( 'ABSPATH' ) || exit;
  * Reads only: it never writes to a product. Values are read in the `edit` context, so that filters added by other
  * extensions do not change what the rules see.
  *
- * @since 0.2.0
+ * @since 0.1.0
  */
 final class Product_Mapper {
 

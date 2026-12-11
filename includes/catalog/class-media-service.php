@@ -16,7 +16,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Lists, uploads and deletes the images of the catalogue.
  *
- * @since 0.2.0
+ * @since 0.1.0
  */
 final class Media_Service {
 
@@ -83,7 +83,7 @@ final class Media_Service {
 		/**
 		 * Filters the largest image MadaCommerce accepts, in bytes. The server limit still applies.
 		 *
-		 * @since 0.2.0
+		 * @since 0.1.0
 		 *
 		 * @param int $max_size Size in bytes. Default 10 MB.
 		 */

@@ -258,9 +258,9 @@ Rely on `code` and the HTTP status, never on the message, which follows the memb
 | 401 | `authentication_failed`, `session_expired`, `refresh_token_reused` |
 | 403 | `forbidden`, `account_disabled`, `access_revoked` |
 | 404 | `product_not_found`, `variation_not_found`, `category_not_found`, `attribute_not_found`, `term_not_found`, `media_not_found`, `user_not_found`, `invitation_not_found`, `session_not_found` |
-| 409 | `category_not_empty`, `default_category_protected`, `attribute_in_use`, `term_in_use`, `media_in_use`, `last_owner_protected`, `already_member`, `invitation_already_active`, `invitation_not_pending` |
+| 409 | `last_variation_protected`, `category_not_empty`, `default_category_protected`, `attribute_in_use`, `term_in_use`, `media_in_use`, `last_owner_protected`, `already_member`, `invitation_already_active`, `invitation_not_pending` |
 | 412 | `precondition_failed` |
-| 422 | `validation_error` (details in `data.errors`, by field), `product_incompatible` (details in `data.reasons`), `variation_required`, `media_type_not_allowed`, `media_too_large`, `self_role_change_forbidden`, `invitation_expired`, `invitation_cancelled`, `invitation_already_accepted`, `invitation_email_mismatch` |
+| 422 | `validation_error` (details in `data.errors`, by field), `product_incompatible` (details in `data.reasons`), `product_type_immutable`, `variation_required`, `media_type_not_allowed`, `media_too_large`, `self_role_change_forbidden`, `invitation_expired`, `invitation_cancelled`, `invitation_already_accepted`, `invitation_email_mismatch` |
 | 428 | `precondition_required` |
 | 429 | `rate_limited`, with a `Retry-After` header and `data.retry_after` in seconds |
 | 503 | `configuration_error`: the shop's configuration checks fail, listed in `data.checks` |

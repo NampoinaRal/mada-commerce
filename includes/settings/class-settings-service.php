@@ -17,7 +17,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Reads and updates the shop settings: name and contact channels.
  *
- * @since 0.2.0
+ * @since 0.1.0
  */
 final class Settings_Service {
 

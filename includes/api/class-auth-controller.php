@@ -23,7 +23,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * Login and refresh need no session. Token responses are never cached.
  *
- * @since 0.2.0
+ * @since 0.1.0
  */
 final class Auth_Controller extends Controller {
 

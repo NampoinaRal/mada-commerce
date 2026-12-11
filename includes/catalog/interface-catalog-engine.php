@@ -50,7 +50,7 @@ interface Catalog_Engine {
 	/**
 	 * Checks a product against the MadaCommerce catalogue rules, without changing it.
 	 *
-	 * @since 0.2.0
+	 * @since 0.1.0
 	 *
 	 * @param int $product_id Product ID.
 	 * @return Compatibility_Report|null Null when no product (variations excluded) has this ID.

@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Sends the invitation email, in the language of the site.
  *
- * @since 0.2.0
+ * @since 0.1.0
  */
 class Invitation_Mailer {
 
@@ -69,7 +69,7 @@ class Invitation_Mailer {
 		/**
 		 * Filters the invitation email before it is sent.
 		 *
-		 * @since 0.2.0
+		 * @since 0.1.0
 		 *
 		 * @param array{subject: string, message: string} $email         Subject and plain-text message.
 		 * @param int                                      $invitation_id Invitation ID.

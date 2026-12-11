@@ -18,7 +18,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * Custom attributes stay inside products and are managed through the product endpoints.
  *
- * @since 0.2.0
+ * @since 0.1.0
  */
 final class Attribute_Service {
 

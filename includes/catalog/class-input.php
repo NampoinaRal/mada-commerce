@@ -12,7 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Parsing rules shared by the catalogue services.
  *
- * @since 0.2.0
+ * @since 0.1.0
  */
 final class Input {
 

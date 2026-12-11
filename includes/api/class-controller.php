@@ -23,7 +23,7 @@ defined( 'ABSPATH' ) || exit;
  * Controllers only translate HTTP to service calls and back: authentication and permissions, configuration check,
  * ETag preconditions, request parsing, and the `data` / `meta` response envelope. Business rules live in services.
  *
- * @since 0.2.0
+ * @since 0.1.0
  */
 abstract class Controller {
 
@@ -328,7 +328,7 @@ abstract class Controller {
 		/**
 		 * Filters the client address used for rate limiting.
 		 *
-		 * @since 0.2.0
+		 * @since 0.1.0
 		 *
 		 * @param string $ip Address of the connection.
 		 */

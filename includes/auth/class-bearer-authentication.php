@@ -19,7 +19,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * Some Apache setups drop the Authorization header; they need the rule documented in the README.
  *
- * @since 0.2.0
+ * @since 0.1.0
  */
 final class Bearer_Authentication {
 

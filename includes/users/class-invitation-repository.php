@@ -18,7 +18,7 @@ defined( 'ABSPATH' ) || exit;
  * An invitation record is an array with `id`, `email`, `state` (stored state: `pending`, `accepted` or `cancelled`),
  * `token_hash`, `created` and `expires` (Unix timestamps), `invited_by` and `accepted_by` (user IDs or null).
  *
- * @since 0.2.0
+ * @since 0.1.0
  */
 final class Invitation_Repository {
 

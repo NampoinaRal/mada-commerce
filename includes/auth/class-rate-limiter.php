@@ -17,7 +17,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * Limits can be changed with the `madacommerce_rate_limits` filter.
  *
- * @since 0.2.0
+ * @since 0.1.0
  */
 class Rate_Limiter {
 
@@ -129,7 +129,7 @@ class Rate_Limiter {
 		/**
 		 * Filters the rate limits.
 		 *
-		 * @since 0.2.0
+		 * @since 0.1.0
 		 *
 		 * @param array<string, array<string, int|bool>> $limits Scope => `limit` (attempts), `window` (seconds),
 		 *                                                       `progressive`, and for progressive scopes

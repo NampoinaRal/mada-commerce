@@ -19,7 +19,7 @@ defined( 'ABSPATH' ) || exit;
  * instead. If the page is deleted, the diagnostic reports it and the setup screen offers to create it again: nothing
  * is recreated automatically.
  *
- * @since 0.2.0
+ * @since 0.1.0
  */
 final class Contact_Cart_Page {
 

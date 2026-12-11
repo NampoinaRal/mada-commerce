@@ -19,7 +19,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * The settings MadaCommerce needs (MGA currency, 0 decimals) are reported by the configuration diagnostic.
  *
- * @since 0.2.0
+ * @since 0.1.0
  */
 final class Setup_Wizard {
 

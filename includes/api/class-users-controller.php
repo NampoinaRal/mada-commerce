@@ -23,7 +23,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * Only the personal profile is open to every member; the rest is for Owners.
  *
- * @since 0.2.0
+ * @since 0.1.0
  */
 final class Users_Controller extends Controller {
 

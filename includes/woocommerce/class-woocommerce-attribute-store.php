@@ -19,7 +19,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Stores global attributes with the WooCommerce attribute functions, and their terms in the `pa_*` taxonomies.
  *
- * @since 0.2.0
+ * @since 0.1.0
  */
 final class WooCommerce_Attribute_Store implements Attribute_Store {
 

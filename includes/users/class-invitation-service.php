@@ -20,7 +20,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * Tokens are random, sent only by email, and stored as a hash. An invitation is valid for seven days.
  *
- * @since 0.2.0
+ * @since 0.1.0
  */
 final class Invitation_Service {
 

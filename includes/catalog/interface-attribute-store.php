@@ -17,7 +17,7 @@ defined( 'ABSPATH' ) || exit;
  * An attribute record is an array with `id`, `name`, `slug`, `type`, `order_by` and `has_archives`.
  * A term record is an array with `id`, `name`, `slug` and `description`.
  *
- * @since 0.2.0
+ * @since 0.1.0
  */
 interface Attribute_Store {
 

@@ -23,7 +23,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * `/products` and `/products/{id}`.
  *
- * @since 0.2.0
+ * @since 0.1.0
  */
 final class Products_Controller extends Controller {
 

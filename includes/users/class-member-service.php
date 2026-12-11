@@ -21,7 +21,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * WordPress accounts are never created nor deleted here: only the business membership changes.
  *
- * @since 0.2.0
+ * @since 0.1.0
  */
 final class Member_Service {
 
@@ -413,7 +413,7 @@ final class Member_Service {
 		/**
 		 * Fires when a member loses access to the shop. Mobile sessions are revoked on this action.
 		 *
-		 * @since 0.2.0
+		 * @since 0.1.0
 		 *
 		 * @param int    $user_id User ID.
 		 * @param string $reason  `deactivated` or `revoked`.

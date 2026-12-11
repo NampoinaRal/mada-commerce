@@ -28,7 +28,7 @@ defined( 'ABSPATH' ) || exit;
  * `date_created`, `date_modified`. A variation attribute is `{attribute_id, term_id}` or `{name, option}`; a null
  * `term_id` or `option` means "any value".
  *
- * @since 0.2.0
+ * @since 0.1.0
  */
 interface Product_Store {
 

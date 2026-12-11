@@ -21,7 +21,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * `/products/{id}/variations` and `/products/{id}/variations/{variation_id}`.
  *
- * @since 0.2.0
+ * @since 0.1.0
  */
 final class Variations_Controller extends Controller {
 

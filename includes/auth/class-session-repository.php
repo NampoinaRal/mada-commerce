@@ -18,7 +18,7 @@ defined( 'ABSPATH' ) || exit;
  * `refresh_hash`, `access_hash`, `access_expires`, `previous_refresh_hashes`, `rotated_at`, `recovery`, `revoked_at`
  * and `revoked_reason`. Times are Unix timestamps. Only hashes of the token secrets are stored.
  *
- * @since 0.2.0
+ * @since 0.1.0
  */
 final class Session_Repository {
 

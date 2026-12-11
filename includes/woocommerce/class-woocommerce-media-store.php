@@ -23,7 +23,7 @@ defined( 'ABSPATH' ) || exit;
  * Knows where WooCommerce keeps product images (`_thumbnail_id`, `_product_image_gallery`) and category images
  * (`thumbnail_id` term meta).
  *
- * @since 0.2.0
+ * @since 0.1.0
  */
 final class WooCommerce_Media_Store implements Media_Store {
 

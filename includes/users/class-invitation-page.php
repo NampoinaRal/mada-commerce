@@ -23,7 +23,7 @@ defined( 'ABSPATH' ) || exit;
  *    with the WordPress functions, as a subscriber, and receives the standard link to choose a password.
  * 3. A logged-in user with the invited address confirms; the acceptance is a POST with a nonce.
  *
- * @since 0.2.0
+ * @since 0.1.0
  */
 final class Invitation_Page {
 
